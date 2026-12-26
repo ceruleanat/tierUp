@@ -1,9 +1,9 @@
 /* static/shelf.css */
 /* The title lines up with the cards, and stays low enough that four of them fit on a laptop. */
 .bar.home { justify-content: space-between; gap: 6px 32px; padding: 8px max(20px, calc((100% - 1100px) / 2)); }
-.bar.home h1 { display: block; margin: 0; font-size: 36px; line-height: 1; }
-.bar.home .full { display: block; margin-top: 3px; color: var(--text-soft); font-size: 18px; font-weight: 600; }
-.home .tagline { font: 700 19px/1.3 var(--head); }
+.bar.home h1 { display: block; margin: 0; font: var(--title); }
+.bar.home .full { display: block; margin-top: 2px; color: var(--text-soft); font: var(--label); }
+.home .tagline { font: var(--card-title); }
 .home .soft { font-size: 15px; }
 
 .shelf { display: grid; gap: 16px; max-width: 1140px; margin: 0 auto; padding: 16px 20px 24px; }
@@ -13,7 +13,7 @@
 .card { display: grid; grid-row: span 4; grid-template-rows: subgrid; gap: 10px; padding: 16px 20px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
 .card .head { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 14px; align-items: start; }
 .card .icon { display: grid; place-items: center; width: 40px; height: 40px; background: var(--ground); border: 1px solid var(--line); border-radius: 9px; }
-.card h2 { font-size: 21px; }
+.card h2 { font: var(--card-title); }
 .card .head p { margin-top: 2px; color: var(--text-soft); font-size: 15px; }
 .where { display: flex; flex-wrap: wrap; gap: 2px 12px; justify-content: space-between; margin-top: 4px; font-size: 15px; }
 .where .status { font-weight: 700; }
@@ -22,10 +22,9 @@
 .meter i { display: block; height: 100%; background: var(--accent); }
 
 .card .actions { align-items: center; margin-top: 4px; }
-.card button { padding: 8px 16px; font-size: 16px; }
+.card button { padding: 8px 16px; }
 .card button.main { min-width: 170px; }
-.card button.quiet { font-weight: 600; }
-.card button.link { margin-left: auto; padding: 8px 4px; border: 0; color: var(--text-soft); font-weight: 500; font-size: 15px; }
+.card button.link { margin-left: auto; padding: 8px 4px; border: 0; color: var(--text-soft); }
 .card button.link:hover { background: none; color: var(--text); }
 .card.draft .actions { grid-row: 4; }
 
@@ -38,7 +37,6 @@
 }
 @media (max-width: 560px) {
     .bar.home { padding: 10px 12px; }
-    .bar.home h1 { font-size: 32px; }
     .bar.home .full { display: none; }
     .shelf { padding: 12px 12px 20px; }
     .card { padding: 16px; }

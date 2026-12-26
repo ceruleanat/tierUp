@@ -59,7 +59,7 @@ p.qs-good { margin: 0 0 10px; padding: 10px 14px; }
 .lap button { cursor: pointer; }
 .lap-body { left: 85px; top: 6px; width: 300px; height: 226px; border-radius: 14px; background: #5A5263; }
 .lap-under .lap-body { left: 60px; width: 350px; background: #4B4454; }
-.lap-brand { left: 200px; top: 98px; color: var(--text); font: 700 24px 'Barlow Semi Condensed', Bahnschrift, 'Segoe UI', sans-serif; }
+.lap-brand { left: 200px; top: 98px; color: var(--text); font: 600 22px var(--head); }
 .lap-tag, .lap-serial { padding: 9px 10px; border: 0; border-radius: 4px; background: #fff; color: #111; text-align: left; font: 600 14px Arial, sans-serif; }
 .lap button.lap-tag:hover, .lap button.lap-serial:hover { background: #fff; }
 .lap-tag { left: 84px; top: 52px; width: 138px; }
@@ -78,7 +78,7 @@ p.qs-good { margin: 0 0 10px; padding: 10px 14px; }
 .lap-light { left: 104px; top: 163px; width: 13px; height: 13px; border-radius: 50%; background: #988CA3; }
 .lap-light.lap-right { left: 353px; }
 .lap-light.lap-amber { background: #FFA51F; box-shadow: 0 0 10px 3px #FFA51F; }
-.lap-to-network, .lap-to-left, .lap-to-right, .lap-lid { font: 600 16px 'Barlow Semi Condensed', Bahnschrift, 'Segoe UI', sans-serif; }
+.lap-to-network, .lap-to-left, .lap-to-right, .lap-lid { font: var(--button); }
 .lap-to-network, .lap-to-left, .lap-to-right { width: 150px; height: 56px; padding: 0 12px; border: 3px solid var(--text); border-radius: 11px; background: none; color: var(--text); }
 .lap button.target:not(.lap-tag, .lap-serial, .lap-lid):hover { background: #F4F1F726; }
 .lap-to-network, .lap-to-left { left: -22px; padding-left: 5px; text-align: left; }
@@ -89,7 +89,7 @@ p.qs-good { margin: 0 0 10px; padding: 10px 14px; }
 .lap-name { left: 165px; top: 140px; width: 120px; padding: 10px; border-radius: 4px; background: #fff; color: #111; font: 600 15px Arial, sans-serif; text-align: center; }
 .lap-power { left: 322px; top: 16px; width: 48px; height: 48px; padding: 0; border: 2px solid var(--text-soft); border-radius: 50%; background: var(--ground); color: var(--text); font: 700 20px Arial, sans-serif; }
 .lap-power.lap-on { border-color: var(--done); color: var(--done); }
-.lap-lift, .lap-shut, .lap-unplug { height: 48px; padding: 0 16px; border: 1px solid var(--text-soft); border-radius: 9px; background: var(--ground); color: var(--text); font: 600 16px 'Barlow Semi Condensed', Bahnschrift, 'Segoe UI', sans-serif; }
+.lap-lift, .lap-shut, .lap-unplug { height: 48px; padding: 0 16px; border: 1px solid var(--text-soft); border-radius: 9px; background: var(--ground); color: var(--text); font: var(--button); }
 .lap-lift { left: 104px; top: 16px; }
 .lap-unplug { left: 354px; top: 196px; }
 .lap-shut { left: 178px; top: 50px; }
@@ -102,7 +102,7 @@ p.qs-good { margin: 0 0 10px; padding: 10px 14px; }
   .lap { width: 100%; height: 262px; }
   .lap-body, .lap-under .lap-body { left: 62px; right: 62px; top: 0; width: auto; height: 260px; }
   .lap-under .lap-body { left: 8px; right: 8px; }
-  .lap-brand { left: 0; right: 0; top: 96px; font-size: 22px; text-align: center; }
+  .lap-brand { left: 0; right: 0; top: 96px; text-align: center; }
   .lap-tag { left: 24px; top: 28px; }
   .lap-serial { left: auto; right: 24px; top: 150px; }
   .lap-port { left: 54px; top: 170px; }

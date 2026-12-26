@@ -82,14 +82,14 @@ def test_the_home_page_says_what_it_is(page, width, full):
     expect(header.get_by_role("heading", level=1)).to_contain_text("Tier Up")
     expect(header.get_by_text("SOP Runthrough")).to_be_visible(visible=full)
     expect(header).to_contain_text("Practice the ticket before it’s real.")
-    expect(header).to_contain_text("training demo with a made-up school. Real admin screens may look different.")
+    expect(header).to_contain_text("This is a training demo with made-up organizations. Real admin screens may look different.")
 
 
 def test_nothing_shows_the_old_name():
     root = Path(__file__).resolve().parents[1]
     shown = [each for place in ("static", "templates", "trainer", "sops") for each in (root / place).rglob("*") if each.is_file()]
     shown += [root / "README.md", root / "tierup_app.py"]
-    old = [each.name for each in shown if each.suffix != ".pyc" and "Dry Run" in each.read_text(encoding="utf-8")]
+    old = [each.name for each in shown if each.suffix != ".pyc" and b"Dry Run" in each.read_bytes()]
     assert shown and old == []
 
 
