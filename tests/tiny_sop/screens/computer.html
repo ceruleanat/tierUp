@@ -1,0 +1,21 @@
+{# tests/tiny_sop/screens/computer.html #}
+<h2>Plant log</h2>
+<p>Last watered by: <b id="tiny-name">{{ name or "nobody" }}</b></p>
+<form data-do="type-name">
+  <label>Name <input name="value" maxlength="60" autocomplete="off"></label>
+  <button>Enter</button>
+</form>
+<label>Sort by
+  <select data-do="sort">
+    {% for choice in ("Newest", "Oldest") %}
+    <option{% if choice == sort %} selected{% endif %}>{{ choice }}</option>
+    {% endfor %}
+  </select>
+</label>
+<button data-do="save">Save</button>
+{% if popup == "saved" %}
+<div role="dialog" aria-modal="true" aria-label="Saved">
+  <p>Saved</p>
+  <button data-do="ok" data-escape>OK</button>
+</div>
+{% endif %}

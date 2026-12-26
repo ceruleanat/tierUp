@@ -1,0 +1,104 @@
+{# sops/blocked-ai/screens/computer.html #}
+{% set student = page in ("user", "apps", "groups") %}
+{% set gemini = page in ("gemini", "unit", "pilot") %}
+{% macro press(do, text, here=false) %}
+<button type="button" data-do="{{ do }}"{% if here %} aria-current="true"{% endif %}>{{ text }}</button>
+{% endmacro %}
+<div class="ba">
+  <div class="ba-ticket">
+    <b>Ticket from Mr. Osei, teacher</b>
+    <p>“Gemini is meant to be off for students. The test student can still open it.”</p>
+  </div>
+  <div class="ba-browser">
+    <span class="ba-tab">Google Admin</span>
+    <div class="ba-address"><span>admin.google.com</span></div>
+  </div>
+  <div class="ba-bar"><b>Google Admin</b> <span>Larkfield School</span></div>
+  <div class="ba-main">
+    <nav class="ba-nav" aria-label="Admin console">
+      {{ press("directory", "Directory", student or page == "users") }}
+      {{ press("devices", "Devices", page == "devices") }}
+      <span>Apps</span>
+      {{ press("ai", "AI and agents", gemini) }}
+    </nav>
+    <div class="ba-page">
+      {% if page == "users" %}
+      <h3>Users</h3>
+      <table class="ba-table">
+        <thead><tr><th>Name</th><th>Organizational unit</th></tr></thead>
+        <tbody>
+          <tr><td>Bea Lindqvist</td><td>Students</td></tr>
+          <tr><td>Omar Osei</td><td>Staff</td></tr>
+          <tr><td>{{ press("test-student", "Test Student") }}</td><td>Students</td></tr>
+        </tbody>
+      </table>
+      {% elif student %}
+      <h3>Test Student</h3>
+      <p>test.student@larkfield.example<br>Organizational unit: Students</p>
+      <div class="ba-tabs">
+        {{ press("apps", "Apps", page == "apps") }}
+        {{ press("groups", "Groups", page == "groups") }}
+      </div>
+      {% if page == "apps" %}
+      <table class="ba-table">
+        <thead><tr><th>Google apps</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>Classroom</td><td>On</td></tr>
+          <tr><td>Drive and Docs</td><td>On</td></tr>
+          <tr><td>Gemini app</td><td><b>{{ "On" if member else "Off" }}</b></td></tr>
+        </tbody>
+      </table>
+      {% elif page == "groups" %}
+      <table class="ba-table ba-wide">
+        <thead><tr><th>Group</th><th>Email</th><th>Role</th><th>Action</th></tr></thead>
+        <tbody>
+          {% if member %}
+          <tr><td>AI Pilot</td><td>ai-pilot@larkfield.example</td><td>Member</td>
+            <td><button type="button" data-do="remove-pilot" aria-label="Remove from AI Pilot">Remove</button></td></tr>
+          {% endif %}
+          <tr><td>Grade 7</td><td>grade-7@larkfield.example</td><td>Member</td>
+            <td><button type="button" data-do="remove-grade" aria-label="Remove from Grade 7">Remove</button></td></tr>
+        </tbody>
+      </table>
+      {% endif %}
+      {% elif gemini %}
+      <h3>Gemini app: Service status</h3>
+      <div class="ba-split">
+        <div class="ba-side">
+          <b>Organizational units</b>
+          {{ press("students", "Students", page == "unit") }}
+          <b>Groups</b>
+          {{ press("pilot", "AI Pilot", page == "pilot") }}
+        </div>
+        <div class="ba-part">
+          {% if page == "unit" %}
+          <b>Students</b>
+          <p>Service status: <b>Off</b></p>
+          {% elif page == "pilot" %}
+          <b>AI Pilot</b>
+          <p>Service status: <b>On</b></p>
+          {{ press("unset", "Unset") }}
+          {% else %}
+          <p>Choose an organizational unit or a group to see its setting.</p>
+          {% endif %}
+        </div>
+      </div>
+      {% else %}
+      <h3>URL blocking</h3>
+      <p>Organizational unit: Students</p>
+      <b>Blocked URLs</b>
+      {% if blocked %}
+      <div class="ba-line"><span>{{ blocked }}</span> {{ press("unblock", "Take it out") }}</div>
+      {% else %}
+      <p>None</p>
+      <form class="ba-form" data-do="block">
+        <label>Add a URL
+          <input name="value" maxlength="60" autocomplete="off" autocapitalize="none" spellcheck="false">
+        </label>
+        <button class="ba-blue">Save</button>
+      </form>
+      {% endif %}
+      {% endif %}
+    </div>
+  </div>
+</div>

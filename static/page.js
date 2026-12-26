@@ -1,0 +1,37 @@
+// static/page.js
+export const byId = (id) => document.getElementById(id);
+
+export function el(tag, props = {}, ...children) {
+    const node = document.createElement(tag);
+    for (const [name, value] of Object.entries(props)) {
+        if (name.startsWith('on')) node.addEventListener(name.slice(2), value);
+        else if (value === true) node.setAttribute(name, '');
+        else if (value !== false && value != null) node.setAttribute(name, value);
+    }
+    node.append(...children.filter((child) => child != null));
+    return node;
+}
+
+export const counted = (number, word) => `${number} ${word}${number === 1 ? '' : 's'}`;
+
+/** Changes the address, which is what turns the page; with no parts it is the list. */
+export function goTo(...parts) {
+    window.location.hash = `#/${parts.join('/')}`;
+}
+
+/** Tells a screen reader, again even when the words are the same as last time. */
+export function say(text) {
+    byId('say').textContent = '';
+    setTimeout(() => { byId('say').textContent = text; }, 50);
+}
+
+// The rest of a double click, or a held Enter key, would press whatever the first press brought there.
+document.addEventListener('click', (event) => {
+    if (event.detail > 1 && event.target.closest('button')) {
+        event.preventDefault();
+        event.stopPropagation();
+    }
+}, true);
+document.addEventListener('keydown', (event) => {
+    if (event.repeat && ['Enter', ' '].includes(event.key) && event.target.closest('button, form')) event.preventDefault();
+}, true);

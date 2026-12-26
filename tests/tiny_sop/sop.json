@@ -1,0 +1,180 @@
+{
+  "title": "Water the office plant",
+  "place": "Pondwick Office",
+  "questions": [],
+  "facts": {
+    "held": "nothing",
+    "poured": "nothing",
+    "looked": false,
+    "name": "",
+    "popup": "none",
+    "saved": false,
+    "sort": "Newest"
+  },
+  "screens": [
+    {"id": "computer", "name": "Your computer", "kind": "computer"},
+    {"id": "bench", "name": "The windowsill", "kind": "bench"}
+  ],
+  "stages": [
+    {
+      "name": "Water it",
+      "steps": [
+        {
+          "id": "water",
+          "title": "Water the plant",
+          "do": "Pick up the green can and pour it into the pot.",
+          "why": "a dry plant drops its leaves.",
+          "where": "bench",
+          "done": {"poured": "water", "looked": true},
+          "hint": [
+            {"do": "take-green", "when": {"held": "nothing", "poured": "nothing"}},
+            {"do": "put-down", "when": {"held": "red"}},
+            {"do": "pour", "when": {"held": "green"}},
+            {"do": "soil", "value": "dark"}
+          ],
+          "from": "Pick up the green can and pour it into the pot."
+        }
+      ]
+    },
+    {
+      "name": "Log it",
+      "steps": [
+        {
+          "id": "name",
+          "title": "Write your name in the log",
+          "do": "Type your name and press Enter.",
+          "why": "the next person can see who watered it.",
+          "where": "computer",
+          "done": {"name": "Bo Lind"},
+          "hint": [{"do": "type-name", "value": "Bo Lind"}],
+          "from": "Write your name in the plant log, then press Save."
+        },
+        {
+          "id": "save",
+          "title": "Save the log",
+          "do": "Press Save, then close the box.",
+          "why": "an unsaved line is gone tomorrow.",
+          "where": "computer",
+          "done": {"saved": true, "popup": "none"},
+          "hint": [{"do": "save"}],
+          "from": "It shows a box that says Saved. Press OK to close it."
+        }
+      ]
+    }
+  ],
+  "asks": {
+    "soil": {
+      "step": "water",
+      "when": {"poured": ["water", "food"], "looked": false},
+      "prompt": "What does the plant do?",
+      "again": "Look again. Something changed in the pot.",
+      "choices": [
+        {"id": "same", "text": "Nothing changes", "when": {"poured": "nothing"}},
+        {"id": "dark", "text": "The soil goes dark", "when": {"poured": "water"}, "set": {"looked": true}},
+        {
+          "id": "droop", "text": "The leaves droop", "when": {"poured": "food"}, "set": {"looked": true},
+          "slip": "two-cans"
+        }
+      ]
+    }
+  },
+  "actions": {
+    "take-green": {
+      "label": "The green can",
+      "cases": [{"set": {"held": "green"}}]
+    },
+    "take-red": {
+      "label": "The red can",
+      "cases": [{"set": {"held": "red"}}]
+    },
+    "put-down": {
+      "label": "Put it down",
+      "cases": [{"set": {"held": "nothing"}}]
+    },
+    "pour": {
+      "label": "The pot",
+      "cases": [
+        {"when": {"poured": "food"}, "tell": "It is full of plant food already."},
+        {"when": {"held": "green"}, "set": {"held": "nothing", "poured": "water", "looked": false}},
+        {
+          "when": {"held": "red"}, "set": {"held": "nothing", "poured": "food", "looked": false},
+          "slip": "two-cans", "quiet": true
+        },
+        {"tell": "Your hands are empty."}
+      ]
+    },
+    "rinse": {
+      "label": "Rinse the pot",
+      "cases": [{"set": {"poured": "nothing", "looked": false}, "tell": "The pot is clean and dry again."}]
+    },
+    "type-name": {
+      "label": "Name",
+      "takes": "text",
+      "cases": [
+        {"when": {"$value": "Bo Lind"}, "set": {"name": "Bo Lind"}},
+        {"set": {"name": "$value"}, "tell": "The log is for Bo Lind today."}
+      ]
+    },
+    "sort": {
+      "label": "Sort by",
+      "takes": ["Newest", "Oldest"],
+      "cases": [{"set": {"sort": "$value"}}]
+    },
+    "save": {
+      "label": "Save",
+      "cases": [
+        {"when": {"name": ""}, "tell": "Name can't be blank."},
+        {"set": {"saved": true, "popup": "saved"}}
+      ]
+    },
+    "ok": {
+      "label": "OK",
+      "cases": [{"when": {"popup": "saved"}, "set": {"popup": "none"}}]
+    }
+  },
+  "edges": [
+    {
+      "id": "two-cans",
+      "name": "Two cans",
+      "from": "The red can looks the same but holds plant food.",
+      "did": "you poured from the red can",
+      "turn": "Save the plant",
+      "tell": "The red can holds plant food, and too much of it makes the leaves droop.",
+      "fix": "Rinse the pot, then use the green can.",
+      "fixed": {"poured": "nothing"},
+      "recover": [{"do": "rinse"}],
+      "spot": {
+        "goal": "Water the plant",
+        "detail": "Two cans are on the windowsill.",
+        "before": "water",
+        "done": {"poured": "water", "looked": true},
+        "solution": [{"do": "take-green"}, {"do": "pour"}, {"do": "soil", "value": "dark"}],
+        "clean": "You picked the green can.",
+        "slipped": "The red can holds plant food. Rinsing the pot put it right."
+      },
+      "fix-it": {
+        "goal": "The leaves are drooping. Put it right.",
+        "detail": "Somebody watered it this morning.",
+        "before": "water",
+        "then": [{"do": "take-red"}, {"do": "pour"}],
+        "done": {"poured": "water", "looked": true},
+        "solution": [
+          {"do": "rinse"}, {"do": "take-green"}, {"do": "pour"}, {"do": "soil", "value": "dark"}
+        ],
+        "clean": "Somebody used the red can. You rinsed the pot and watered it.",
+        "slipped": "The red can holds plant food, so the pot had to be rinsed again."
+      }
+    }
+  ],
+  "always": [{"do": "ok", "when": {"popup": "saved"}}],
+  "whole": {"goal": "Look after the plant", "detail": "Water it, and write it down in the log."},
+  "end": {"title": "The plant is happy", "text": "You did the whole job."},
+  "path": [
+    {"do": "take-green"},
+    {"do": "pour"},
+    {"do": "soil", "value": "dark"},
+    {"do": "type-name", "value": "Bo Lind"},
+    {"do": "save"},
+    {"do": "ok"}
+  ]
+}

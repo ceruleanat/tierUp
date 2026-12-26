@@ -1,0 +1,50 @@
+{# sops/cart-chromebooks/screens/spare.html #}
+{# Before the exam `spare` says where the Chromebook is, and once the carts are back `home` does. #}
+{% set now = home if back else spare %}
+{% set reloaded = now in (("reloaded",) if back else ("exam", "read")) %}
+{% set policies = reloaded or now in ("policy", "spares", "exam") %}
+{% set exam_settings = (now in ("policy", "exam")) if back else reloaded %}
+<div class="cc-bar"><b>Chromebook LF4K2950</b> <span>Spare</span></div>
+<div class="cc-page">
+  {% if now == "in" %}
+  <form class="cc-type" data-do="spare-address">
+    <label for="cc-spare-address">Address</label>
+    <input id="cc-spare-address" name="value" autocomplete="off" spellcheck="false">
+    <button type="submit" class="cc-blue">Go</button>
+  </form>
+  {% endif %}
+  <div class="cc-laptop" data-watch>
+    {% if policies %}
+    <h3>Policies</h3>
+    <p>chrome://policy</p>
+    <button type="button" data-do="spare-reload"{% if reloaded %} disabled{% endif %}>Reload policies</button>
+    <table class="cc-table">
+      <thead><tr><th>Setting</th><th>Value</th><th>Applies to</th></tr></thead>
+      <tbody>
+        <tr><td>Auto-launch app</td><td>{{ "QuizLantern" if exam_settings else "Not set" }}</td><td>Device</td></tr>
+        <tr><td>User data</td><td>{{ "Do not erase all local user data" if exam_settings else "Erase all local user data" }}</td><td>Device</td></tr>
+      </tbody>
+    </table>
+    {% elif now == "in" %}
+    <h3>New tab</h3>
+    <p>You’re signed in.</p>
+    {% elif now == "done" and not back %}
+    <h3>QuizLantern</h3>
+    <p>The exam app opened by itself.</p>
+    {% elif back %}
+    <h3>Sign in to your Chromebook</h3>
+    <p>{{ "The exam app is closed." if now == "closed" else "The exam app didn’t open." }}</p>
+    {% else %}
+    <h3>Sign in to your Chromebook</h3>
+    <p>{{ "Connected to Wi-Fi" if now == "wifi" else "Not connected to Wi-Fi" }}</p>
+    {% endif %}
+  </div>
+  {% if policies %}
+  <div class="cc-line"><button type="button" data-do="spare-restart">Restart</button></div>
+  {% elif now in ("on", "wifi", "closed") %}
+  <div class="cc-line">
+    {% if now == "on" %}<button type="button" data-do="spare-wifi">Connect to Wi-Fi</button>{% endif %}
+    <button type="button" data-do="spare-sign-in"{% if now == "on" %} disabled{% endif %}>Sign in</button>
+  </div>
+  {% endif %}
+</div>

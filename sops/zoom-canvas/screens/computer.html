@@ -1,0 +1,9 @@
+{# sops/zoom-canvas/screens/computer.html #}
+{# The screen of whoever is calling now. #}
+{% if priya != "in" %}
+{% include "priya.html" %}
+{% elif dev != "in" %}
+{% include "dev.html" %}
+{% else %}
+{% include "tessa.html" %}
+{% endif %}

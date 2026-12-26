@@ -1,0 +1,97 @@
+{# sops/cart-chromebooks/screens/admin.html #}
+{% set moved = gam == "moved" %}
+{% set homes_of = {"LF4K2901": "/Carts/Library", "LF4K2902": "/Carts/Art", "LF4K2903": "/Carts/Science", "LF4K2950": "/Spares"} %}
+{% set carts_out = moved and not back %}
+{% set spare_out = ["LF4K2950"] if swapped and not returned else [] %}
+{% set in_exam = {"LF4K2901": (one == "exam" or moved) and not back, "LF4K2902": carts_out and not early, "LF4K2903": carts_out, "LF4K2931": carts_out, "LF4K2950": spare_out} %}
+{% set synced = {"LF4K2901": "Today, 7:42 AM", "LF4K2902": "Today, 7:40 AM", "LF4K2903": "Today, 1:45 PM" if fix == "done" else "Sep 28, 2026", "LF4K2931": "Sep 25, 2026", "LF4K2950": "Today, 1:20 PM" if home in ("exam", "reloaded", "restarted", "done") else "Yesterday, 2:15 PM" if early else "Today, 2:15 PM" if spare in ("exam", "read", "done") else "Today, 8:05 AM"} %}
+<div class="cc-bar"><b>Google Admin</b> <span>Larkfield School</span></div>
+<div class="cc-main">
+  <nav class="cc-nav" aria-label="Admin console">
+    <b>Chrome</b>
+    <button type="button" data-do="devices"{% if page != "settings" %} aria-current="true"{% endif %}>Devices</button>
+    <button type="button" data-do="settings"{% if page == "settings" %} aria-current="true"{% endif %}>Settings</button>
+  </nav>
+  <div class="cc-page">
+    {% if page == "settings" %}
+    <h3>Settings for Exam</h3>
+    <table class="cc-table">
+      <thead><tr><th>Setting</th><th>Now</th></tr></thead>
+      <tbody>
+        <tr><td>App</td><td>QuizLantern</td></tr>
+        <tr><td>Auto-launch app</td><td>QuizLantern</td></tr>
+        <tr>
+          <td>User data</td>
+          <td>
+            <select data-do="user-data" aria-label="User data"{% if data %} disabled{% endif %}>
+              {% for each in ("Erase all local user data", "Do not erase all local user data") %}
+              <option{% if each == choice %} selected{% endif %}>{{ each }}</option>
+              {% endfor %}
+            </select>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="cc-line">
+      <button type="button" class="cc-blue" data-do="save-settings"{% if data or choice == "Erase all local user data" %} disabled{% endif %}>Save</button>
+      {% if data %}<span>Saved</span>{% endif %}
+    </div>
+    <div class="cc-guide">
+      <b>QuizLantern setup guide</b>
+      <table class="cc-table">
+        <thead><tr><th>Setting</th><th>Must be</th></tr></thead>
+        <tbody>
+          <tr><td>App</td><td>QuizLantern</td></tr>
+          <tr><td>Auto-launch app</td><td>QuizLantern</td></tr>
+          <tr><td>User data</td><td>Do not erase all local user data</td></tr>
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <h3>Devices</h3>
+    <div class="cc-line">
+      <button type="button" data-do="all-devices"{% if page == "all" %} aria-current="true"{% endif %}>All devices</button>
+      <button type="button" data-do="exam-unit"{% if page == "unit" %} aria-current="true"{% endif %}>Exam</button>
+    </div>
+    <div class="cc-line">
+      <button type="button" data-do="export"{% if export != "no" %} disabled{% endif %}>Export</button>
+      <button type="button" class="cc-blue" data-do="open-move"{% if picked == "none" %} disabled{% endif %}>Move</button>
+    </div>
+    {% if export == "ready" %}
+    <div class="cc-tasks">
+      <b>Your tasks</b>
+      <div class="cc-line"><span>The device list is ready.</span> <button type="button" data-do="download">Download CSV</button></div>
+    </div>
+    {% endif %}
+    {% if page == "all" %}
+    {% set shown = ["LF4K2901", "LF4K2902", "LF4K2903"] + (["LF4K2950"] if found else []) %}
+    <p>All devices: <b>214</b></p>
+    {% elif carts_out %}
+    {% set shown = ["LF4K2903", "LF4K2931", "LF4K2901"] + ([] if early else ["LF4K2902"]) + spare_out %}
+    <p>Devices in Exam: <b>{{ shown | length + 56 }}</b></p>
+    {% elif back %}
+    {% set shown = spare_out %}
+    <p>Devices in Exam: <b>{{ shown | length }}</b></p>
+    {% else %}
+    {% set shown = ["LF4K2901"] if one == "exam" else [] %}
+    <p>Devices in Exam: <b>{{ shown | length }}</b></p>
+    {% endif %}
+    {% if shown %}
+    <table class="cc-table">
+      <thead><tr><th>Serial number</th>{% if page == "all" %}<th>Organizational unit</th>{% endif %}<th>Last policy sync</th></tr></thead>
+      <tbody>
+        {% for serial in shown %}
+        <tr>
+          <td><button type="button" class="cc-tick" role="checkbox" aria-checked="{{ "true" if picked == serial else "false" }}" data-do="tick-{{ serial[-4:] }}">{{ serial }}</button></td>
+          {% if page == "all" %}<td>{{ "/Exam" if in_exam[serial] else homes_of[serial] }}</td>{% endif %}
+          <td>{{ "Today, 1:15 PM" if (serial == "LF4K2901" and tested) or (serial == "LF4K2902" and moved) else synced[serial] }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% if page == "all" %}<p>and {{ 214 - shown | length }} more</p>
+    {% elif carts_out %}<p>and 56 more, all synced today</p>{% endif %}
+    {% endif %}
+    {% endif %}
+  </div>
+</div>

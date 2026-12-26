@@ -1,0 +1,72 @@
+{# sops/cart-chromebooks/screens/computer.html #}
+{% set admin = page in ("settings", "unit", "all") %}
+{% set sheet = page in ("sheet", "sheet-devices") %}
+<div class="cc">
+  <div class="cc-ticket">
+    {% if back %}
+    <b>Wednesday, 1:15 PM</b>
+    <p data-watch>Your own note says: the spare, LF4K2950, isn’t in carts.csv. Move it back to Spares. It’s on your desk again, and the student has closed the exam app.</p>
+    {% elif early %}
+    <b>Wednesday, 1:00 PM</b>
+    <p data-watch>The exam is over. All three carts need their Chromebooks back.</p>
+    {% elif found and not ready %}
+    <b>Tuesday, 2:00 PM</b>
+    <p data-watch>The spare is LF4K2950. It’s on your desk, switched on and already enrolled. Its unit is Spares, so make a note to move it back there after the exam.</p>
+    {% elif found %}
+    <b>Tuesday, 2:30 PM</b>
+    <p data-watch>Ms. Vance needs one Chromebook back in the Art cart, and the gym can do without one. It’s LF4K2902.</p>
+    {% elif fix == "done" %}
+    <b>Tuesday, 1:50 PM</b>
+    <p data-watch>The exam is tomorrow at 9:00 AM. Your colleague did the same steps on LF4K2931.</p>
+    {% elif seen %}
+    <b>Tuesday, 1:30 PM</b>
+    <p data-watch>LF4K2903 is on your desk. A colleague has LF4K2931.</p>
+    {% else %}
+    <b>Monday, 8:00 AM</b>
+    <p data-watch>The Grade 8 music theory exam is on Wednesday at 9:00 AM in the gym. It needs 60 Chromebooks from three carts. You have a list of their serial numbers.</p>
+    {% endif %}
+  </div>
+  <div class="cc-browser">
+    {% for do, text, here in (("admin", "Google Admin", admin), ("sheets", "Exam list", sheet), ("gam-tab", "GAM", page == "gam"), ("spare", "Chromebook LF4K2950", page == "spare") if found else ("unsynced", "Chromebook LF4K2903", page == "unsynced") if seen else ("chromebook", "Chromebook LF4K2901", page == "chromebook")) %}
+    <button type="button" data-do="{{ do }}"{% if here %} aria-current="true"{% endif %}>{{ text }}</button>
+    {% endfor %}
+  </div>
+  {% if admin %}
+  {% include "admin.html" %}
+  {% elif sheet %}
+  {% include "sheet.html" %}
+  {% elif page == "gam" %}
+  {% include "gam.html" %}
+  {% elif page == "unsynced" %}
+  {% include "unsynced.html" %}
+  {% elif page == "spare" %}
+  {% include "spare.html" %}
+  {% else %}
+  <div class="cc-bar"><b>Chromebook LF4K2901</b></div>
+  <div class="cc-page">
+    <div class="cc-laptop" data-watch>
+      <h3>{{ "QuizLantern" if tested else "Sign in to your Chromebook" }}</h3>
+      <p>{{ "The exam app opened by itself." if tested else "Larkfield School" }}</p>
+    </div>
+    <button type="button" data-do="restart"{% if tested %} disabled{% endif %}>Restart</button>
+  </div>
+  {% endif %}
+  {% if popup == "move" %}
+  <div class="cc-shade">
+    <div role="dialog" aria-modal="true" aria-labelledby="cc-move" class="cc-ask">
+      <h3 id="cc-move">Move {{ picked }}</h3>
+      <label>Move to
+        <select data-do="to">
+          {% for choice in ("Choose a unit", "Exam", "Library cart", "Science cart", "Art cart", "Spares") %}
+          <option{% if choice == to %} selected{% endif %}>{{ choice }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <div class="cc-foot">
+        <button type="button" data-do="cancel" data-escape>Cancel</button>
+        <button type="button" class="cc-blue" data-do="confirm-move">Move</button>
+      </div>
+    </div>
+  </div>
+  {% endif %}
+</div>

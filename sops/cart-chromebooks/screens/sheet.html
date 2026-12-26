@@ -1,0 +1,76 @@
+{# sops/cart-chromebooks/screens/sheet.html #}
+{% set columns = ["serialNumber", "deviceId", "orgUnitPath"] if first else ["deviceId", "serialNumber", "orgUnitPath"] %}
+{% set right = {"LF4K2901": ["7c1e-0a41", "/Carts/Library"], "LF4K2902": ["7c1e-0b87", "/Carts/Art"], "LF4K2903": ["7c1e-0c15", "/Carts/Science"]} %}
+<div class="cc-bar cc-green"><b>Exam list</b> <span>Google Sheets</span></div>
+<div class="cc-page">
+  <div class="cc-line">
+    <button type="button" data-do="list-tab"{% if page == "sheet" %} aria-current="true"{% endif %}>Exam list</button>
+    <button type="button" data-do="devices-tab"{% if page == "sheet-devices" %} aria-current="true"{% endif %}{% if export != "done" %} disabled{% endif %}>Devices</button>
+  </div>
+  {% if page == "sheet-devices" %}
+  <button type="button" data-do="move-column"{% if first %} disabled{% endif %}>Move serialNumber first</button>
+  <table class="cc-table cc-cells">
+    <thead>
+      <tr><td></td><th>A</th><th>B</th><th>C</th></tr>
+      <tr><th>1</th>{% for name in columns %}<th>{{ name }}</th>{% endfor %}</tr>
+    </thead>
+    <tbody>
+      {% for serial, id, unit in (("LF4K2903", "7c1e-0c15", "/Carts/Science"), ("LF4K1187", "7c1e-09f2", "/Staff"), ("LF4K2901", "7c1e-0a41", "/Carts/Library"), ("LF4K2902", "7c1e-0b87", "/Carts/Art")) %}
+      <tr><th>{{ loop.index + 1 }}</th><td>{{ serial if first else id }}</td><td>{{ id if first else serial }}</td><td>{{ unit }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <p>and 210 more rows</p>
+  {% else %}
+  {% if ids != "exact-down" %}
+  <div class="cc-cell">
+    <form class="cc-type" data-do="look-up-id">
+      <label for="cc-b2">B2</label>
+      <input id="cc-b2" name="value" maxlength="60" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="Formula for B2"{% if export != "done" %} disabled{% endif %}>
+      <button class="cc-blue"{% if export != "done" %} disabled{% endif %}>Enter</button>
+    </form>
+    <button type="button" data-do="fill-ids"{% if ids not in ("exact", "loose") %} disabled{% endif %}>Fill down</button>
+  </div>
+  {% elif homes != "down" %}
+  <div class="cc-cell">
+    <form class="cc-type" data-do="look-up-cart">
+      <label for="cc-c2">C2</label>
+      <input id="cc-c2" name="value" maxlength="60" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="Formula for C2">
+      <button class="cc-blue">Enter</button>
+    </form>
+    <button type="button" data-do="fill-carts"{% if homes != "exact" %} disabled{% endif %}>Fill down</button>
+  </div>
+  {% else %}
+  {% for do, letter, named in (("name-id", "B", head_id), ("name-cart", "C", head_cart)) if not named %}
+  <form class="cc-type" data-do="{{ do }}">
+    <label for="cc-{{ do }}">{{ letter }}1</label>
+    <input id="cc-{{ do }}" name="value" maxlength="60" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="Name of column {{ letter }}">
+    <button class="cc-blue">Enter</button>
+  </form>
+  {% endfor %}
+  <div class="cc-line">
+    <button type="button" data-do="save-files"{% if saved == "good" %} disabled{% endif %}>Save both files</button>
+    {% if saved != "no" %}<span>Saved: exam.csv, carts.csv</span>{% endif %}
+  </div>
+  {% endif %}
+  <table class="cc-table cc-cells">
+    <thead>
+      <tr><td></td><th>A</th><th>B</th><th>C</th></tr>
+      <tr><th>1</th><th>Serial number</th><th>{{ "deviceId" if head_id else "Device ID" }}</th><th>{{ "orgUnitPath" if head_cart else "Original unit" }}</th></tr>
+    </thead>
+    <tbody>
+      {% for serial, (id, unit) in right.items() %}
+      {% set filled = ids in ("exact-down", "loose-down") or (loop.first and ids in ("exact", "loose")) %}
+      {% set wrong = ids == "loose-down" and serial == "LF4K2902" %}
+      <tr>
+        <th>{{ loop.index + 1 }}</th>
+        <td>{{ serial }}</td>
+        <td data-watch>{% if wrong %}7c1e-09f2{% elif filled %}{{ id }}{% elif ids == "na" and loop.first %}#N/A{% endif %}</td>
+        <td data-watch>{% if homes == "down" or (homes == "exact" and loop.first) %}{{ unit }}{% endif %}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <p>and 57 more rows</p>
+  {% endif %}
+</div>

@@ -1,0 +1,35 @@
+/* static/bench.css */
+#benches { container: bench / inline-size; }
+.panel.bench { overflow-x: auto; padding: 24px 18px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); font: 600 16px/1.3 var(--head); }
+.panel.bench:has(.bench-thing) { overflow-x: clip; }
+
+.bench-side { display: grid; gap: 10px; align-content: start; }
+.tile { display: flex; gap: 12px; align-items: center; min-height: 54px; padding: 0 14px; background: var(--line); font: 600 16px/1.2 var(--head); text-align: left; }
+.tile:hover { border-color: var(--text); }
+.tile svg { flex: none; }
+.tile-gap { min-height: 54px; border: 2px dashed var(--edge); border-radius: 9px; }
+.bench-thing { display: grid; justify-items: center; }
+.bench-hand { display: none; }
+.hand { display: grid; gap: 14px; justify-items: start; }
+.hand b { font: 700 19px/1.2 var(--head); }
+
+.arriving { animation: arrive .45s cubic-bezier(.23, 1, .32, 1); }
+.arriving[data-from=left] { --from: -60px; }
+.arriving[data-from=right] { --from: 60px; }
+.arriving[data-from=here] { animation: appear .25s .45s cubic-bezier(.23, 1, .32, 1) backwards; }
+@keyframes arrive { from { translate: var(--from, 0) 0; } }
+
+@container bench (min-width: 880px) {
+    .panel.bench:has(.bench-thing) { display: grid; grid-template-columns: 180px minmax(0, 1fr) 180px; }
+}
+@container bench (max-width: 879.9px) {
+    .bench-side { display: flex; flex-wrap: wrap; margin-bottom: 14px; }
+    .bench-thing + .bench-side { margin: 14px 0 0; }
+    .tile, .tile-gap { flex: 1 1 140px; min-height: 48px; }
+}
+@media (max-width: 900px) {
+    .panel.bench { padding: 14px 12px 12px; border-radius: 0 0 14px 14px; }
+    .hand { display: none; }
+    .bench-hand { display: flex; gap: 12px; align-items: center; justify-content: space-between; margin-top: 12px; padding: 10px 12px; background: var(--line); border-radius: 10px; }
+    .bench-hand button { flex: none; white-space: nowrap; }
+}

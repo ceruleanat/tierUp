@@ -1,0 +1,33 @@
+{# sops/cart-chromebooks/screens/unsynced.html #}
+{% set says = {
+  "off": ("The screen is off", "It’s been in the cart since Sep 28."),
+  "on": ("Sign in to your Chromebook", "Not connected to Wi-Fi"),
+  "wifi": ("Sign in to your Chromebook", "Connected to Wi-Fi"),
+  "in": ("New tab", "You’re signed in."),
+  "policy": ("Policies", "chrome://policy"),
+  "reloaded": ("Policies", "chrome://policy"),
+  "done": ("QuizLantern", "The exam app opened by itself."),
+} %}
+<div class="cc-bar"><b>Chromebook LF4K2903</b></div>
+<div class="cc-page">
+  {% if fix == "in" %}
+  <form class="cc-type" data-do="policy-address">
+    <label for="cc-address">Address</label>
+    <input id="cc-address" name="value" autocomplete="off" spellcheck="false">
+    <button type="submit" class="cc-blue">Go</button>
+  </form>
+  {% endif %}
+  <div class="cc-laptop" data-watch>
+    <h3>{{ says[fix][0] }}</h3>
+    <p>{{ says[fix][1] }}</p>
+    {% if fix in ("policy", "reloaded") %}
+    <button type="button" data-do="reload-policies"{% if fix == "reloaded" %} disabled{% endif %}>Reload policies</button>
+    {% endif %}
+  </div>
+  <div class="cc-line">
+    {% if fix == "off" %}<button type="button" data-do="turn-on">Turn on</button>{% endif %}
+    {% if fix == "on" %}<button type="button" data-do="join-wifi">Connect to Wi-Fi</button>{% endif %}
+    {% if fix in ("on", "wifi") %}<button type="button" data-do="sign-in"{% if fix == "on" %} disabled{% endif %}>Sign in</button>{% endif %}
+    {% if fix in ("policy", "reloaded") %}<button type="button" data-do="restart-unsynced">Restart</button>{% endif %}
+  </div>
+</div>

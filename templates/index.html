@@ -1,0 +1,64 @@
+<!-- templates/index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Tier Up</title>
+    <meta name="description" content="Tier Up: SOP Runthrough. Practice the ticket before it’s real, on drawn screens where every mistake can be put right.">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%231F1C24'/%3E%3Cpath d='M-2 18L18-2M4 24L24 4M14 30L30 14' stroke='%23B9A7C9' stroke-width='5'/%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Barlow+Semi+Condensed:wght@500;600;700&display=swap">
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="stylesheet" href="/static/shelf.css">
+    <link rel="stylesheet" href="/static/results.css">
+    <link rel="stylesheet" href="/static/bench.css">
+    <link rel="stylesheet" id="look">
+</head>
+<body>
+    <p id="say" class="unseen" role="status"></p>
+
+    <div id="page-shelf">
+        <header class="bar home">
+            <h1 id="shelf-title" tabindex="-1">Tier Up <span class="full">SOP Runthrough</span></h1>
+            <div class="about">
+                <p class="tagline">Practice the ticket before it’s real.</p>
+                <p class="soft">This is a training demo with a made-up school. Real admin screens may look different.</p>
+            </div>
+        </header>
+        <main class="shelf">
+            <p id="shelf-notice" class="note" hidden></p>
+            <ul id="cards" class="cards"></ul>
+        </main>
+    </div>
+
+    <div id="page-results" hidden>
+        <header class="bar">
+            <p class="brand">Tier Up</p>
+            <button type="button" id="to-shelf">← All procedures</button>
+        </header>
+        <main class="results"><h1 id="results-title" tabindex="-1"></h1><div id="results"></div></main>
+    </div>
+
+    <div id="page-run" hidden>
+        <header class="bar">
+            <h1 id="run-title"></h1>
+            <ol id="stages" class="stages" aria-label="Stages"></ol>
+            <button type="button" id="leave">✕ Leave</button>
+        </header>
+        <main class="run">
+            <section class="tag" aria-label="What to do"><span class="hole" aria-hidden="true"></span><div id="tag"></div><p id="note" class="note" hidden></p></section>
+            <div id="work" class="work">
+                <div class="computers"><div id="tabs" class="tabs" role="group" aria-label="Where to look"></div><div id="panels"></div></div>
+                <div id="benches"></div>
+                <span id="look-here" class="look-here" aria-hidden="true" hidden>↓ Look here</span>
+            </div>
+        </main>
+    </div>
+
+    <noscript>Tier Up needs JavaScript turned on.</noscript>
+    <script id="shelf" type="application/json">{{ shelf|tojson }}</script>
+    <script type="module" src="/static/app.js"></script>
+</body>
+</html>

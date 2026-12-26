@@ -1,0 +1,425 @@
+{
+  "title": "Add an app to a Canvas course",
+  "place": "Larkfield School",
+  "questions": [],
+  "facts": {
+    "page": "home",
+    "tab": "details",
+    "popup": "none",
+    "opened": false,
+    "kind": "Manual Entry",
+    "tried": "",
+    "accepted": false,
+    "installed": false,
+    "link": "none",
+    "seen": false,
+    "left": false
+  },
+  "screens": [
+    {"id": "computer", "name": "Canvas", "kind": "computer"}
+  ],
+  "stages": [
+    {
+      "name": "Add the app",
+      "steps": [
+        {
+          "id": "open",
+          "title": "Open the app configurations",
+          "do": "In Course Navigation, press Settings. Press the Apps tab, then View App Configurations.",
+          "why": "Tidewater Lab is approved, but it isn’t in the course until somebody with the Canvas admin role adds it.",
+          "where": "computer",
+          "done": {"opened": true},
+          "hint": [
+            {"do": "settings", "when": {"page": "home"}},
+            {"do": "apps-tab", "when": {"tab": ["details", "navigation"]}},
+            {"do": "view-configurations"}
+          ],
+          "from": "To configure an app, click the View App Configurations button.",
+          "link": "https://community.instructure.com/en/instructure/kb/articles/660822"
+        },
+        {
+          "id": "client-id",
+          "title": "Find the app by its client ID",
+          "do": "Press + App. The help page calls this button Add App. Set Configuration Type to By Client ID, type the client ID from Owen’s message, then press Submit.",
+          "why": "Tidewater Lab is an LTI 1.3 app, and those have to be set up with a client ID.",
+          "where": "computer",
+          "done": {"accepted": true},
+          "hint": [
+            {"do": "settings", "when": {"page": "home"}},
+            {"do": "apps-tab", "when": {"tab": ["details", "navigation"]}},
+            {"do": "view-configurations", "when": {"tab": "apps"}},
+            {"do": "add-app", "when": {"popup": "none"}},
+            {"do": "client-id", "value": "104170000000000236", "when": {"kind": "By Client ID"}},
+            {"do": "configuration-type", "value": "By Client ID"}
+          ],
+          "from": "Enter the client ID in the Client ID field. Then click the Submit button.",
+          "link": "https://community.instructure.com/en/instructure/kb/articles/660822"
+        },
+        {
+          "id": "install",
+          "title": "Install the app",
+          "do": "Check that the box names Tidewater Lab, then press Install. The app then shows under App Configurations.",
+          "why": "Canvas has only found the app so far. Installing it is what adds it to the course.",
+          "where": "computer",
+          "done": {"installed": true},
+          "hint": [{"do": "install"}],
+          "from": "To install the app, click the Install button.",
+          "link": "https://community.instructure.com/en/instructure/kb/articles/660822"
+        }
+      ]
+    },
+    {
+      "name": "Show it to students",
+      "steps": [
+        {
+          "id": "enable",
+          "title": "Enable the app’s link",
+          "do": "Press the Navigation tab in Settings. Find Tidewater Lab in the hidden section, press its Options icon (⋮) and choose Enable.",
+          "why": "the link starts in the hidden section, where students can’t see it.",
+          "where": "computer",
+          "done": {"link": ["enabled", "shown"]},
+          "hint": [
+            {"do": "settings", "when": {"page": "home"}},
+            {"do": "navigation-tab", "when": {"tab": ["details", "apps", "configurations"]}},
+            {"do": "options"}
+          ],
+          "from": "To enable a link in the hidden section, click the Options icon and select the Enable option.",
+          "link": "https://community.instructure.com/en/instructure/kb/articles/660741"
+        },
+        {
+          "id": "save",
+          "title": "Save the Navigation tab",
+          "do": "Press Save at the bottom of the tab. Tidewater Lab then shows in Course Navigation.",
+          "why": "Save is the last thing the help page tells you to press. Students get the link once it’s in the course menu.",
+          "where": "computer",
+          "done": {"link": "shown"},
+          "hint": [{"do": "save"}],
+          "from": "Click the Save button.",
+          "link": "https://community.instructure.com/en/instructure/kb/articles/660741"
+        }
+      ]
+    },
+    {
+      "name": "Check it",
+      "steps": [
+        {
+          "id": "student-view",
+          "title": "Look at the course as a student",
+          "do": "Press Home, then View as Student. Look for Tidewater Lab in the course menu.",
+          "why": "Student View shows the course the way students see it.",
+          "where": "computer",
+          "done": {"seen": true},
+          "hint": [
+            {"do": "home", "when": {"page": "settings"}},
+            {"do": "view-as-student", "when": {"page": "home"}},
+            {"do": "in-menu", "value": "there"}
+          ],
+          "from": "To view the page as a test student, click the View as Student button.",
+          "link": "https://community.instructure.com/en/instructure/kb/articles/661143"
+        },
+        {
+          "id": "leave",
+          "title": "Leave Student View",
+          "do": "Press Leave Student View in the bar at the bottom.",
+          "why": "it takes you back to your own view of the course. Students can’t see Settings, for example.",
+          "where": "computer",
+          "done": {"left": true},
+          "hint": [{"do": "leave-student-view"}],
+          "from": "To return to your course in the instructor view, click the Leave Student View button.",
+          "link": "https://community.instructure.com/en/instructure/kb/articles/661143"
+        }
+      ]
+    }
+  ],
+  "asks": {
+    "in-menu": {
+      "step": "student-view",
+      "when": {"page": "student"},
+      "prompt": "Is Tidewater Lab in the course menu?",
+      "again": "Look again. Read down the course menu.",
+      "choices": [
+        {"id": "there", "text": "Yes, it’s there", "when": {"link": "shown"}, "set": {"seen": true}},
+        {"id": "missing", "text": "No, it’s missing", "when": {"link": ["none", "hidden"]}}
+      ]
+    }
+  },
+  "actions": {
+    "home": {
+      "label": "Home",
+      "cases": [
+        {
+          "when": {"link": "enabled"}, "set": {"page": "home", "tab": "details", "link": "hidden"},
+          "slip": "not-saved"
+        },
+        {"set": {"page": "home", "tab": "details", "popup": "none"}}
+      ]
+    },
+    "settings": {
+      "label": "Settings",
+      "cases": [
+        {
+          "when": {"link": "enabled"}, "set": {"tab": "details", "link": "hidden"},
+          "slip": "not-saved"
+        },
+        {"set": {"page": "settings", "tab": "details", "popup": "none"}}
+      ]
+    },
+    "apps-tab": {
+      "label": "Apps",
+      "cases": [
+        {
+          "when": {"link": "enabled"}, "set": {"tab": "apps", "link": "hidden"},
+          "slip": "not-saved"
+        },
+        {"set": {"tab": "apps", "popup": "none"}}
+      ]
+    },
+    "navigation-tab": {
+      "label": "Navigation",
+      "cases": [{"set": {"tab": "navigation", "popup": "none"}}]
+    },
+    "view-configurations": {
+      "label": "View App Configurations",
+      "cases": [{"set": {"tab": "configurations", "opened": true}}]
+    },
+    "add-app": {
+      "label": "+ App",
+      "cases": [
+        {"when": {"installed": true}, "tell": "Tidewater Lab is installed already. It’s in the list."},
+        {"set": {"popup": "add", "kind": "Manual Entry", "tried": ""}}
+      ]
+    },
+    "configuration-type": {
+      "label": "Configuration Type",
+      "takes": ["Manual Entry", "By URL", "Paste XML", "By Client ID", "By LTI 2 Registration URL"],
+      "cases": [{"set": {"kind": "$value", "tried": ""}}]
+    },
+    "submit": {
+      "label": "Submit",
+      "cases": [{"tell": "Owen gave you a client ID, so set Configuration Type to By Client ID first."}]
+    },
+    "client-id": {
+      "label": "Client ID",
+      "takes": "text",
+      "cases": [
+        {
+          "when": {"$value": "104170000000000236"},
+          "set": {"popup": "found", "tried": "", "accepted": true}
+        },
+        {"when": {"$value": ""}, "tell": "Type the client ID from Owen’s message first."},
+        {"when": {"$value": ["20418", "request 20418"]}, "set": {"tried": "$value"}, "slip": "wrong-number"},
+        {"set": {"tried": "$value"}, "tell": "That isn’t the client ID in Owen’s message. Compare the two."}
+      ]
+    },
+    "cancel": {
+      "label": "Cancel",
+      "cases": [
+        {
+          "when": {"popup": "found"}, "set": {"popup": "none", "accepted": false},
+          "tell": "The box closed, and the app wasn’t installed."
+        },
+        {"set": {"popup": "none", "tried": ""}}
+      ]
+    },
+    "install": {
+      "label": "Install",
+      "cases": [{"set": {"popup": "none", "installed": true, "link": "hidden"}}]
+    },
+    "options": {
+      "label": "Options for Tidewater Lab",
+      "cases": [
+        {"when": {"popup": "options"}, "set": {"popup": "none"}},
+        {"set": {"popup": "options"}}
+      ]
+    },
+    "enable": {
+      "label": "Enable",
+      "cases": [{"set": {"popup": "none", "link": "enabled"}}]
+    },
+    "move": {
+      "label": "Move",
+      "cases": [
+        {
+          "set": {"popup": "none"},
+          "tell": "Move only moves a link within its own section, so this one would still be hidden."
+        }
+      ]
+    },
+    "save": {
+      "label": "Save",
+      "cases": [
+        {"when": {"link": "enabled"}, "set": {"link": "shown", "popup": "none"}},
+        {"when": {"link": "shown"}, "tell": "This is saved already."},
+        {"set": {"popup": "none"}, "tell": "Nothing has changed on this tab yet."}
+      ]
+    },
+    "app-link": {
+      "label": "Tidewater Lab",
+      "cases": [
+        {"when": {"page": "student"}, "slip": "student-test"},
+        {"tell": "The link is in the menu. What the app itself shows isn’t part of this job."}
+      ]
+    },
+    "view-as-student": {
+      "label": "View as Student",
+      "cases": [{"set": {"page": "student"}}]
+    },
+    "leave-student-view": {
+      "label": "Leave Student View",
+      "cases": [
+        {"when": {"seen": true}, "set": {"page": "home", "left": true}},
+        {"set": {"page": "home"}}
+      ]
+    }
+  },
+  "edges": [
+    {
+      "id": "wrong-number",
+      "name": "Two numbers in one message",
+      "from": "The message has two numbers, and typing the request number gives the error in answer 8.",
+      "did": "you typed the request number",
+      "turn": "Type the other number",
+      "tell": "Canvas looks for an app with that client ID, and there isn’t one. 20418 is the number of the request.",
+      "fix": "In the same box, type the number after Client ID in Owen’s message, then press Submit.",
+      "fixed": {"accepted": true},
+      "recover": [
+        {"do": "settings", "when": {"page": "home"}},
+        {"do": "apps-tab", "when": {"tab": ["details", "navigation"]}},
+        {"do": "view-configurations", "when": {"tab": "apps"}},
+        {"do": "add-app", "when": {"popup": "none"}},
+        {"do": "client-id", "value": "104170000000000236", "when": {"kind": "By Client ID"}},
+        {"do": "configuration-type", "value": "By Client ID"}
+      ],
+      "spot": {
+        "goal": "Install Tidewater Lab in this course",
+        "detail": "Owen’s message has what you need.",
+        "before": "client-id",
+        "done": {"installed": true},
+        "solution": [
+          {"do": "add-app"},
+          {"do": "configuration-type", "value": "By Client ID"},
+          {"do": "client-id", "value": "104170000000000236"},
+          {"do": "install"}
+        ],
+        "clean": "You typed the client ID. The other number in the message only names the request.",
+        "slipped": "The message has two numbers. Canvas only finds the app by the one after Client ID."
+      },
+      "fix-it": {
+        "goal": "Canvas can’t find this app. Get it installed.",
+        "detail": "Somebody else started this and stopped at the error.",
+        "before": "client-id",
+        "then": [
+          {"do": "add-app"},
+          {"do": "configuration-type", "value": "By Client ID"},
+          {"do": "client-id", "value": "20418"}
+        ],
+        "done": {"installed": true},
+        "solution": [{"do": "client-id", "value": "104170000000000236"}, {"do": "install"}],
+        "clean": "They had typed the request number. With the client ID, Canvas found the app.",
+        "slipped": "The error shows the number that was typed. Compare it with the client ID in the message."
+      }
+    },
+    {
+      "id": "not-saved",
+      "name": "Enabled but not saved",
+      "from": "Enabled but not saved. Leaving the Navigation tab without Save, see 12.",
+      "did": "you left the Navigation tab without pressing Save",
+      "turn": "Enable it again, then save",
+      "tell": "You left before pressing Save, so the change is gone. Tidewater Lab is hidden again, and it isn’t in the course menu.",
+      "fix": "Go back to the Navigation tab in Settings, enable Tidewater Lab again and press Save.",
+      "fixed": {"link": "shown"},
+      "recover": [
+        {"do": "settings", "when": {"page": "home"}},
+        {"do": "navigation-tab", "when": {"tab": ["details", "apps", "configurations"]}},
+        {"do": "options", "when": {"link": "hidden"}},
+        {"do": "save"}
+      ],
+      "spot": {
+        "goal": "Put Tidewater Lab in the course menu",
+        "detail": "It’s installed, but students can’t see its link yet.",
+        "before": "enable",
+        "done": {"link": "shown"},
+        "solution": [{"do": "navigation-tab"}, {"do": "options"}, {"do": "enable"}, {"do": "save"}],
+        "clean": "You enabled the link and saved the tab, so the link is in the course menu.",
+        "slipped": "Enabling a link isn’t kept until you press Save at the bottom of the Navigation tab."
+      },
+      "fix-it": {
+        "goal": "Students can’t find Tidewater Lab. Put it in their menu.",
+        "detail": "Somebody says they turned it on this morning.",
+        "before": "enable",
+        "then": [{"do": "navigation-tab"}, {"do": "options"}, {"do": "enable"}, {"do": "home"}],
+        "done": {"link": "shown"},
+        "solution": [
+          {"do": "settings"}, {"do": "navigation-tab"}, {"do": "options"}, {"do": "enable"}, {"do": "save"}
+        ],
+        "clean": "They had enabled the link and left without saving. You enabled it again and pressed Save.",
+        "slipped": "The link was lost the same way again. It only stays once you press Save."
+      }
+    },
+    {
+      "id": "student-test",
+      "name": "Testing the app in Student View",
+      "from": "Pressing Tidewater Lab there doesn't work and doesn't mean the install failed.",
+      "did": "you tried the app in Student View",
+      "turn": "Go back to your own view",
+      "tell": "External apps don’t work in Student View. This says nothing about your install.",
+      "fix": "Check that the link is in the course menu, then press Leave Student View.",
+      "fixed": {"page": "home"},
+      "recover": [
+        {"do": "in-menu", "value": "there", "when": {"seen": false}},
+        {"do": "leave-student-view"}
+      ],
+      "spot": {
+        "goal": "Make sure students have Tidewater Lab in their menu",
+        "detail": "The app is installed and its link is saved. Finish back in your own view.",
+        "before": "student-view",
+        "done": {"left": true},
+        "solution": [
+          {"do": "home"}, {"do": "view-as-student"}, {"do": "in-menu", "value": "there"}, {"do": "leave-student-view"}
+        ],
+        "clean": "You checked for the link and left it at that. Student View shows the menu, but external apps don’t work there.",
+        "slipped": "External apps don’t work in Student View. Use it to check that the link is there, not to try the app."
+      },
+      "fix-it": {
+        "goal": "Somebody says the install failed. Did it?",
+        "detail": "They tried Tidewater Lab right here. Finish their check, and end in your own view.",
+        "before": "student-view",
+        "then": [{"do": "home"}, {"do": "view-as-student"}, {"do": "app-link"}],
+        "done": {"left": true},
+        "solution": [{"do": "in-menu", "value": "there"}, {"do": "leave-student-view"}],
+        "clean": "Nothing they saw meant the install failed. They tried the app in Student View, where external apps don’t work.",
+        "slipped": "Trying the app in Student View again tells you nothing new. External apps don’t work there."
+      }
+    }
+  ],
+  "path": [
+    {"do": "settings"},
+    {"do": "apps-tab"},
+    {"do": "view-configurations"},
+    {"do": "add-app"},
+    {"do": "configuration-type", "value": "By Client ID"},
+    {"do": "client-id", "value": "104170000000000236"},
+    {"do": "install"},
+    {"do": "navigation-tab"},
+    {"do": "options"},
+    {"do": "enable"},
+    {"do": "save"},
+    {"do": "home"},
+    {"do": "view-as-student"},
+    {"do": "in-menu", "value": "there"},
+    {"do": "leave-student-view"}
+  ],
+  "always": [
+    {"do": "install", "when": {"popup": "found"}},
+    {"do": "enable", "when": {"popup": "options"}},
+    {"do": "leave-student-view", "when": {"page": "student", "link": ["none", "hidden"]}}
+  ],
+  "whole": {
+    "goal": "Let students open Tidewater Lab from the course menu",
+    "detail": "Tessa Marlow teaches Marine Biology 1 and asked for it. Owen on your IT team approved it. Add it to the course, and check the menu as a student sees it."
+  },
+  "end": {
+    "title": "Tidewater Lab is in the course menu",
+    "text": "The app is installed, its link is saved, and you saw it the way students do."
+  }
+}

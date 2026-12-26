@@ -1,0 +1,10 @@
+{# tests/tiny_sop/screens/bench.html #}
+{% if held != "green" %}<button data-do="take-green">Green can</button>{% endif %}
+{% if held != "red" %}<button data-do="take-red">Red can</button>{% endif %}
+<button data-do="pour">The pot</button>
+<p id="tiny-pot">{{ {"nothing": "Dry soil", "water": "Dark soil", "food": "Drooping leaves"}[poured] }}</p>
+{% if poured == "food" %}<button data-do="rinse">Rinse the pot</button>{% endif %}
+{% if held != "nothing" %}
+<p data-held>You're holding the {{ held }} can.</p>
+<button data-do="put-down" data-escape>Put it down</button>
+{% endif %}

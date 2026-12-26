@@ -1,0 +1,187 @@
+{# sops/one-class-site/screens/computer.html #}
+{% set urls = page in ("url-school", "url-students", "url-group") %}
+{% set tester = page in ("student", "site", "games") %}
+{% macro press(do, text, here=false) %}
+<button type="button" data-do="{{ do }}"{% if here %} aria-current="true"{% endif %}>{{ text }}</button>
+{% endmacro %}
+{% macro old_blocks() %}
+<ul><li>games.example</li><li>chatpal.example</li><li>sketchbot.example</li></ul>
+{% endmacro %}
+{% macro add_url() %}
+<form class="oc-add" data-do="exception">
+  <input name="value" maxlength="60" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="URL to allow">
+  <button>Add</button>
+</form>
+{% endmacro %}
+<div class="oc">
+  <div class="oc-ticket">
+    <b>Ticket from Ms. Vance, art teacher</b>
+    <p>“My Digital Art class needs sketchbot.example. Only my class, please.”</p>
+  </div>
+  <div class="oc-browser">
+    {{ press("help-desk", "Help desk", page == "ticket") }}
+    {{ press("admin", "Google Admin", page != "ticket" and not tester) }}
+    {{ press("test-student", "Test student", tester) }}
+  </div>
+  {% if page == "ticket" %}
+  <div class="oc-bar"><b>Help desk</b> <span>Larkfield School</span></div>
+  <div class="oc-main oc-plain">
+    <div class="oc-page">
+      <h3>Open a site for Digital Art</h3>
+      <table class="oc-table">
+        <tbody>
+          <tr><th>Asked by</th><td>Ms. Vance, art teacher</td></tr>
+          <tr><th>Site</th><td>sketchbot.example</td></tr>
+          <tr><th>For</th><td>Digital Art, 24 students</td></tr>
+          <tr><th>School admin approval</th><td data-watch><b>{{ "Approved by Principal Adeyemi, for Digital Art only" if approved else "None yet" }}</b></td></tr>
+        </tbody>
+      </table>
+      {% if not approved %}{{ press("ask-approval", "Ask for approval") }}{% endif %}
+    </div>
+  </div>
+  {% elif tester %}
+  <div class="oc-bar"><b>Chrome</b> <span>Signed in as Test Student</span></div>
+  <div class="oc-main oc-plain">
+    <div class="oc-page">
+      <h3>Try both sites</h3>
+      <div class="oc-line">
+        {{ press("try-site", "Open sketchbot.example", page == "site") }}
+        {{ press("try-games", "Open games.example", page == "games") }}
+      </div>
+      {% if page != "student" %}
+      {% set opens = (saved != "no" or whole in ("saved", "undoing")) if page == "site" else saved == "some" %}
+      <div class="oc-site">
+        <h3>{{ "sketchbot.example" if page == "site" else "games.example" }} {{ "opens" if opens else "is blocked" }}</h3>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+  {% else %}
+  <div class="oc-bar"><b>Google Admin</b> <span>Larkfield School</span></div>
+  <div class="oc-main">
+    <nav class="oc-nav" aria-label="Admin console">
+      {{ press("directory", "Directory", not urls) }}
+      {{ press("devices", "Devices", urls) }}
+      <span>Apps</span>
+      <span>AI and agents</span>
+    </nav>
+    <div class="oc-page">
+      {% if page == "groups" %}
+      <h3>Groups</h3>
+      <button type="button" class="oc-blue" data-do="create-group"{% if group %} disabled{% endif %}>Create group</button>
+      <table class="oc-table">
+        <thead><tr><th>Group name</th><th>Members</th></tr></thead>
+        <tbody>
+          {% if group %}
+          <tr><td>{{ press("open-group", "Digital Art AI") }}</td><td>{{ "25" if members else "0" }}</td></tr>
+          {% endif %}
+          <tr><td>Grade 8</td><td>96</td></tr>
+          <tr><td>Teachers</td><td>31</td></tr>
+        </tbody>
+      </table>
+      {% elif page == "group" %}
+      <h3>Digital Art AI</h3>
+      <b>Members</b>
+      <button type="button" class="oc-blue" data-do="add-members"{% if members %} disabled{% endif %}>Add members</button>
+      {% if members %}
+      <table class="oc-table">
+        <thead><tr><th>Name</th><th>Role</th></tr></thead>
+        <tbody>
+          <tr><td>Ana Reyes</td><td>Member</td></tr>
+          <tr><td>Leo Park</td><td>Member</td></tr>
+          <tr><td>Test Student</td><td>Member</td></tr>
+        </tbody>
+      </table>
+      <p>and 22 more</p>
+      {% else %}
+      <p>Nobody is in this group yet.</p>
+      {% endif %}
+      {% else %}
+      <h3>URL blocking</h3>
+      <div class="oc-split">
+        <div class="oc-side">
+          <b>Organizational units</b>
+          {{ press("pick-school", "Larkfield School", page == "url-school") }}
+          {{ press("pick-students", "Students", page == "url-students") }}
+          <b>Groups</b>
+          {% if group %}{{ press("pick-group", "Digital Art AI", page == "url-group") }}{% else %}<b>None yet</b>{% endif %}
+        </div>
+        <div class="oc-part">
+          {% if page == "url-group" %}
+          <div class="oc-note">
+            <b>Your note: blocked for Students</b>
+            {{ old_blocks() }}
+            <button type="button" data-do="copy-list"{% if old != "none" %} disabled{% endif %}>{{ "Copy" if old == "none" else "Copied" }}</button>
+          </div>
+          <b>Blocked URLs</b>
+          <div class="oc-box">
+            {% if old == "pasted" %}{{ old_blocks() }}{% else %}
+            <p>None</p>
+            <div><button type="button" data-do="paste-list"{% if old == "none" %} disabled{% endif %}>Paste</button></div>
+            {% endif %}
+          </div>
+          <b>Blocked URL exceptions</b>
+          <div class="oc-box">
+            {% if added %}<p>sketchbot.example</p>{% else %}<p>None</p>{{ add_url() }}{% endif %}
+          </div>
+          {% elif page == "url-students" %}
+          <b>Blocked URLs</b>
+          <div class="oc-box">{{ old_blocks() }}</div>
+          <b>Blocked URL exceptions</b>
+          <div class="oc-box">
+            {% if whole in ("typed", "saved") %}
+            <div class="oc-line"><span>sketchbot.example</span> {{ press("take-out", "Take it out") }}</div>
+            {% else %}<p>None</p>{{ add_url() }}{% endif %}
+          </div>
+          {% else %}
+          <b>Blocked URLs</b>
+          <div class="oc-box"><p>None</p></div>
+          <b>Blocked URL exceptions</b>
+          <div class="oc-box"><p>None</p></div>
+          {% endif %}
+          {% if page != "url-school" %}
+          <div class="oc-line">
+            <button type="button" class="oc-blue" data-do="save">Save</button>
+            {% if (page == "url-group" and saved == "all") or (page == "url-students" and whole == "saved") %}<span>Saved</span>{% endif %}
+          </div>
+          {% endif %}
+        </div>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+  {% endif %}
+  {% if popup == "create" %}
+  <div class="oc-shade">
+    <div role="dialog" aria-modal="true" aria-labelledby="oc-create" class="oc-ask">
+      <h3 id="oc-create">Create group</h3>
+      <form data-do="group-name">
+        <label>Group name
+          <input name="value" maxlength="60" autocomplete="off">
+        </label>
+        <div class="oc-foot">
+          <button type="button" data-do="cancel" data-escape>Cancel</button>
+          <button class="oc-blue">Create group</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  {% elif popup == "members" %}
+  <div class="oc-shade">
+    <div role="dialog" aria-modal="true" aria-labelledby="oc-members" class="oc-ask">
+      <h3 id="oc-members">Add members to Digital Art AI</h3>
+      <label>Who to add
+        <select data-do="who">
+          {% for choice in ("Choose people", "All of Grade 8, 96 students", "Digital Art, 24 students and the test student") %}
+          <option{% if choice == who %} selected{% endif %}>{{ choice }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <div class="oc-foot">
+        <button type="button" data-do="cancel" data-escape>Cancel</button>
+        <button type="button" class="oc-blue" data-do="add-to-group">Add to group</button>
+      </div>
+    </div>
+  </div>
+  {% endif %}
+</div>

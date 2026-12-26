@@ -1,0 +1,176 @@
+{
+  "title": "Add an app to a Canvas course",
+  "place": "Larkfield School",
+  "questions": [
+    "What made-up client ID should Tessa type, and where does she read it?",
+    "Which tab is showing when the Settings page first opens?",
+    "When you press Add App, does a box open over the page, and what is in it besides Configuration Type, Client ID and Submit?",
+    "What does Configuration Type show before you change it, and what are its other choices?",
+    "What does the screen show after a client ID is accepted, and which buttons are there besides Install?",
+    "What happens if you press Submit but leave without pressing Install?",
+    "What does the screen show after you press Install, and how do you know it worked?",
+    "What exactly does the error message say when the client ID isn’t found, and where does it appear?",
+    "What puts that error right: typing the ID again in the same place, starting again from Add App, or something else?",
+    "What is in the Options menu of the hidden Tidewater Lab link besides Enable, and where in the list does the link go once it is enabled?",
+    "Is the change on the Navigation tab kept by itself, or is there something else to press, and what does the screen show then?",
+    "If there is something else to press, what happens when you leave the tab without pressing it?",
+    "Does the link appear in Course Navigation straight away, or only after the page loads again?",
+    "Is looking in Student View part of this job, and if so, from which page do you press View as Student?",
+    "In Student View, is the Tidewater Lab link in the course menu, and what happens when you press it, given that external apps don’t work for the Test Student?",
+    "One page says to press Placements to manage where the app displays, and another says that only applies to LTI 1.1 tools, so what does Tessa see under Placements for Tidewater Lab?",
+    "Which mistakes do people really make in this job, and for each one, what do they see and what puts it right?"
+  ],
+  "facts": {
+    "page": "home",
+    "tab": "none",
+    "opened": false,
+    "popup": "none",
+    "kind": "none",
+    "accepted": false,
+    "installed": false,
+    "link": "none",
+    "checked": false
+  },
+  "screens": [
+    {"id": "computer", "name": "Your computer", "kind": "computer"}
+  ],
+  "stages": [
+    {
+      "name": "Add the app",
+      "steps": [
+        {
+          "id": "open",
+          "title": "Open the app configurations",
+          "do": "In Course Navigation, press Settings. Press the Apps tab, then View App Configurations.",
+          "why": "your admin has approved Tidewater Lab, but you add it to your own course yourself.",
+          "where": "computer",
+          "done": {"opened": true},
+          "hint": [
+            {"do": "settings", "when": {"page": "home"}},
+            {"do": "apps-tab", "when": {"tab": ["none", "navigation"]}},
+            {"do": "view-configurations"}
+          ],
+          "from": "To configure an app, click the View App Configurations button.",
+          "link": "https://community.instructure.com/en/instructure/kb/articles/660822"
+        },
+        {
+          "id": "client-id",
+          "title": "Add the app by its client ID",
+          "do": "Press Add App. Set Configuration Type to By Client ID. Type the client ID in Client ID, then press Submit.",
+          "why": "apps that support LTI 1.3 have to be set up with a client ID.",
+          "where": "computer",
+          "done": {"accepted": true},
+          "hint": [
+            {"do": "add-app", "when": {"popup": "none"}},
+            {"do": "configuration-type", "value": "By Client ID"}
+          ],
+          "from": "Enter the client ID in the Client ID field. Then click the Submit button.",
+          "link": "https://community.instructure.com/en/instructure/kb/articles/660822"
+        },
+        {
+          "id": "install",
+          "title": "Install the app",
+          "do": "Press Install.",
+          "why": "this is what puts the app in your course.",
+          "where": "computer",
+          "done": {"installed": true},
+          "hint": [{"do": "install"}],
+          "from": "To install the app, click the Install button.",
+          "link": "https://community.instructure.com/en/instructure/kb/articles/660822"
+        }
+      ]
+    },
+    {
+      "name": "Show it to students",
+      "steps": [
+        {
+          "id": "enable",
+          "title": "Enable the app’s link",
+          "do": "Press Settings, then the Navigation tab. Find Tidewater Lab in the hidden section, press its Options icon and choose Enable.",
+          "why": "the link starts in the hidden section, where students can’t see it.",
+          "where": "computer",
+          "done": {"link": "shown"},
+          "hint": [
+            {"do": "navigation-tab", "when": {"tab": ["none", "apps"]}},
+            {"do": "options", "when": {"popup": "none"}},
+            {"do": "enable"}
+          ],
+          "from": "To enable a link in the hidden section, click the Options icon and select the Enable option.",
+          "link": "https://community.instructure.com/en/instructure/kb/articles/660741"
+        },
+        {
+          "id": "check",
+          "title": "Check the course menu",
+          "do": "Look for Tidewater Lab in Course Navigation.",
+          "why": "your students open the app from this menu.",
+          "where": "computer",
+          "done": {"checked": true},
+          "hint": [{"do": "menu", "value": "there"}],
+          "from": "View the Course Navigation Menu.",
+          "link": "https://community.instructure.com/en/instructure/kb/articles/660741"
+        }
+      ]
+    }
+  ],
+  "asks": {
+    "menu": {
+      "step": "check",
+      "prompt": "Is Tidewater Lab in Course Navigation?",
+      "again": "Look again at the course menu.",
+      "choices": [
+        {"id": "there", "text": "Yes, it’s there", "when": {"link": "shown"}, "set": {"checked": true}},
+        {"id": "missing", "text": "No, it isn’t", "when": {"link": ["none", "hidden"]}}
+      ]
+    }
+  },
+  "actions": {
+    "settings": {
+      "label": "Settings",
+      "cases": [{"set": {"page": "settings"}}]
+    },
+    "apps-tab": {
+      "label": "Apps",
+      "cases": [{"set": {"tab": "apps"}}]
+    },
+    "view-configurations": {
+      "label": "View App Configurations",
+      "cases": [{"set": {"opened": true}}]
+    },
+    "add-app": {
+      "label": "Add App",
+      "cases": [{"set": {"popup": "add"}}]
+    },
+    "configuration-type": {
+      "label": "Configuration Type",
+      "takes": ["By Client ID"],
+      "cases": [{"set": {"kind": "$value"}}]
+    },
+    "install": {
+      "label": "Install",
+      "cases": [{"set": {"installed": true, "link": "hidden", "popup": "none"}}]
+    },
+    "navigation-tab": {
+      "label": "Navigation",
+      "cases": [{"set": {"tab": "navigation"}}]
+    },
+    "options": {
+      "label": "Options",
+      "cases": [{"set": {"popup": "options"}}]
+    },
+    "enable": {
+      "label": "Enable",
+      "cases": [{"set": {"link": "shown", "popup": "none"}}]
+    }
+  },
+  "edges": [],
+  "path": [],
+  "always": [],
+  "whole": {
+    "goal": "Let your students open Tidewater Lab from the course menu",
+    "detail": "Your Canvas admin has approved the app and given you a client ID for it."
+  },
+  "end": {
+    "title": "Tidewater Lab is in the course menu",
+    "text": "You added the app to Marine Biology 1 and showed its link to your students."
+  }
+}

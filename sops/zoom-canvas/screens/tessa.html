@@ -1,0 +1,67 @@
+{# sops/zoom-canvas/screens/tessa.html #}
+{% import "parts.html" as ui %}
+{% set who_calls = ui.caller(ui.control("Tessa"), "Somebody from outside the school tried to join my Monday class. How do I keep them out every week?") %}
+<div class="zm">
+<div class="zm-under">
+  {{ who_calls }}
+  <div>
+    {{ ui.browser("Zoom", "zoom.us") }}
+    <div class="zm-bar"><b>Zoom</b> <span>Tessa Marlow</span></div>
+    <div class="zm-main">
+      <nav class="zm-nav" aria-label="Zoom">
+        <span{% if page == "profile" %} class="zm-here"{% endif %}>Profile</span>
+        <button type="button" data-do="meetings"{% if page != "profile" %} aria-current="page"{% endif %}>Meetings</button>
+        <span>Settings</span>
+      </nav>
+      <div class="zm-page">
+        {% if page == "profile" %}
+        <h3>Profile</h3>
+        <p>Tessa Marlow</p>
+        {% elif page == "meetings" %}
+        <h3>Meetings</h3>
+        <div class="zm-row">
+          <span><b>Monday live class</b><br><small>Mondays, 10:00 AM (Recurring) · 818 4420 7731</small></span>
+          <button type="button" data-do="edit" aria-label="Edit Monday live class">Edit</button>
+        </div>
+        {% else %}
+        <h3>Edit Meeting</h3>
+        <p>Monday live class, all occurrences</p>
+        <b id="zm-security">Security</b>
+        <div class="zm-security" role="group" aria-labelledby="zm-security">
+          <button type="button" class="zm-check" role="checkbox" aria-checked="{{ "true" if auth else "false" }}" data-do="authentication"><span aria-hidden="true">{{ "☑" if auth else "☐" }}</span> Require authentication to join</button>
+          {% if auth %}
+          <select data-do="profile" aria-label="Who can join">
+            {% for choice in ("Sign in to Zoom", "Signed-in users in my account") %}
+            <option{% if choice == who %} selected{% endif %}>{{ choice }}</option>
+            {% endfor %}
+          </select>
+          {% endif %}
+        </div>
+        <div class="zm-foot">
+          <button type="button" class="zm-blue" data-do="save">Save</button>
+          <button type="button" data-do="cancel-edit">Cancel</button>
+        </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+{% if recurring %}
+<div role="dialog" aria-modal="true" aria-labelledby="zm-recurring" class="zm-over">
+  {# Drawn again on top of itself, so the caller's words can still be read while the box is open. #}
+  {{ who_calls }}
+  <div class="zm-shade">
+    <div class="zm-box">
+      <div class="zm-head">
+        <h3 id="zm-recurring">Edit Recurring Meeting</h3>
+        <button type="button" data-do="close-recurring" data-escape aria-label="Close">✕</button>
+      </div>
+      <div class="zm-foot">
+        <button type="button" data-do="this-occurrence">Edit This Occurrence</button>
+        <button type="button" data-do="all-occurrences">Edit All Occurrences</button>
+      </div>
+    </div>
+  </div>
+</div>
+{% endif %}
+</div>

@@ -1,0 +1,753 @@
+{
+  "title": "Borrow 60 cart Chromebooks for an exam",
+  "place": "Larkfield School",
+  "questions": [],
+  "facts": {
+    "page": "settings",
+    "popup": "",
+    "checked": false,
+    "choice": "Erase all local user data",
+    "data": false,
+    "export": "no",
+    "first": false,
+    "ids": "none",
+    "homes": "none",
+    "head_id": false,
+    "head_cart": false,
+    "saved": "no",
+    "picked": "none",
+    "to": "Choose a unit",
+    "one": "cart",
+    "tested": false,
+    "gam": "",
+    "seen": false,
+    "fix": "off",
+    "found": false,
+    "swapped": false,
+    "spare": "on",
+    "ready": false,
+    "early": false,
+    "back": false,
+    "returned": false,
+    "home": "closed"
+  },
+  "screens": [
+    {"id": "computer", "name": "Your computer", "kind": "computer"}
+  ],
+  "stages": [
+    {
+      "name": "Get ready",
+      "steps": [
+        {
+          "id": "check-guide",
+          "title": "Check the exam app against its guide",
+          "do": "Read the guide and choose the setting that doesn’t match it. Then put it right and press Save.",
+          "why": "if a Chromebook restarts or loses power during the exam, the student’s work shouldn’t be erased.",
+          "where": "computer",
+          "done": {"checked": true, "data": true},
+          "hint": [
+            {"do": "which-setting", "value": "user-data", "when": {"checked": false}},
+            {"do": "user-data", "value": "Do not erase all local user data", "when": {"page": "settings", "choice": "Erase all local user data"}},
+            {"do": "save-settings", "when": {"page": "settings"}},
+            {"do": "settings", "when": {"page": ["unit", "all"]}},
+            {"do": "admin"}
+          ],
+          "from": "to avoid student data loss if the device needs to be rebooted or loses power.",
+          "link": "https://support.google.com/chrome/a/answer/3273084"
+        },
+        {
+          "id": "export-devices",
+          "title": "Export every device",
+          "do": "Press Devices, then All devices, then Export. When the link appears under Your tasks, press Download CSV.",
+          "why": "GAM needs device IDs, and your list only has serial numbers. The file has both.",
+          "where": "computer",
+          "done": {"export": "done"},
+          "hint": [
+            {"do": "download", "when": {"page": ["unit", "all"], "export": "ready"}},
+            {"do": "export", "when": {"page": "all"}},
+            {"do": "all-devices", "when": {"page": "unit"}},
+            {"do": "devices", "when": {"page": "settings"}},
+            {"do": "admin"}
+          ],
+          "from": "A link appears in the top right, under Your tasks.",
+          "link": "https://support.google.com/chrome/a/answer/1698333"
+        },
+        {
+          "id": "look-up-ids",
+          "title": "Look up each device ID",
+          "do": "On the Devices tab of your sheet, move serialNumber to the first column. Then, in B2 of the exam list, type =VLOOKUP(A2, Devices!A:C, 2, FALSE) and fill it down.",
+          "why": "VLOOKUP only searches the first column. The 2 means the second column, and FALSE means an exact match.",
+          "where": "computer",
+          "done": {"ids": "exact-down"},
+          "hint": [
+            {"do": "move-column", "when": {"page": "sheet-devices", "first": false}},
+            {"do": "devices-tab", "when": {"page": "sheet", "first": false}},
+            {"do": "look-up-id", "value": "=VLOOKUP(A2, Devices!A:C, 2, FALSE)", "when": {"page": "sheet", "ids": ["none", "na", "loose", "loose-down"]}},
+            {"do": "fill-ids", "when": {"page": "sheet"}},
+            {"do": "list-tab", "when": {"page": "sheet-devices"}},
+            {"do": "sheets"}
+          ],
+          "from": "To return a non-error value, your search key must be in the first column of the range.",
+          "link": "https://support.google.com/docs/answer/3093318"
+        },
+        {
+          "id": "save-carts",
+          "title": "Look up each cart, and save both files",
+          "do": "In C2, type the same formula with a 3 in place of the 2, and fill it down. Name the columns deviceId and orgUnitPath. Then press Save both files.",
+          "why": "after the move, the Admin console only shows Exam. Your file remembers which cart each one came from.",
+          "where": "computer",
+          "done": {"homes": "down", "saved": ["good", "bad"]},
+          "hint": [
+            {"do": "look-up-cart", "value": "=VLOOKUP(A2, Devices!A:C, 3, FALSE)", "when": {"page": "sheet", "homes": "none"}},
+            {"do": "fill-carts", "when": {"page": "sheet", "homes": "exact"}},
+            {"do": "name-id", "value": "deviceId", "when": {"page": "sheet", "head_id": false}},
+            {"do": "name-cart", "value": "orgUnitPath", "when": {"page": "sheet", "head_cart": false}},
+            {"do": "save-files", "when": {"page": "sheet"}},
+            {"do": "list-tab", "when": {"page": "sheet-devices"}},
+            {"do": "sheets"}
+          ],
+          "from": "Look up which cart each one came from, and save both files.",
+          "link": "https://support.google.com/docs/answer/3093318"
+        }
+      ]
+    },
+    {
+      "name": "Move them",
+      "steps": [
+        {
+          "id": "try-one",
+          "title": "Move one Chromebook and test it",
+          "do": "In Google Admin, under All devices, tick LF4K2901 and move it to Exam. Then restart that Chromebook.",
+          "why": "new settings only work after a restart, and it’s easier to find a problem on one than on 60.",
+          "where": "computer",
+          "done": {"tested": true},
+          "hint": [
+            {"do": "restart", "when": {"page": "chromebook", "one": "exam"}},
+            {"do": "chromebook", "when": {"one": "exam"}},
+            {"do": "open-move", "when": {"page": "all", "picked": "LF4K2901"}},
+            {"do": "tick-2901", "when": {"page": "all"}},
+            {"do": "all-devices", "when": {"page": "unit"}},
+            {"do": "devices", "when": {"page": "settings"}},
+            {"do": "admin"}
+          ],
+          "from": "Check the box next to the device you want to move.",
+          "link": "https://support.google.com/chrome/a/answer/2978876"
+        },
+        {
+          "id": "move-rest",
+          "title": "Move the rest with GAM",
+          "do": "In GAM, type the command for exam.csv. Follow the pattern: the column is deviceId and the unit is /Exam. Then press Run.",
+          "why": "GAM reads the file and runs the command once for each row. The ~ tells it to take the value from that column.",
+          "where": "computer",
+          "done": {"gam": "moved"},
+          "hint": [
+            {"do": "gam-move", "value": "gam csv exam.csv gam update cros \"~deviceId\" ou \"/Exam\"", "when": {"page": "gam"}},
+            {"do": "gam-tab"}
+          ],
+          "from": "You can make substitutions in `<GAMArgumentList>` with values from the CSV file.",
+          "link": "https://github.com/GAM-team/GAM/wiki/Bulk-Processing"
+        },
+        {
+          "id": "find-unsynced",
+          "title": "Get the last ones to sync",
+          "do": "In the Exam unit, find the Chromebooks that haven’t synced. Turn LF4K2903 on, connect it to Wi-Fi and sign in. Go to chrome://policy, press Reload policies, and restart it. Then check Last policy sync again.",
+          "why": "a Chromebook only gets the exam settings when it syncs. Moving it isn’t enough.",
+          "where": "computer",
+          "done": {"found": true},
+          "hint": [
+            {"do": "what-is-left", "value": "two", "when": {"page": "unit", "seen": false}},
+            {"do": "still-not", "value": "spare", "when": {"page": "unit", "fix": "done"}},
+            {"do": "turn-on", "when": {"page": "unsynced", "fix": "off"}},
+            {"do": "join-wifi", "when": {"page": "unsynced", "fix": "on"}},
+            {"do": "sign-in", "when": {"page": "unsynced", "fix": "wifi"}},
+            {"do": "policy-address", "value": "chrome://policy", "when": {"page": "unsynced", "fix": "in"}},
+            {"do": "reload-policies", "when": {"page": "unsynced", "fix": "policy"}},
+            {"do": "restart-unsynced", "when": {"page": "unsynced", "fix": "reloaded"}},
+            {"do": "unsynced", "when": {"seen": true, "fix": ["off", "on", "wifi", "in", "policy", "reloaded"]}},
+            {"do": "exam-unit", "when": {"page": "all"}},
+            {"do": "devices", "when": {"page": "settings"}},
+            {"do": "admin"}
+          ],
+          "from": "Click Reload policies.",
+          "link": "https://support.google.com/chrome/a/answer/9024365"
+        },
+        {
+          "id": "ready-spare",
+          "title": "Get the spare ready",
+          "do": "In Google Admin, under All devices, move LF4K2950 to Exam. Then connect it to Wi-Fi, sign in, go to chrome://policy and press Reload policies. Check that both exam settings arrived, then restart it.",
+          "why": "the exam settings are device settings. They come from the unit it’s in, whoever signs in.",
+          "where": "computer",
+          "done": {"ready": true},
+          "hint": [
+            {"do": "open-move", "when": {"page": "all", "picked": "LF4K2950", "swapped": false}},
+            {"do": "tick-2950", "when": {"page": "all", "swapped": false}},
+            {"do": "all-devices", "when": {"page": "unit", "swapped": false}},
+            {"do": "devices", "when": {"page": "settings", "swapped": false}},
+            {"do": "admin", "when": {"swapped": false}},
+            {"do": "spare-wifi", "when": {"page": "spare", "spare": "on"}},
+            {"do": "spare-sign-in", "when": {"page": "spare", "spare": "wifi"}},
+            {"do": "spare-address", "value": "chrome://policy", "when": {"page": "spare", "spare": "in"}},
+            {"do": "spare-reload", "when": {"page": "spare", "spare": ["policy", "spares"]}},
+            {"do": "did-it-arrive", "value": "yes", "when": {"page": "spare", "spare": "exam"}},
+            {"do": "spare-restart", "when": {"page": "spare"}},
+            {"do": "spare"}
+          ],
+          "from": "To make settings for a specific group of devices, put the devices in an organizational unit.",
+          "link": "https://support.google.com/chrome/a/answer/1375678",
+          "checked": {
+            "note": "Checked against Google’s help pages, not tested on a device",
+            "pages": [
+              {"name": "Set device policies", "link": "https://support.google.com/chrome/a/answer/1375678"},
+              {"name": "Move a device", "link": "https://support.google.com/chrome/a/answer/2978876"},
+              {"name": "View and reload policies", "link": "https://support.google.com/chrome/a/answer/9024365"},
+              {"name": "Restart for kiosk settings", "link": "https://support.google.com/chrome/a/answer/9273974"},
+              {"name": "Chromebooks for exams", "link": "https://support.google.com/chrome/a/answer/3273084"}
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Put them back",
+      "steps": [
+        {
+          "id": "one-early",
+          "title": "Send one back early",
+          "do": "Read the new message. Tick LF4K2902, press Move, and send it to the cart it came from.",
+          "why": "for one Chromebook, the Admin console is quicker than a file.",
+          "where": "computer",
+          "done": {"early": true},
+          "hint": [
+            {"do": "open-move", "when": {"page": ["unit", "all"], "picked": "LF4K2902"}},
+            {"do": "tick-2902", "when": {"page": ["unit", "all"]}},
+            {"do": "devices", "when": {"page": "settings"}},
+            {"do": "admin"}
+          ],
+          "from": "Choose the organization that you want to move the device to.",
+          "link": "https://support.google.com/chrome/a/answer/2978876"
+        },
+        {
+          "id": "rest-back",
+          "title": "Put the rest back",
+          "do": "The exam is over. In GAM, finish the command so that each unit comes from the orgUnitPath column. Then press Run.",
+          "why": "each Chromebook goes back to its own cart, not all of them to one.",
+          "where": "computer",
+          "done": {"back": true},
+          "hint": [
+            {"do": "gam-back", "value": "\"~orgUnitPath\"", "when": {"page": "gam"}},
+            {"do": "gam-tab"}
+          ],
+          "from": "An argument containing exactly `~xxx` is replaced by the value of field xxx",
+          "link": "https://github.com/GAM-team/GAM/wiki/Bulk-Processing"
+        },
+        {
+          "id": "spare-back",
+          "title": "Move the spare back",
+          "do": "Read the new message and move LF4K2950 back to its own unit. Then sign in on it, go to chrome://policy and press Reload policies. Restart it, and check that the exam app no longer opens.",
+          "why": "the spare isn’t in your file, so GAM left it in Exam.",
+          "where": "computer",
+          "done": {"returned": true, "home": "done"},
+          "hint": [
+            {"do": "where-spare", "value": "spares", "when": {"returned": false}},
+            {"do": "spare-sign-in", "when": {"page": "spare", "home": "closed"}},
+            {"do": "spare-address", "value": "chrome://policy", "when": {"page": "spare", "home": "in"}},
+            {"do": "spare-reload", "when": {"page": "spare", "home": ["policy", "exam"]}},
+            {"do": "spare-restart", "when": {"page": "spare", "home": "reloaded"}},
+            {"do": "is-it-gone", "value": "no", "when": {"page": "spare"}},
+            {"do": "spare"}
+          ],
+          "from": "After the exam it goes back to its own unit.",
+          "link": "https://support.google.com/chrome/a/answer/2978876",
+          "checked": {
+            "note": "Checked against Google’s help pages, not tested on a device",
+            "pages": [
+              {"name": "Move a device", "link": "https://support.google.com/chrome/a/answer/2978876"},
+              {"name": "View and reload policies", "link": "https://support.google.com/chrome/a/answer/9024365"},
+              {"name": "Restart for kiosk settings", "link": "https://support.google.com/chrome/a/answer/9273974"},
+              {"name": "Chromebooks for exams", "link": "https://support.google.com/chrome/a/answer/3273084"}
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "asks": {
+    "which-setting": {
+      "step": "check-guide",
+      "when": {"checked": false},
+      "prompt": "Which setting doesn’t match the guide?",
+      "again": "Compare the two tables one row at a time.",
+      "choices": [
+        {"id": "app", "text": "App", "when": {"checked": true}},
+        {"id": "auto-launch", "text": "Auto-launch app", "when": {"checked": true}},
+        {"id": "user-data", "text": "User data", "set": {"checked": true}}
+      ]
+    },
+    "what-is-left": {
+      "step": "find-unsynced",
+      "when": {"page": "unit", "seen": false},
+      "prompt": "What’s left to do?",
+      "again": "Look at Last policy sync.",
+      "choices": [
+        {"id": "nothing", "text": "Nothing, GAM gave no error", "when": {"seen": true}},
+        {"id": "two", "text": "Check two Chromebooks that haven’t synced", "set": {"seen": true}, "tell": "Right. LF4K2903 and LF4K2931 haven’t synced since the move, so they still have their old settings."},
+        {"id": "again", "text": "Move all 60 again", "when": {"seen": true}}
+      ]
+    },
+    "still-not": {
+      "step": "find-unsynced",
+      "when": {"page": "unit", "seen": true, "fix": "done"},
+      "prompt": "LF4K2903 has synced, but LF4K2931 still hasn’t. What do you do?",
+      "again": "Look at when the exam is.",
+      "choices": [
+        {"id": "wait", "text": "Wait for it to sync", "when": {"found": true}},
+        {"id": "as-it-is", "text": "Use it as it is", "when": {"found": true}},
+        {"id": "spare", "text": "Swap in a spare", "set": {"found": true}, "tell": "Right. The exam is close, so a spare takes its place."}
+      ]
+    },
+    "did-it-arrive": {
+      "step": "ready-spare",
+      "when": {"page": "spare", "spare": "exam"},
+      "prompt": "Did the exam settings arrive?",
+      "again": "Compare the list with the setup guide: QuizLantern, and Do not erase all local user data.",
+      "choices": [
+        {"id": "yes", "text": "Yes, both of them are there", "set": {"spare": "read"}, "tell": "Right. Now restart it, so the settings take effect."},
+        {"id": "no", "text": "No, it has its old settings", "when": {"ready": true}}
+      ]
+    },
+    "where-spare": {
+      "step": "spare-back",
+      "when": {"back": true, "returned": false},
+      "prompt": "Where do you move the spare?",
+      "again": "Read your own note in the message.",
+      "choices": [
+        {"id": "exam", "text": "Nowhere, it stays in Exam", "when": {"returned": true}},
+        {"id": "art", "text": "To the Art cart", "when": {"returned": true}},
+        {"id": "spares", "text": "To Spares", "set": {"returned": true, "popup": "", "to": "Choose a unit", "picked": "none"}, "tell": "Right. LF4K2950 is back in Spares. In Google Admin, you tick it, press Move and choose Spares."}
+      ]
+    },
+    "is-it-gone": {
+      "step": "spare-back",
+      "when": {"page": "spare", "home": "restarted"},
+      "prompt": "Did the exam app open?",
+      "again": "Look at what the Chromebook shows after the restart.",
+      "choices": [
+        {"id": "yes", "text": "Yes, it opened by itself", "when": {"home": "done"}},
+        {"id": "no", "text": "No, it stopped at the sign-in screen", "set": {"home": "done"}, "tell": "Right. The spare is an ordinary Chromebook again."}
+      ]
+    }
+  },
+  "actions": {
+    "admin": {
+      "label": "Google Admin",
+      "cases": [
+        {"when": {"data": false}, "set": {"page": "settings", "picked": "none"}},
+        {"when": {"export": "done", "gam": ["", "error"]}, "set": {"page": "all", "picked": "none"}},
+        {"set": {"page": "unit", "picked": "none"}}
+      ]
+    },
+    "sheets": {"label": "Exam list", "cases": [{"set": {"page": "sheet", "picked": "none"}}]},
+    "gam-tab": {"label": "GAM", "cases": [{"set": {"page": "gam", "picked": "none"}}]},
+    "chromebook": {"label": "Chromebook LF4K2901", "cases": [{"set": {"page": "chromebook", "picked": "none"}}]},
+    "settings": {"label": "Settings", "cases": [{"set": {"page": "settings", "picked": "none"}}]},
+    "devices": {"label": "Devices", "cases": [{"set": {"page": "unit", "picked": "none"}}]},
+    "all-devices": {"label": "All devices", "cases": [{"set": {"page": "all", "picked": "none"}}]},
+    "exam-unit": {"label": "Exam", "cases": [{"set": {"page": "unit", "picked": "none"}}]},
+    "user-data": {
+      "label": "User data",
+      "takes": ["Erase all local user data", "Do not erase all local user data"],
+      "cases": [{"set": {"choice": "$value"}}]
+    },
+    "save-settings": {
+      "label": "Save",
+      "cases": [{"set": {"data": true}, "tell": "Saved. Every Chromebook in Exam gets this setting."}]
+    },
+    "export": {
+      "label": "Export",
+      "cases": [
+        {"when": {"data": false}, "tell": "Not yet. First put the exam settings right."},
+        {"when": {"page": "unit"}, "tell": "The Chromebooks you need aren’t in Exam yet. Press All devices first."},
+        {"set": {"export": "ready"}}
+      ]
+    },
+    "download": {
+      "label": "Download CSV",
+      "cases": [{"set": {"export": "done"}, "tell": "The file is open in your sheet, on the Devices tab. The real file has more columns than this one, so count them when you do this at work."}]
+    },
+    "devices-tab": {"label": "Devices", "cases": [{"set": {"page": "sheet-devices"}}]},
+    "list-tab": {"label": "Exam list", "cases": [{"set": {"page": "sheet"}}]},
+    "move-column": {
+      "label": "Move serialNumber first",
+      "cases": [{"set": {"first": true, "ids": "none"}, "tell": "In Google Sheets, you drag the column to its new place."}]
+    },
+    "look-up-id": {
+      "label": "Formula for B2",
+      "takes": "text",
+      "cases": [
+        {
+          "when": {"first": false, "$value": ["=vlookup(a2, devices!a:c, 2, false)", "=vlookup(a2,devices!a:c,2,false)", "=vlookup(a2, devices!$a:$c, 2, false)", "=vlookup(a2,devices!$a:$c,2,false)", "=vlookup(a2, devices!a:c, 2, 0)", "=vlookup(a2,devices!a:c,2,0)", "=vlookup(a2, devices!a:c, 2)", "=vlookup(a2,devices!a:c,2)", "=vlookup(a2, devices!$a:$c, 2)", "=vlookup(a2,devices!$a:$c,2)", "=vlookup(a2, devices!a:c, 2, true)", "=vlookup(a2,devices!a:c,2,true)"]},
+          "set": {"ids": "na"},
+          "tell": "#N/A means that nothing was found. The serial numbers aren’t in the first column of the Devices tab yet."
+        },
+        {
+          "when": {"$value": ["=vlookup(a2, devices!a:c, 2, false)", "=vlookup(a2,devices!a:c,2,false)", "=vlookup(a2, devices!$a:$c, 2, false)", "=vlookup(a2,devices!$a:$c,2,false)", "=vlookup(a2, devices!a:c, 2, 0)", "=vlookup(a2,devices!a:c,2,0)"]},
+          "set": {"ids": "exact"}
+        },
+        {
+          "when": {"$value": ["=vlookup(a2, devices!a:c, 2)", "=vlookup(a2,devices!a:c,2)", "=vlookup(a2, devices!$a:$c, 2)", "=vlookup(a2,devices!$a:$c,2)", "=vlookup(a2, devices!a:c, 2, true)", "=vlookup(a2,devices!a:c,2,true)"]},
+          "set": {"ids": "loose"}
+        },
+        {"tell": "Check the formula. It looks for A2 in columns A to C of the Devices tab, and brings back column 2."}
+      ]
+    },
+    "fill-ids": {
+      "label": "Fill down",
+      "cases": [
+        {"when": {"ids": "exact"}, "set": {"ids": "exact-down"}, "tell": "All 60 have their device ID."},
+        {"set": {"ids": "loose-down"}, "slip": "no-false"}
+      ]
+    },
+    "look-up-cart": {
+      "label": "Formula for C2",
+      "takes": "text",
+      "cases": [
+        {
+          "when": {"$value": ["=vlookup(a2, devices!a:c, 3, false)", "=vlookup(a2,devices!a:c,3,false)", "=vlookup(a2, devices!$a:$c, 3, false)", "=vlookup(a2,devices!$a:$c,3,false)", "=vlookup(a2, devices!a:c, 3, 0)", "=vlookup(a2,devices!a:c,3,0)"]},
+          "set": {"homes": "exact"}
+        },
+        {
+          "when": {"$value": ["=vlookup(a2, devices!a:c, 3)", "=vlookup(a2,devices!a:c,3)"]},
+          "tell": "This one needs FALSE at the end too, so it only takes an exact match."
+        },
+        {"tell": "Check the formula. It’s the same as the one for the device ID, but it brings back column 3."}
+      ]
+    },
+    "fill-carts": {"label": "Fill down", "cases": [{"set": {"homes": "down"}, "tell": "Now you know which cart each one came from."}]},
+    "name-id": {
+      "label": "Name of column B",
+      "takes": "text",
+      "cases": [
+        {"when": {"$value": "deviceid"}, "set": {"head_id": true}},
+        {"tell": "The GAM command asks for deviceId, as one word."}
+      ]
+    },
+    "name-cart": {
+      "label": "Name of column C",
+      "takes": "text",
+      "cases": [
+        {"when": {"$value": "orgunitpath"}, "set": {"head_cart": true}},
+        {"tell": "The GAM command asks for orgUnitPath, as one word."}
+      ]
+    },
+    "save-files": {
+      "label": "Save both files",
+      "cases": [
+        {"when": {"head_cart": false}, "tell": "Not yet. Column C still needs its new name, orgUnitPath."},
+        {"when": {"head_id": true}, "set": {"saved": "good"}, "tell": "Saved. exam.csv has the device IDs, and carts.csv has each one’s cart as well."},
+        {"set": {"saved": "bad"}, "tell": "Both files are saved."}
+      ]
+    },
+    "tick-2901": {"label": "LF4K2901", "cases": [{"when": {"picked": "LF4K2901"}, "set": {"picked": "none"}}, {"set": {"picked": "LF4K2901"}}]},
+    "tick-2902": {"label": "LF4K2902", "cases": [{"when": {"picked": "LF4K2902"}, "set": {"picked": "none"}}, {"set": {"picked": "LF4K2902"}}]},
+    "tick-2903": {"label": "LF4K2903", "cases": [{"when": {"picked": "LF4K2903"}, "set": {"picked": "none"}}, {"set": {"picked": "LF4K2903"}}]},
+    "tick-2931": {"label": "LF4K2931", "cases": [{"when": {"picked": "LF4K2931"}, "set": {"picked": "none"}}, {"set": {"picked": "LF4K2931"}}]},
+    "tick-2950": {"label": "LF4K2950", "cases": [{"when": {"picked": "LF4K2950"}, "set": {"picked": "none"}}, {"set": {"picked": "LF4K2950"}}]},
+    "open-move": {
+      "label": "Move",
+      "cases": [
+        {"when": {"picked": "LF4K2901", "one": "cart", "homes": "down"}, "set": {"popup": "move"}},
+        {"when": {"picked": "LF4K2950", "swapped": false}, "set": {"popup": "move"}},
+        {"when": {"picked": "LF4K2950", "early": true, "returned": false}, "set": {"popup": "move"}},
+        {"when": {"picked": "LF4K2902", "ready": true, "early": false}, "set": {"popup": "move"}},
+        {"when": {"homes": ["none", "exact"]}, "tell": "Not yet. First finish your list, so you know which cart each one came from."},
+        {"tell": "That one stays where it is for now."}
+      ]
+    },
+    "to": {
+      "label": "Move to",
+      "takes": ["Choose a unit", "Exam", "Library cart", "Science cart", "Art cart", "Spares"],
+      "cases": [{"set": {"to": "$value"}}]
+    },
+    "cancel": {"label": "Cancel", "cases": [{"set": {"popup": "", "to": "Choose a unit"}}]},
+    "confirm-move": {
+      "label": "Move",
+      "cases": [
+        {"when": {"picked": "LF4K2901", "to": "Exam"}, "set": {"popup": "", "to": "Choose a unit", "picked": "none", "one": "exam"}, "tell": "LF4K2901 is in Exam. It gets the settings when it restarts."},
+        {"when": {"picked": "LF4K2902", "to": "Art cart"}, "set": {"popup": "", "to": "Choose a unit", "picked": "none", "early": true}, "tell": "LF4K2902 is back in the Art cart."},
+        {"when": {"picked": "LF4K2950", "swapped": false, "to": "Exam"}, "set": {"popup": "", "to": "Choose a unit", "picked": "none", "swapped": true}, "tell": "LF4K2950 is in Exam. Now it has to get the settings."},
+        {"when": {"picked": "LF4K2950", "swapped": true, "to": "Spares"}, "set": {"popup": "", "to": "Choose a unit", "picked": "none", "returned": true}, "tell": "LF4K2950 is back in Spares."},
+        {"when": {"to": "Choose a unit"}, "tell": "Choose a unit first."},
+        {"when": {"picked": "LF4K2950", "swapped": true}, "tell": "Not there. LF4K2950 came from Spares."},
+        {"when": {"picked": ["LF4K2901", "LF4K2950"]}, "tell": "Not there. The exam settings are on the Exam unit."},
+        {"tell": "Not there. LF4K2902 came from the Art cart."}
+      ]
+    },
+    "restart": {
+      "label": "Restart",
+      "cases": [
+        {"when": {"one": "cart"}, "tell": "It starts at the sign-in screen, as always. It isn’t in Exam."},
+        {"set": {"tested": true}}
+      ]
+    },
+    "unsynced": {"label": "Chromebook LF4K2903", "cases": [{"set": {"page": "unsynced", "picked": "none"}}]},
+    "turn-on": {"label": "Turn on", "cases": [{"set": {"fix": "on"}}]},
+    "join-wifi": {"label": "Connect to Wi-Fi", "cases": [{"set": {"fix": "wifi"}}]},
+    "sign-in": {"label": "Sign in", "cases": [{"set": {"fix": "in"}}]},
+    "policy-address": {
+      "label": "Address",
+      "takes": "text",
+      "cases": [
+        {"when": {"$value": ["chrome://policy", "chrome://policy/"]}, "set": {"fix": "policy"}},
+        {"tell": "That’s another page. Type chrome://policy."}
+      ]
+    },
+    "reload-policies": {
+      "label": "Reload policies",
+      "cases": [{"set": {"fix": "reloaded"}, "tell": "The policies are reloaded. Now restart it."}]
+    },
+    "restart-unsynced": {
+      "label": "Restart",
+      "cases": [
+        {"when": {"fix": "policy"}, "tell": "Not yet. Press Reload policies first."},
+        {"set": {"fix": "done"}, "tell": "The exam app opened. Now check Last policy sync in Google Admin."}
+      ]
+    },
+    "spare": {"label": "Chromebook LF4K2950", "cases": [{"set": {"page": "spare", "picked": "none"}}]},
+    "spare-wifi": {"label": "Connect to Wi-Fi", "cases": [{"set": {"spare": "wifi"}}]},
+    "spare-sign-in": {"label": "Sign in", "cases": [{"when": {"back": true}, "set": {"home": "in"}}, {"set": {"spare": "in"}}]},
+    "spare-address": {
+      "label": "Address",
+      "takes": "text",
+      "cases": [
+        {"when": {"back": true, "$value": ["chrome://policy", "chrome://policy/"]}, "set": {"home": "policy"}},
+        {"when": {"$value": ["chrome://policy", "chrome://policy/"]}, "set": {"spare": "policy"}},
+        {"tell": "That’s another page. Type chrome://policy."}
+      ]
+    },
+    "spare-reload": {
+      "label": "Reload policies",
+      "cases": [
+        {"when": {"back": true, "returned": false}, "set": {"home": "exam"}, "tell": "The policies are reloaded, but they’re still the ones for Exam. Move it back to Spares first."},
+        {"when": {"back": true}, "set": {"home": "reloaded"}, "tell": "The policies are reloaded, and the exam settings are gone. Now restart it."},
+        {"when": {"swapped": false}, "set": {"spare": "spares"}, "tell": "The policies are reloaded, but they’re still the ones for Spares. Move it to Exam first."},
+        {"set": {"spare": "exam"}, "tell": "The policies are reloaded. Now read what it has."}
+      ]
+    },
+    "spare-restart": {
+      "label": "Restart",
+      "cases": [
+        {"when": {"back": true, "home": "reloaded"}, "set": {"home": "restarted"}, "tell": "It has restarted. Check what opened."},
+        {"when": {"back": true, "returned": false}, "tell": "Not yet. It still has the settings for Exam. Move it back to Spares first."},
+        {"when": {"back": true}, "tell": "Not yet. Press Reload policies first."},
+        {"when": {"spare": "read"}, "set": {"spare": "done", "ready": true}, "tell": "The exam app opened. The spare can go to the gym now."},
+        {"when": {"spare": "exam"}, "tell": "Not yet. First check that the exam settings arrived."},
+        {"when": {"swapped": false}, "tell": "Not yet. It still has the settings for Spares. Move it to Exam first."},
+        {"tell": "Not yet. Press Reload policies first."}
+      ]
+    },
+    "gam-move": {
+      "label": "Command",
+      "takes": "text",
+      "cases": [
+        {"when": {"saved": "no"}, "tell": "Not yet. There’s no exam.csv to read."},
+        {"when": {"tested": false}, "tell": "Not yet. Move one Chromebook in the Admin console and test it first."},
+        {
+          "when": {"saved": "bad", "$value": ["gam csv exam.csv gam update cros \"~deviceid\" ou \"/exam\"", "gam csv exam.csv gam update cros “~deviceid” ou “/exam”"]},
+          "set": {"gam": "error"},
+          "slip": "wrong-header"
+        },
+        {
+          "when": {"$value": ["gam csv exam.csv gam update cros \"~deviceid\" ou \"/exam\"", "gam csv exam.csv gam update cros “~deviceid” ou “/exam”"]},
+          "set": {"gam": "moved"}
+        },
+        {"tell": "That doesn’t match the pattern. Check each word, the quotation marks, the ~ and the /."}
+      ]
+    },
+    "gam-back": {
+      "label": "Unit",
+      "takes": "text",
+      "cases": [
+        {"when": {"$value": ["\"~orgunitpath\"", "“~orgunitpath”"]}, "set": {"back": true}},
+        {"when": {"$value": ["\"/carts/library\"", "\"/carts/science\"", "\"/carts/art\""]}, "tell": "That would send all of them to one cart. Each row of the file has its own, under orgUnitPath."},
+        {"tell": "Write it like \"~deviceId\", with the other column’s name: the quotation marks, the ~ and orgUnitPath."}
+      ]
+    }
+  },
+  "always": [
+    {"do": "confirm-move", "when": {"popup": "move", "picked": "LF4K2950", "swapped": true, "to": "Spares"}},
+    {"do": "to", "value": "Spares", "when": {"popup": "move", "picked": "LF4K2950", "swapped": true}},
+    {"do": "confirm-move", "when": {"popup": "move", "picked": ["LF4K2901", "LF4K2950"], "to": "Exam"}},
+    {"do": "confirm-move", "when": {"popup": "move", "picked": "LF4K2902", "to": "Art cart"}},
+    {"do": "to", "value": "Exam", "when": {"popup": "move", "picked": ["LF4K2901", "LF4K2950"]}},
+    {"do": "to", "value": "Art cart", "when": {"popup": "move"}}
+  ],
+  "edges": [
+    {
+      "id": "no-false",
+      "name": "No FALSE in the lookup",
+      "from": "Mistake: FALSE left off the VLOOKUP, which can match the wrong Chromebook.",
+      "did": "you left FALSE off the end of the formula",
+      "turn": "Put FALSE in the formula",
+      "tell": "Without FALSE, the sheet takes an approximate match. LF4K2902 now has the device ID of a Chromebook that isn’t on your list.",
+      "fix": "In B2, type =VLOOKUP(A2, Devices!A:C, 2, FALSE), then press Fill down again.",
+      "fixed": {"ids": "exact-down"},
+      "recover": [
+        {"do": "look-up-id", "value": "=VLOOKUP(A2, Devices!A:C, 2, FALSE)", "when": {"page": "sheet", "ids": ["loose", "loose-down"]}},
+        {"do": "fill-ids", "when": {"page": "sheet"}},
+        {"do": "list-tab", "when": {"page": "sheet-devices"}},
+        {"do": "sheets"}
+      ],
+      "spot": {
+        "goal": "Find the device ID for all 60 serial numbers",
+        "detail": "The device list is downloaded, and it’s on the Devices tab of your sheet. The formula for a lookup is =VLOOKUP(search_key, range, index, [is_sorted]).",
+        "before": "look-up-ids",
+        "done": {"ids": "exact-down"},
+        "solution": [
+          {"do": "sheets"}, {"do": "devices-tab"}, {"do": "move-column"}, {"do": "list-tab"},
+          {"do": "look-up-id", "value": "=VLOOKUP(A2, Devices!A:C, 2, FALSE)"}, {"do": "fill-ids"}
+        ],
+        "clean": "Every serial number has its own device ID, because you asked for an exact match.",
+        "slipped": "FALSE asks for an exact match. Without it, some rows can get another Chromebook’s ID, and nothing warns you."
+      },
+      "fix-it": {
+        "goal": "LF4K2902 has the wrong device ID. Put the list right.",
+        "detail": "Somebody else filled in column B. LF4K2902’s own device ID is 7c1e-0b87.",
+        "before": "look-up-ids",
+        "then": [
+          {"do": "sheets"}, {"do": "devices-tab"}, {"do": "move-column"}, {"do": "list-tab"},
+          {"do": "look-up-id", "value": "=VLOOKUP(A2, Devices!A:C, 2)"}, {"do": "fill-ids"}
+        ],
+        "done": {"ids": "exact-down"},
+        "solution": [{"do": "look-up-id", "value": "=VLOOKUP(A2, Devices!A:C, 2, FALSE)"}, {"do": "fill-ids"}],
+        "clean": "You put FALSE in and filled the whole column again, so every row is an exact match.",
+        "slipped": "The formula needed FALSE at the end, and the whole column had to be filled again."
+      }
+    },
+    {
+      "id": "wrong-header",
+      "name": "A column name that doesn’t match",
+      "from": "Mistake: a column name that doesn't match the GAM command.",
+      "did": "you left the first column called Device ID",
+      "turn": "Make the column name match",
+      "tell": "The command asks for a column called deviceId, and in your file it’s called Device ID. They have to match, so nothing moved.",
+      "fix": "In the exam list, name column B deviceId and save both files. Then run the command again.",
+      "fixed": {"saved": "good"},
+      "recover": [
+        {"do": "name-id", "value": "deviceId", "when": {"page": "sheet", "head_id": false}},
+        {"do": "save-files", "when": {"page": "sheet"}},
+        {"do": "list-tab", "when": {"page": "sheet-devices"}},
+        {"do": "sheets"}
+      ],
+      "spot": {
+        "goal": "Save the files, and move the other 59 with GAM",
+        "detail": "One Chromebook is moved and tested. The sheet has every device ID and cart, but the columns still have their old names.",
+        "before": "save-carts",
+        "then": [
+          {"do": "look-up-cart", "value": "=VLOOKUP(A2, Devices!A:C, 3, FALSE)"}, {"do": "fill-carts"},
+          {"do": "admin"}, {"do": "all-devices"}, {"do": "tick-2901"}, {"do": "open-move"}, {"do": "to", "value": "Exam"},
+          {"do": "confirm-move"}, {"do": "chromebook"}, {"do": "restart"}, {"do": "sheets"}
+        ],
+        "done": {"gam": "moved"},
+        "solution": [
+          {"do": "name-id", "value": "deviceId"}, {"do": "name-cart", "value": "orgUnitPath"}, {"do": "save-files"},
+          {"do": "gam-tab"}, {"do": "gam-move", "value": "gam csv exam.csv gam update cros \"~deviceId\" ou \"/Exam\""}
+        ],
+        "clean": "The column name in the file and the one in the command were the same, so GAM could read it.",
+        "slipped": "GAM looks for a column with exactly the name in the command, so check the first line of the file."
+      },
+      "fix-it": {
+        "goal": "GAM gave an error and nothing moved. Get the other 59 into Exam.",
+        "detail": "Somebody else saved the files and ran the command. The device IDs in the list are right.",
+        "before": "save-carts",
+        "then": [
+          {"do": "look-up-cart", "value": "=VLOOKUP(A2, Devices!A:C, 3, FALSE)"}, {"do": "fill-carts"},
+          {"do": "name-cart", "value": "orgUnitPath"}, {"do": "save-files"},
+          {"do": "admin"}, {"do": "all-devices"}, {"do": "tick-2901"}, {"do": "open-move"}, {"do": "to", "value": "Exam"},
+          {"do": "confirm-move"}, {"do": "chromebook"}, {"do": "restart"}, {"do": "gam-tab"},
+          {"do": "gam-move", "value": "gam csv exam.csv gam update cros \"~deviceId\" ou \"/Exam\""}
+        ],
+        "done": {"gam": "moved"},
+        "solution": [
+          {"do": "sheets"}, {"do": "name-id", "value": "deviceId"}, {"do": "save-files"}, {"do": "gam-tab"},
+          {"do": "gam-move", "value": "gam csv exam.csv gam update cros \"~deviceId\" ou \"/Exam\""}
+        ],
+        "clean": "You read the error, made the column name match and ran the same command again.",
+        "slipped": "The error names what the command asked for and what the file has. Those two have to match."
+      }
+    }
+  ],
+  "path": [
+    {"do": "which-setting", "value": "user-data"},
+    {"do": "user-data", "value": "Do not erase all local user data"},
+    {"do": "save-settings"},
+    {"do": "devices"},
+    {"do": "all-devices"},
+    {"do": "export"},
+    {"do": "download"},
+    {"do": "sheets"},
+    {"do": "devices-tab"},
+    {"do": "move-column"},
+    {"do": "list-tab"},
+    {"do": "look-up-id", "value": "=VLOOKUP(A2, Devices!A:C, 2, FALSE)"},
+    {"do": "fill-ids"},
+    {"do": "look-up-cart", "value": "=VLOOKUP(A2, Devices!A:C, 3, FALSE)"},
+    {"do": "fill-carts"},
+    {"do": "name-id", "value": "deviceId"},
+    {"do": "name-cart", "value": "orgUnitPath"},
+    {"do": "save-files"},
+    {"do": "admin"},
+    {"do": "tick-2901"},
+    {"do": "open-move"},
+    {"do": "to", "value": "Exam"},
+    {"do": "confirm-move"},
+    {"do": "chromebook"},
+    {"do": "restart"},
+    {"do": "gam-tab"},
+    {"do": "gam-move", "value": "gam csv exam.csv gam update cros \"~deviceId\" ou \"/Exam\""},
+    {"do": "admin"},
+    {"do": "what-is-left", "value": "two"},
+    {"do": "unsynced"},
+    {"do": "turn-on"},
+    {"do": "join-wifi"},
+    {"do": "sign-in"},
+    {"do": "policy-address", "value": "chrome://policy"},
+    {"do": "reload-policies"},
+    {"do": "restart-unsynced"},
+    {"do": "admin"},
+    {"do": "still-not", "value": "spare"},
+    {"do": "all-devices"},
+    {"do": "tick-2950"},
+    {"do": "open-move"},
+    {"do": "to", "value": "Exam"},
+    {"do": "confirm-move"},
+    {"do": "spare"},
+    {"do": "spare-wifi"},
+    {"do": "spare-sign-in"},
+    {"do": "spare-address", "value": "chrome://policy"},
+    {"do": "spare-reload"},
+    {"do": "did-it-arrive", "value": "yes"},
+    {"do": "spare-restart"},
+    {"do": "admin"},
+    {"do": "tick-2902"},
+    {"do": "open-move"},
+    {"do": "to", "value": "Art cart"},
+    {"do": "confirm-move"},
+    {"do": "gam-tab"},
+    {"do": "gam-back", "value": "\"~orgUnitPath\""},
+    {"do": "where-spare", "value": "spares"},
+    {"do": "spare"},
+    {"do": "spare-sign-in"},
+    {"do": "spare-address", "value": "chrome://policy"},
+    {"do": "spare-reload"},
+    {"do": "spare-restart"},
+    {"do": "is-it-gone", "value": "no"}
+  ],
+  "whole": {
+    "goal": "Get 60 cart Chromebooks ready for the exam, then put every one back where it came from.",
+    "detail": "Check the app’s settings, make your list, and test one before you move the rest. Read the messages as they come in."
+  },
+  "end": {
+    "title": "Every Chromebook is back where it came from",
+    "text": "The 60 went back to their own carts, because your file remembered which cart each one came from. The spare wasn’t in that file, so you moved it back to Spares yourself, and its exam app no longer opens."
+  }
+}

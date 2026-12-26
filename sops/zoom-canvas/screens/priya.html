@@ -1,0 +1,82 @@
+{# sops/zoom-canvas/screens/priya.html #}
+{% import "parts.html" as ui %}
+{% macro invitation() %}
+<button type="button"{% if priya == "control" %} data-do="invitation"{% else %} disabled{% endif %}>Invitation</button>
+{% endmacro %}
+<div class="zm">
+<div class="zm-under">
+  {% if priya == "home" %}
+  {{ ui.caller(ui.sharing("Priya Nand", "student"), "My live class is today, October 5, at ten. Where do I find it?") }}
+  {% elif priya == "list" %}
+  {{ ui.caller(ui.sharing("Priya Nand", "student"), "I pressed Zoom. What now?") }}
+  {% else %}
+  {{ ui.caller(ui.control("Priya"), "I’m still stuck. Can you do it for me?") }}
+  {% endif %}
+  {% if priya in ("home", "list", "control") %}
+  <div>
+    {{ ui.browser("Marine Biology 1", "canvas.larkfield.example") }}
+    <div class="zm-bar"><b>Canvas</b> <span>Marine Biology 1</span></div>
+    <div class="zm-main">
+      <nav class="zm-nav" aria-labelledby="zm-nav-title">
+        <b id="zm-nav-title">Course Navigation</b>
+        <span{% if priya == "home" %} class="zm-here"{% endif %}>Home</span>
+        <span>Announcements</span>
+        <span>Assignments</span>
+        <span>Modules</span>
+        <span{% if priya != "home" %} class="zm-here"{% endif %}>Zoom</span>
+      </nav>
+      <div class="zm-page">
+        {% if priya == "home" %}
+        <h3>Marine Biology 1</h3>
+        <p>Welcome to the course.</p>
+        {% else %}
+        <h3>Zoom</h3>
+        <div class="zm-tabs"><span class="zm-here">Meetings</span><span>Cloud Recordings</span></div>
+        <div class="zm-tabs"><span class="zm-here">Upcoming Meetings</span><span>Previous Meetings</span></div>
+        <table class="zm-table">
+          <thead><tr><th>Start Time</th><th>Topic</th><th>Meeting ID</th><th>Actions</th></tr></thead>
+          <tbody>
+          {% for day in ("Mon, Oct 5", "Oct 12, 2026", "Oct 19, 2026") %}
+            <tr>
+              <td>{{ day }} (Recurring)<br><small>10:00 AM</small></td>
+              <td>Monday live class</td>
+              <td>818 4420 7731</td>
+              <td><span class="zm-acts">
+                {% if loop.first %}
+                <button type="button"{% if priya == "control" %} data-do="join"{% else %} disabled{% endif %}>Join</button>
+                {% endif %}
+                {{ invitation() }}
+              </span></td>
+            </tr>
+          {% endfor %}
+          </tbody>
+        </table>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+  {% else %}
+  <div>
+    {{ ui.browser("Launch Meeting", "larkfield.zoom.us") }}
+    <div class="zm-stage">
+      {% if priya == "asked" %}
+      <div role="dialog" aria-modal="true" aria-labelledby="zm-open" class="zm-ask">
+        <b id="zm-open">Open zoom.us?</b>
+        <p>https://larkfield.zoom.us wants to open this application.</p>
+        <p><span aria-hidden="true">☐</span> Always allow larkfield.zoom.us to open links of this type in the associated app</p>
+        <div class="zm-foot">
+          <button type="button" data-do="cancel-open" data-escape>Cancel</button>
+          <button type="button" class="zm-blue" data-do="open-zoom">Open zoom.us</button>
+        </div>
+      </div>
+      {% endif %}
+      <div class="zm-launch">
+        <p>Click <b>Open zoom.us</b> on the dialog shown by your browser</p>
+        <p>If you don’t see a dialog, click <b>Launch Meeting</b> below</p>
+        <button type="button" data-do="launch">Launch Meeting</button>
+      </div>
+    </div>
+  </div>
+  {% endif %}
+</div>
+</div>

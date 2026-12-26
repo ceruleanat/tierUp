@@ -1,0 +1,119 @@
+{# sops/returned-laptop/screens/computer.html #}
+{% set online = on and wired %}
+{% set wiped = status in ("Wiped", "Ready for pickup") %}
+{% set shown = "Assigned" if status == "Wiped" and owner == "Ines Calloway" else status %}
+<div class="qs">
+<div class="qs-bar">
+  <b>Quillstock</b>
+  <button type="button" data-do="devices"{% if page != "requests" %} aria-current="page"{% endif %}>Devices</button>
+  <button type="button" data-do="requests"{% if page == "requests" %} aria-current="page"{% endif %}>Requests</button>
+  <span class="qs-find">{{ "QM-0417" if found else "HRN-58K2-9931" if page == "none" else "Scan a device" }}</span>
+</div>
+<div class="qs-page">
+{% if page == "start" %}
+  <p class="qs-empty">Scan a device to open it.</p>
+{% elif page == "none" %}
+  <p class="qs-empty">No device found for HRN-58K2-9931.</p>
+{% elif page == "requests" %}
+  <h3>Requests</h3>
+  <div class="qs-row">
+    <span><b>Ines Calloway</b><br>Heron 14</span>
+    <span>Needed Monday</span>
+    {% if owner == "Ines Calloway" %}
+    <span class="qs-good">✓ QM-0417 assigned</span>
+    {% else %}
+    <form data-do="assign">
+      <label>Asset tag <input name="value" maxlength="60" autocomplete="off" spellcheck="false"></label>
+      <button class="qs-main">Assign</button>
+    </form>
+    {% endif %}
+  </div>
+{% elif retired %}
+  <div class="qs-head">
+    <h3>Devices</h3>
+    <label>Show
+      <select data-do="show">
+        {% for choice in ("In use", "Retired") %}
+        <option{% if choice == show %} selected{% endif %}>{{ choice }}</option>
+        {% endfor %}
+      </select>
+    </label>
+  </div>
+  {% if show == "In use" %}
+  <p class="qs-good">QM-0417 released.</p>
+  <p class="qs-none">No device in use matches QM-0417.</p>
+  {% else %}
+  <div class="qs-row">
+    <span><b>QM-0417</b><br>Heron 14</span>
+    <span>{{ "No owner" if owner == "nobody" else owner }}</span>
+    <span>Retired today</span>
+    <button type="button" data-do="restore">Restore</button>
+  </div>
+  {% endif %}
+{% else %}
+  <div class="qs-head">
+    <h3>Heron 14, QM-0417</h3>
+    {% if status == "With owner" %}
+    <button type="button" class="qs-main" data-do="check-in">Check in</button>
+    {% elif status == "Returned" %}
+    <button type="button" class="qs-main" disabled>Checked in</button>
+    {% endif %}
+    {% if owner == "Ines Calloway" %}
+    <button type="button" data-do="print">Print label</button>
+    {% if status != "Ready for pickup" %}
+    <button type="button" class="qs-main" data-do="ready">Ready for pickup</button>
+    {% endif %}
+    {% endif %}
+    <button type="button" data-do="refresh">Refresh</button>
+    <span class="qs-actions">
+      <button type="button" data-do="actions" aria-haspopup="menu" aria-expanded="{{ "true" if popup == "menu" else "false" }}"{% if popup == "menu" %} data-escape{% endif %}>Actions ▾</button>
+      {% if popup == "menu" %}
+      <span role="menu" aria-label="Actions" class="qs-menu">
+        <button type="button" role="menuitem" data-do="clear-owner">Clear owner</button>
+        <button type="button" role="menuitem" data-do="restart">Restart</button>
+        <button type="button" role="menuitem" data-do="retire">Retire</button>
+        <button type="button" role="menuitem" data-do="wipe">Wipe</button>
+      </span>
+      {% endif %}
+    </span>
+  </div>
+  <dl class="qs-facts">
+    <div><dt>Serial number</dt><dd>HRN-58K2-9931</dd></div>
+    <div><dt>Owner</dt><dd>{{ "None" if owner == "nobody" else owner }}</dd></div>
+    <div><dt>Status</dt><dd>{% if status == "Wipe sent" %}<span class="qs-good">✓ Wipe sent</span>{% else %}{{ shown }}{% endif %}</dd></div>
+    <div><dt>Power</dt><dd data-watch>{{ {"With owner": "Charging, 9%", "Returned": "Charging, 12%", "Wipe sent": "Charging, 31%", "Wiping": "Charging, 46%", "Wiped": "Charging, 78%", "Ready for pickup": "Charged, 100%"}[status] if online else "Not seen" }}</dd></div>
+    <div><dt>Last online</dt><dd data-watch>{{ ("4 minutes ago" if status == "Wipe sent" else "Just now") if online else "3 days ago" }}</dd></div>
+    <div><dt>Files</dt><dd>{{ "None" if wiped else "Dana Whitlock, 41 GB" }}</dd></div>
+  </dl>
+{% endif %}
+</div>
+{% if popup in ("wipe", "retire", "conflict") %}
+<div class="qs-shade">
+  {% if popup == "wipe" %}
+  <div role="dialog" aria-modal="true" aria-labelledby="qs-title" class="qs-box">
+    <h3 id="qs-title">Wipe QM-0417?</h3>
+    <p>Everything on the device will be erased.</p>
+    <div class="qs-foot">
+      <button type="button" data-do="cancel" data-escape>Cancel</button>
+      <button type="button" class="qs-main" data-do="wipe-yes">Wipe</button>
+    </div>
+  </div>
+  {% elif popup == "retire" %}
+  <div role="dialog" aria-modal="true" aria-labelledby="qs-title" class="qs-box">
+    <h3 id="qs-title">Retire QM-0417?</h3>
+    <p>The device will be released from Quillstock.</p>
+    <div class="qs-foot">
+      <button type="button" data-do="cancel" data-escape>Cancel</button>
+      <button type="button" class="qs-main" data-do="retire-yes">Retire</button>
+    </div>
+  </div>
+  {% else %}
+  <div role="dialog" aria-modal="true" aria-labelledby="qs-title" class="qs-box">
+    <h3 id="qs-title">Assign failed</h3>
+    <p>Error 409: owner conflict (QM-0417)</p>
+    <div class="qs-foot"><button type="button" class="qs-main" data-do="ok" data-escape>OK</button></div>
+  </div>
+  {% endif %}
+</div>
+{% endif %}
+</div>

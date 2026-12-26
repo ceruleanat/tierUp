@@ -1,0 +1,405 @@
+{
+  "title": "Fix Zoom in a Canvas course",
+  "place": "Larkfield School",
+  "questions": [],
+  "facts": {
+    "priya": "home",
+    "dev": "message",
+    "tried": "",
+    "page": "profile",
+    "recurring": false,
+    "opened": false,
+    "auth": false,
+    "who": "Sign in to Zoom",
+    "saved": "no"
+  },
+  "screens": [
+    {"id": "computer", "name": "The caller’s screen", "kind": "computer"}
+  ],
+  "stages": [
+    {
+      "name": "Find the class",
+      "steps": [
+        {
+          "id": "find-zoom",
+          "title": "Tell Priya where to look",
+          "do": "Look at Priya’s screen, then choose what to tell them.",
+          "why": "the live class is listed on the course’s Zoom page.",
+          "where": "computer",
+          "done": {"priya": ["list", "control", "asked", "closed", "in"]},
+          "hint": [{"do": "where-to-look", "value": "zoom"}],
+          "from": "In your Canvas course, click Zoom in the Course Navigation Menu.",
+          "link": "https://mitsloanedtech.mit.edu/support/how-to-join-a-zoom-meeting-from-a-canvas-course/"
+        },
+        {
+          "id": "which-button",
+          "title": "Tell Priya how to get in",
+          "do": "Find today’s class on Priya’s screen, then choose what to tell them to press.",
+          "why": "Upcoming Meetings lists every Monday, and only the next class has Join.",
+          "where": "computer",
+          "done": {"priya": ["control", "asked", "closed", "in"]},
+          "hint": [{"do": "what-to-press", "value": "join-today"}],
+          "from": "On the Upcoming Meetings tab, find the meeting you’d like to join.",
+          "link": "https://mitsloanedtech.mit.edu/support/how-to-join-a-zoom-meeting-from-a-canvas-course/"
+        },
+        {
+          "id": "join",
+          "title": "Join today’s class",
+          "do": "Priya is still stuck, so you’ve taken control of their mouse. Under Upcoming Meetings, press Join beside the October 5 class.",
+          "why": "you guide first. When that isn’t enough, you do it for them.",
+          "where": "computer",
+          "done": {"priya": ["asked", "closed", "in"]},
+          "hint": [{"do": "join"}],
+          "from": "If you’re an attendee, click Join.",
+          "link": "https://mitsloanedtech.mit.edu/support/how-to-join-a-zoom-meeting-from-a-canvas-course/"
+        },
+        {
+          "id": "open-zoom",
+          "title": "Let Chrome open Zoom",
+          "do": "Press Open zoom.us.",
+          "why": "the class opens in the Zoom app, and Chrome asks before it opens another app.",
+          "where": "computer",
+          "done": {"priya": "in"},
+          "hint": [{"do": "open-zoom", "when": {"priya": "asked"}}, {"do": "launch"}],
+          "from": "Click Open zoom.us and answer any subsequent questions in the affirmative (yes) to launch the class session.",
+          "link": "https://mitsloanedtech.mit.edu/support/how-to-join-a-zoom-meeting-from-a-canvas-course/"
+        }
+      ]
+    },
+    {
+      "name": "Sign in to school Zoom",
+      "steps": [
+        {
+          "id": "read-message",
+          "title": "Find out what’s stopping Dev",
+          "do": "Read the message on Dev’s screen, then choose what Dev needs to do.",
+          "why": "the message says who the class lets in.",
+          "where": "computer",
+          "done": {"dev": ["control", "signin", "domain", "school", "in"]},
+          "hint": [{"do": "what-dev-needs", "value": "sign-in"}],
+          "from": "To successfully join the meeting or webinar, participants must sign in to Zoom with an email address authorized to join the session.",
+          "link": "https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0068339"
+        },
+        {
+          "id": "open-sso",
+          "title": "Open the school sign-in",
+          "do": "Dev asked you to do it, so you have their mouse. Press Switch Account to Join, then SSO.",
+          "why": "Dev needs the school’s Zoom account, and SSO is how the school signs in.",
+          "where": "computer",
+          "done": {"dev": ["domain", "school", "in"]},
+          "hint": [{"do": "switch-account", "when": {"dev": "control"}}, {"do": "sso"}],
+          "from": "Click SSO.",
+          "link": "https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0067996"
+        },
+        {
+          "id": "domain",
+          "title": "Type the school’s domain",
+          "do": "Under Company Domain, type larkfield, then press Continue. It’s the first part of the school’s Zoom address.",
+          "why": "the domain tells Zoom which school’s sign-in page to open.",
+          "where": "computer",
+          "done": {"dev": ["school", "in"]},
+          "hint": [{"do": "company-domain", "value": "larkfield"}],
+          "from": "Under Company Domain, enter the domain of the account.",
+          "link": "https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0067996"
+        },
+        {
+          "id": "school-signin",
+          "title": "Finish on the school’s page",
+          "do": "Zoom has sent you to the school’s own sign-in page. Press Sign in.",
+          "why": "with SSO, the school checks who Dev is, not Zoom.",
+          "where": "computer",
+          "done": {"dev": "in"},
+          "hint": [{"do": "school-signin"}],
+          "from": "You will be redirected to your single sign-on provider to sign in.",
+          "link": "https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0061708"
+        }
+      ]
+    },
+    {
+      "name": "Keep outsiders out",
+      "steps": [
+        {
+          "id": "edit-class",
+          "title": "Open the class to edit it",
+          "do": "Press Meetings, then Edit beside Monday live class. When Zoom asks, press Edit All Occurrences.",
+          "why": "the class repeats, and Tessa wants outsiders kept out every week.",
+          "where": "computer",
+          "done": {"opened": true},
+          "hint": [{"do": "meetings", "when": {"page": "profile"}}, {"do": "edit"}],
+          "from": "In the Edit Recurring Meeting dialog, click either Edit This Occurrence or Edit All Occurrences.",
+          "link": "https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0063837"
+        },
+        {
+          "id": "authentication",
+          "title": "Make people sign in",
+          "do": "Under Security, tick Require authentication to join.",
+          "why": "Zoom then checks who somebody is before it lets them in.",
+          "where": "computer",
+          "done": {"auth": true},
+          "hint": [{"do": "edit", "when": {"page": "meetings"}}, {"do": "authentication"}],
+          "from": "Under Security, select the check box next to Require authentication to join.",
+          "link": "https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0063837"
+        },
+        {
+          "id": "our-school",
+          "title": "Allow only people at the school",
+          "do": "In the menu under it, choose Signed-in users in my account.",
+          "why": "it lets in only people signed in to the school’s own Zoom.",
+          "where": "computer",
+          "done": {"who": "Signed-in users in my account"},
+          "hint": [
+            {"do": "edit", "when": {"page": "meetings"}},
+            {"do": "profile", "value": "Signed-in users in my account"}
+          ],
+          "from": "Signed-in users in my account: Allows any signed-in user in the account to join the meeting or webinar.",
+          "link": "https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0061263"
+        },
+        {
+          "id": "save",
+          "title": "Save the class",
+          "do": "Press Save.",
+          "why": "Save is the last thing the help page tells you to press.",
+          "where": "computer",
+          "done": {"saved": "school"},
+          "hint": [{"do": "save"}],
+          "from": "Click Save.",
+          "link": "https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0068339"
+        }
+      ]
+    }
+  ],
+  "asks": {
+    "where-to-look": {
+      "step": "find-zoom",
+      "prompt": "What do you tell Priya?",
+      "again": "Not there. Which link in the course menu is for live classes?",
+      "choices": [
+        {"id": "assignments", "text": "Open Assignments", "when": {"priya": "in"}},
+        {"id": "zoom", "text": "Press Zoom in the course menu", "set": {"priya": "list"}},
+        {"id": "announcements", "text": "Open Announcements", "when": {"priya": "in"}}
+      ]
+    },
+    "what-to-press": {
+      "step": "which-button",
+      "prompt": "What do you tell Priya to press?",
+      "again": "That won’t open the class. Look at the buttons beside October 5.",
+      "choices": [
+        {"id": "previous", "text": "Previous Meetings", "when": {"priya": "in"}},
+        {"id": "invitation-today", "text": "Invitation, beside October 5", "when": {"priya": "in"}},
+        {"id": "join-today", "text": "Join, beside October 5", "set": {"priya": "control"}}
+      ]
+    },
+    "what-dev-needs": {
+      "step": "read-message",
+      "prompt": "What does Dev need to do?",
+      "again": "Read the message again. Who does it let in?",
+      "choices": [
+        {"id": "sign-in", "text": "Sign in with their school Zoom account", "set": {"dev": "control"}},
+        {"id": "wait", "text": "Wait for the teacher to start the class", "when": {"dev": "in"}},
+        {"id": "reinstall", "text": "Install Zoom again", "when": {"dev": "in"}}
+      ]
+    }
+  },
+  "actions": {
+    "join": {
+      "label": "Join",
+      "cases": [{"set": {"priya": "asked"}}]
+    },
+    "invitation": {
+      "label": "Invitation",
+      "cases": [{"tell": "Priya wants to go into the class, and that button is Join."}]
+    },
+    "cancel-open": {
+      "label": "Cancel",
+      "cases": [{"set": {"priya": "closed"}, "tell": "Zoom didn’t open. Launch Meeting makes Chrome ask again."}]
+    },
+    "launch": {
+      "label": "Launch Meeting",
+      "cases": [{"set": {"priya": "asked"}}]
+    },
+    "open-zoom": {
+      "label": "Open zoom.us",
+      "cases": [{"set": {"priya": "in"}, "tell": "Priya is in the class. Dev is calling now."}]
+    },
+    "switch-account": {
+      "label": "Switch Account to Join",
+      "cases": [{"set": {"dev": "signin"}}]
+    },
+    "sso": {
+      "label": "SSO",
+      "cases": [{"set": {"dev": "domain", "tried": ""}}]
+    },
+    "company-domain": {
+      "label": "Company Domain",
+      "takes": "text",
+      "cases": [
+        {"when": {"$value": ["larkfield", "larkfield.zoom.us"]}, "set": {"dev": "school", "tried": ""}},
+        {"when": {"$value": ""}, "tell": "Type the school’s domain first."},
+        {"when": {"$value": "dev.arora@larkfield.example"}, "set": {"tried": "$value"}, "slip": "email-as-domain"},
+        {"set": {"tried": "$value"}, "tell": "That isn’t the school’s domain. It’s the first part of the school’s Zoom address, which is in the note."}
+      ]
+    },
+    "no-domain": {
+      "label": "I don’t know the company domain",
+      "cases": [{"tell": "That way in asks for Dev’s email address instead. You know the domain, so you don’t need it."}]
+    },
+    "school-signin": {
+      "label": "Sign in",
+      "cases": [{"set": {"dev": "in"}, "tell": "Dev is signed in to school Zoom. Tessa is calling now."}]
+    },
+    "meetings": {
+      "label": "Meetings",
+      "cases": [
+        {"when": {"saved": "anybody"}, "set": {"page": "meetings", "auth": true, "who": "Sign in to Zoom"}},
+        {"set": {"page": "meetings", "auth": false, "who": "Sign in to Zoom"}}
+      ]
+    },
+    "edit": {
+      "label": "Edit",
+      "cases": [{"set": {"recurring": true}}]
+    },
+    "close-recurring": {
+      "label": "Close",
+      "cases": [{"set": {"recurring": false}}]
+    },
+    "this-occurrence": {
+      "label": "Edit This Occurrence",
+      "cases": [{"tell": "That changes one Monday only. Tessa wants outsiders kept out every week."}]
+    },
+    "all-occurrences": {
+      "label": "Edit All Occurrences",
+      "cases": [{"set": {"recurring": false, "page": "edit", "opened": true}}]
+    },
+    "authentication": {
+      "label": "Require authentication to join",
+      "cases": [
+        {"when": {"auth": true}, "set": {"auth": false, "who": "Sign in to Zoom"}},
+        {"set": {"auth": true}}
+      ]
+    },
+    "profile": {
+      "label": "Who can join",
+      "takes": ["Sign in to Zoom", "Signed-in users in my account"],
+      "cases": [{"set": {"who": "$value"}}]
+    },
+    "save": {
+      "label": "Save",
+      "cases": [
+        {"when": {"auth": false}, "tell": "Tick Require authentication to join first. Without it, nobody has to sign in."},
+        {"when": {"who": "Sign in to Zoom"}, "set": {"saved": "anybody"}, "slip": "any-account"},
+        {"set": {"saved": "school"}}
+      ]
+    },
+    "cancel-edit": {
+      "label": "Cancel",
+      "cases": [
+        {"when": {"saved": "anybody"}, "set": {"page": "meetings", "auth": true, "who": "Sign in to Zoom"}},
+        {"set": {"page": "meetings", "auth": false, "who": "Sign in to Zoom"}}
+      ]
+    }
+  },
+  "edges": [
+    {
+      "id": "email-as-domain",
+      "name": "An email address as the domain",
+      "from": "Note: Do not enter the account's email address.",
+      "did": "you typed Dev’s email address as the domain",
+      "turn": "Type the school’s domain instead",
+      "tell": "That’s Dev’s email address. Company Domain wants the school’s domain, and Zoom’s help page says not to type an email there.",
+      "fix": "In the same box, type larkfield, then press Continue.",
+      "fixed": {"dev": ["school", "in"]},
+      "recover": [{"do": "company-domain", "value": "larkfield"}],
+      "spot": {
+        "goal": "Sign Dev in to school Zoom",
+        "detail": "You control Dev’s mouse, and the note has what you need.",
+        "before": "domain",
+        "done": {"dev": "in"},
+        "solution": [{"do": "company-domain", "value": "larkfield"}, {"do": "school-signin"}],
+        "clean": "You typed the school’s domain. The email address in the note wasn’t for that box.",
+        "slipped": "Company Domain takes the school’s part of its Zoom address, never an email address."
+      },
+      "fix-it": {
+        "goal": "Dev still can’t sign in. Get them signed in.",
+        "detail": "Somebody else filled in this page and got no further.",
+        "before": "domain",
+        "then": [{"do": "company-domain", "value": "dev.arora@larkfield.example"}],
+        "done": {"dev": "in"},
+        "solution": [{"do": "company-domain", "value": "larkfield"}, {"do": "school-signin"}],
+        "clean": "They had typed Dev’s email address. With the school’s domain, Zoom opened the school’s sign-in page.",
+        "slipped": "The email address was the problem. That box takes the school’s domain."
+      }
+    },
+    {
+      "id": "any-account",
+      "name": "Any Zoom account gets in",
+      "from": "Sign in to Zoom: Allows any user to join the meeting or webinar, as long as they are signed into their Zoom account.",
+      "did": "you saved the class with Sign in to Zoom",
+      "turn": "Let in only the school’s accounts",
+      "tell": "With Sign in to Zoom, anybody with a Zoom account can still join, from inside the school or outside it.",
+      "fix": "Choose Signed-in users in my account, then press Save.",
+      "fixed": {"saved": "school"},
+      "recover": [
+        {"do": "edit", "when": {"page": "meetings"}},
+        {"do": "authentication", "when": {"auth": false}},
+        {"do": "profile", "value": "Signed-in users in my account", "when": {"who": "Sign in to Zoom"}},
+        {"do": "save"}
+      ],
+      "spot": {
+        "goal": "Let only people at the school into Tessa’s class",
+        "detail": "You control Tessa’s mouse. It has to hold for every Monday.",
+        "before": "edit-class",
+        "done": {"saved": "school"},
+        "solution": [
+          {"do": "meetings"},
+          {"do": "edit"},
+          {"do": "all-occurrences"},
+          {"do": "authentication"},
+          {"do": "profile", "value": "Signed-in users in my account"},
+          {"do": "save"}
+        ],
+        "clean": "You chose the school’s own accounts, so another Zoom account isn’t enough to get in.",
+        "slipped": "Making people sign in isn’t enough. You also choose whose accounts can join."
+      },
+      "fix-it": {
+        "goal": "Outsiders can still join Tessa’s class. Stop them.",
+        "detail": "Somebody else already changed this and pressed Save.",
+        "before": "edit-class",
+        "then": [
+          {"do": "meetings"}, {"do": "edit"}, {"do": "all-occurrences"}, {"do": "authentication"}, {"do": "save"}
+        ],
+        "done": {"saved": "school"},
+        "solution": [{"do": "profile", "value": "Signed-in users in my account"}, {"do": "save"}],
+        "clean": "They had made people sign in, but any Zoom account would do. Now it has to be one of the school’s.",
+        "slipped": "It was still set to Sign in to Zoom, which takes any Zoom account."
+      }
+    }
+  ],
+  "path": [
+    {"do": "where-to-look", "value": "zoom"},
+    {"do": "what-to-press", "value": "join-today"},
+    {"do": "join"},
+    {"do": "open-zoom"},
+    {"do": "what-dev-needs", "value": "sign-in"},
+    {"do": "switch-account"},
+    {"do": "sso"},
+    {"do": "company-domain", "value": "larkfield"},
+    {"do": "school-signin"},
+    {"do": "meetings"},
+    {"do": "edit"},
+    {"do": "all-occurrences"},
+    {"do": "authentication"},
+    {"do": "profile", "value": "Signed-in users in my account"},
+    {"do": "save"}
+  ],
+  "always": [
+    {"do": "all-occurrences", "when": {"recurring": true}}
+  ],
+  "whole": {
+    "goal": "Help Priya, Dev and Tessa with Zoom",
+    "detail": "They call one after another. Guide the students first, then do it for them. Tessa wants outsiders kept out every week."
+  },
+  "end": {
+    "title": "All three callers are sorted",
+    "text": "Priya is in the class, Dev is signed in to school Zoom, and Tessa’s class only lets in the school’s own accounts."
+  }
+}

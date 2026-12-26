@@ -1,0 +1,37 @@
+{# sops/cart-chromebooks/screens/gam.html #}
+{% set command = 'gam csv exam.csv gam update cros "~deviceId" ou "/Exam"' %}
+<div class="cc-bar"><b>GAM</b> <span>Command line</span></div>
+<div class="cc-term">
+  <p>Files here: {{ "none yet" if saved == "no" else "exam.csv, carts.csv" }}</p>
+  {% if gam != "moved" %}
+  <p>Pattern: gam csv <i>file</i> gam update cros "~<i>column</i>" ou "<i>unit</i>"</p>
+  {% if gam == "error" %}
+  <div data-watch>
+    <p>&gt; {{ command }}</p>
+    <p class="cc-bad">ERROR: Header "deviceId" not found in CSV headers of "Device ID".</p>
+  </div>
+  {% endif %}
+  <form data-do="gam-move">
+    <label for="cc-command">Command</label>
+    <input id="cc-command" name="value" maxlength="60" autocomplete="off" autocapitalize="none" spellcheck="false">
+    <button>Run</button>
+  </form>
+  {% else %}
+  <div data-watch>
+    <p>&gt; {{ command }}</p>
+    <p>Finished, with no error.</p>
+  </div>
+  {% if back %}
+  <div data-watch>
+    <p>&gt; gam csv carts.csv gam update cros "~deviceId" ou "~orgUnitPath"</p>
+    <p>Finished, with no error.</p>
+  </div>
+  {% elif early %}
+  <form data-do="gam-back">
+    <label for="cc-unit">gam csv carts.csv gam update cros "~deviceId" ou</label>
+    <input id="cc-unit" name="value" maxlength="60" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="Unit">
+    <button>Run</button>
+  </form>
+  {% endif %}
+  {% endif %}
+</div>

@@ -1,0 +1,48 @@
+{# sops/zoom-canvas/screens/dev.html #}
+{% import "parts.html" as ui %}
+{% set known = "The school’s Zoom address is larkfield.zoom.us. Dev’s email is dev.arora@larkfield.example." %}
+<div class="zm">
+<div class="zm-under">
+  {% if dev == "message" %}
+  {{ ui.caller(ui.sharing("Dev Arora", "student"), "I pressed Join and it says I’m not allowed in.") }}
+  {% else %}
+  {{ ui.caller(ui.control("Dev"), "I can’t work out the sign-in. Can you do it for me?", known) }}
+  {% endif %}
+  {% if dev in ("message", "control") %}
+  <div class="zm-plain">
+    <h3>This meeting is for authorized participants only</h3>
+    <p>Click "Switch Account to Join" to sign into Zoom with an email address authorized for joining this meeting</p>
+    <button type="button" class="zm-blue"{% if dev == "control" %} data-do="switch-account"{% else %} disabled{% endif %}>Switch Account to Join</button>
+  </div>
+  {% else %}
+  <div>
+    {% if dev == "school" %}
+    {{ ui.browser("Larkfield School", "signin.larkfield.example") }}
+    {% else %}
+    {{ ui.browser("Zoom", "zoom.us/signin") }}
+    {% endif %}
+    <div class="zm-plain">
+      <div class="zm-form">
+      {% if dev == "signin" %}
+        <h3>Sign in to Zoom</h3>
+        <button type="button" data-do="sso">SSO</button>
+      {% elif dev == "domain" %}
+        <h3>Sign in with SSO</h3>
+        <form data-do="company-domain">
+          <label>Company Domain
+            <input name="value" value="{{ tried }}" maxlength="60" autocomplete="off" autocapitalize="none" spellcheck="false">
+          </label>
+          <button class="zm-blue">Continue</button>
+        </form>
+        <button type="button" class="zm-link" data-do="no-domain">I don’t know the company domain</button>
+      {% else %}
+        <h3>Larkfield School sign-in</h3>
+        <p>dev.arora@larkfield.example</p>
+        <button type="button" class="zm-blue" data-do="school-signin">Sign in</button>
+      {% endif %}
+      </div>
+    </div>
+  </div>
+  {% endif %}
+</div>
+</div>

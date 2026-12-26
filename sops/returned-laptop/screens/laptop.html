@@ -1,0 +1,22 @@
+{# sops/returned-laptop/screens/laptop.html #}
+{% if lid == "shut" %}
+<div class="hn hn-dark"><p>{{ "The lid is shut." if on else "The laptop is off." }}</p></div>
+{% elif status not in ("Wiped", "Ready for pickup") %}
+<div class="hn">
+  <p class="hn-hello">Dana Whitlock</p>
+  <p>{{ "Erasing. Keep this Heron plugged in." if status == "Wiping" else "Locked" }}</p>
+  {% if status != "Wiping" %}<button type="button" data-do="sign-in">Sign in</button>{% endif %}
+</div>
+{% else %}
+<div class="hn">
+  <svg width="46" height="46" viewBox="0 0 46 46" aria-hidden="true"><path d="M8 34C8 16 20 8 36 8c-2 5-6 7-11 8 5 2 8 6 8 11 0 8-8 13-17 11z" fill="#D9CCF5"/></svg>
+  {% if owner == "Ines Calloway" %}
+  <p class="hn-hello">Welcome, Ines Calloway</p>
+  <p>This Heron belongs to Quillmoor Paper Co.</p>
+  <button type="button" data-do="sign-in">Sign in</button>
+  {% else %}
+  <p class="hn-hello">Welcome</p>
+  <p>This Heron belongs to Quillmoor Paper Co. It’s waiting for an owner.</p>
+  {% endif %}
+</div>
+{% endif %}

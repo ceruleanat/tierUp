@@ -1,0 +1,22 @@
+{# sops/zoom-canvas/screens/parts.html #}
+{# What the three callers' screens share. #}
+{% macro caller(how, says, note="") %}
+<div class="zm-caller">
+  <b>{{ how }}</b>
+  <p>“{{ says }}”</p>
+  {% if note %}
+  <p>{{ note }}</p>
+  {% endif %}
+</div>
+{% endmacro %}
+
+{% macro sharing(name, role) %}Zoom call with {{ name }}, {{ role }}. {{ name.split()[0] }} is sharing their screen.{% endmacro %}
+
+{% macro control(name) %}Chrome Remote Desktop: you control the mouse on {{ name }}’s computer{% endmacro %}
+
+{% macro browser(tab, address) %}
+<div class="zm-browser">
+  <span class="zm-tab">{{ tab }}</span>
+  <div class="zm-address"><span>{{ address }}</span></div>
+</div>
+{% endmacro %}

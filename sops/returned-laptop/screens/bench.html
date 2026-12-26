@@ -1,0 +1,70 @@
+{# sops/returned-laptop/screens/bench.html #}
+{% macro tool(do, name, drawing) %}
+<button type="button" class="tile" data-do="{{ do }}"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true">{{ drawing | safe }}</svg>{{ name }}</button>
+{% endmacro %}
+<div class="bench-side">
+  {% if held == "scanner" %}<span class="tile-gap"></span>{% else %}
+  {{ tool("take-scanner", "Scanner", '<path d="M4 5h15l3 6H4zM8 11l-2 12h6l1-12z" fill="#1A191E"/>') }}
+  {% endif %}
+  {% if held == "cable" %}<span class="tile-gap"></span>{% elif not wired %}
+  {{ tool("take-cable", "Network cable", '<path d="M7 5h12v12H7z" fill="#75658A"/><path d="M13 17v8M10 5v5M13 5v5M16 5v5" stroke="#1A191E" stroke-width="2"/>') }}
+  {% endif %}
+  {% if held == "charger" %}<span class="tile-gap"></span>{% elif charger == "none" %}
+  {{ tool("take-charger", "Charger", '<rect x="3" y="8" width="13" height="13" rx="3" fill="#1A191E"/><path d="M6 8V3M13 8V3M16 15h8" stroke="#1A191E" stroke-width="2.5"/>') }}
+  {% endif %}
+</div>
+<div class="bench-thing" data-placed="{{ "cable" if wired else "" }} charger-{{ charger }} {{ "light" if charger == "left" else "" }} {{ "label" if label == "stuck" else "" }}">
+{% if face == "under" %}
+<div class="lap lap-under" role="group" aria-label="The laptop, face down. Two stickers.">
+  <span class="lap-body"></span>
+  {% set tag = "Sticker with a barcode: QM-0417" %}
+  {% set serial = "Sticker with a barcode: S/N HRN-58K2-9931" %}
+  {% if held == "scanner" %}
+  <button type="button" class="lap-tag target" data-do="scan-tag" aria-label="{{ tag }}"><i></i>QM-0417</button>
+  <button type="button" class="lap-serial target" data-do="scan-serial" aria-label="{{ serial }}"><i></i>S/N HRN-58K2-9931</button>
+  {% else %}
+  <span class="lap-tag" role="img" aria-label="{{ tag }}"><i></i>QM-0417</span>
+  <span class="lap-serial" role="img" aria-label="{{ serial }}"><i></i>S/N HRN-58K2-9931</span>
+  {% endif %}
+</div>
+{% elif lid == "open" %}
+<div class="lap lap-open" role="group" aria-label="The laptop, open and running">
+  <span class="lap-screen"></span><span class="lap-base"></span><span class="lap-keys"></span>
+  <button type="button" class="lap-shut" data-do="shut-lid">Shut the lid</button>
+</div>
+{% else %}
+<div class="lap lap-top" role="group" aria-label="The laptop, lid up">
+  <span class="lap-body"></span><span class="lap-brand">HERON</span>
+  {% if held == "label" %}
+  <button type="button" class="lap-lid target" data-do="stick-label">The lid</button>
+  {% elif label == "stuck" %}
+  <span class="lap-name" data-arrive="label" data-from="here">Ines Calloway</span>
+  {% endif %}
+  <span class="lap-port lap-network{% if wired %} lap-in{% endif %}" role="img" aria-label="Network port, {{ "cable in" if wired else "empty" }}"{% if wired %} data-arrive="cable" data-from="left"{% endif %}></span>
+  {% for side in ("left", "right") %}
+  <span class="lap-port lap-{{ side }}{% if charger == side %} lap-in{% endif %}" role="img" aria-label="{{ side | capitalize }} port, {{ "charger in" if charger == side else "empty" }}"{% if charger == side %} data-arrive="charger-{{ side }}" data-from="{{ side }}"{% endif %}></span>
+  <span class="lap-light lap-{{ side }}{% if charger == "left" and side == "left" %} lap-amber{% endif %}" role="img" aria-label="Light by the {{ side }} port, {{ "glowing amber" if charger == "left" and side == "left" else "off" }}"{% if charger == "left" and side == "left" %} data-arrive="light" data-from="here"{% endif %}></span>
+  {% endfor %}
+  {% if held in ("charger", "cable") %}
+  {% if not wired %}<button type="button" class="target lap-to-network" data-do="port-network">Network<span class="lap-word"> port</span></button>{% endif %}
+  {% if charger != "left" %}<button type="button" class="target lap-to-left" data-do="port-left">Left<span class="lap-word"> port</span></button>{% endif %}
+  {% if charger != "right" %}<button type="button" class="target lap-to-right" data-do="port-right">Right<span class="lap-word"> port</span></button>{% endif %}
+  {% endif %}
+  {% if charger == "right" %}<button type="button" class="lap-unplug" data-do="unplug">← Unplug it</button>{% endif %}
+  <button type="button" class="lap-power{% if on %} lap-on{% endif %}" data-do="power" aria-label="Power button">⏻</button>
+  {% if on %}<button type="button" class="lap-lift" data-do="open-lid">Open the lid</button>{% endif %}
+</div>
+{% endif %}
+</div>
+<div class="bench-side">
+  {% if held == "label" %}<span class="tile-gap"></span>{% else %}
+  {{ tool("take-label", "Take the label" if label == "printed" else "Label printer", '<path d="M5 4h16v6H5zM2 10h22v11H2z" fill="#1A191E"/><path d="M7 16h12v7H7z" fill="#fff" stroke="#1A191E" stroke-width="1.5"/>') }}
+  {% endif %}
+  {{ tool("turn", "Turn it over", '<path d="M21 9A9 9 0 105 17M21 3v7h-7" fill="none" stroke="#1A191E" stroke-width="2.5"/>') }}
+</div>
+{% if held != "nothing" %}
+<div class="bench-hand">
+  <b data-held>You’re holding the {{ {"cable": "network cable", "label": "name label"}.get(held, held) }}</b>
+  <button type="button" data-do="put-down" data-escape>↓ Put it down</button>
+</div>
+{% endif %}

@@ -1,0 +1,137 @@
+/* sops/returned-laptop/look.css */
+
+/* Quillstock, on your computer */
+.qs { position: relative; min-height: 308px; display: flex; flex-direction: column; background: var(--ground); color: var(--text); font: 14px/1.4 Arial, sans-serif; }
+.qs button, .qs input, .qs select { font: inherit; color: inherit; }
+.qs button { min-height: 36px; padding: 7px 14px; background: var(--card); border: 1px solid var(--edge); border-radius: 0; cursor: pointer; }
+.qs button:hover { background: var(--line); }
+.qs input, .qs select { min-height: 36px; padding: 6px 10px; background: var(--card); border: 1px solid var(--edge); border-radius: 0; }
+.qs h3 { margin: 0; font: 700 19px/1.3 Arial, sans-serif; }
+.qs .qs-main { background: var(--press); border-color: var(--press); }
+.qs .qs-main:hover { background: var(--press-over); }
+.qs .qs-main:disabled { background: var(--ground); border-color: var(--line); color: var(--text-soft); cursor: default; }
+.qs-bar { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; min-height: 48px; padding: 0 16px; background: #4A3D5C; }
+.qs-bar b { margin-right: 10px; }
+.qs .qs-bar button { background: none; border: 0; border-bottom: 3px solid transparent; }
+.qs .qs-bar button:hover { background: #5E4F70; }
+.qs .qs-bar button[aria-current] { border-bottom-color: var(--text); }
+.qs-find { width: 190px; margin-left: auto; padding: 5px 10px; background: var(--ground); color: var(--text-soft); }
+.qs-page { flex: 1; padding: 16px; }
+.qs-head { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; min-height: 36px; margin-bottom: 14px; }
+.qs-head h3 { margin-right: auto; }
+.qs-facts { display: grid; grid-template-columns: 1.2fr 1fr; gap: 12px 14px; margin: 0; padding: 18px; background: var(--card); border: 1px solid var(--line); }
+.qs-facts div { display: grid; grid-template-columns: 110px 1fr; gap: 14px; }
+.qs-facts dt { color: var(--text-soft); }
+.qs-facts dd { margin: 0; }
+.qs-row { display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: center; justify-content: space-between; margin-top: 14px; padding: 16px 18px; background: var(--card); border: 1px solid var(--line); }
+.qs-row form { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0; }
+.qs-row input { width: 120px; }
+.qs-good { padding: 2px 9px; background: var(--done-ground); color: var(--done); font-weight: 700; }
+p.qs-good { margin: 0 0 10px; padding: 10px 14px; }
+.qs-none { margin: 0; padding: 22px; background: var(--card); border: 1px solid var(--line); text-align: center; }
+.qs-empty { margin: 90px 0; color: var(--text-soft); text-align: center; }
+.qs-actions { position: relative; }
+.qs-menu { position: absolute; z-index: 2; right: 0; top: 100%; display: grid; width: 210px; margin-top: 4px; padding: 6px; background: var(--card); border: 1px solid var(--edge); }
+.qs .qs-menu button { border: 0; text-align: left; }
+.qs-shade { position: absolute; z-index: 3; inset: 0; display: grid; place-items: center; padding: 12px; background: var(--shade); }
+.qs-box { box-sizing: border-box; width: min(430px, 100%); padding: 20px 22px; background: var(--card); border: 1px solid var(--edge); }
+.qs-box h3 { font-size: 17px; }
+.qs-box p { margin: 8px 0 18px; }
+.qs-foot { display: flex; gap: 14px; justify-content: flex-end; }
+
+/* The Heron's own screen */
+.hn { display: grid; gap: 12px; place-content: center; justify-items: center; min-height: 308px; padding: 16px; box-sizing: border-box; background: #4A3D5C; color: var(--text); font: 16px/1.4 Verdana, sans-serif; text-align: center; }
+.hn p { margin: 0; }
+.hn .hn-hello { font-size: 27px; }
+.hn button { min-height: 44px; padding: 10px 30px; background: var(--ground); border: 1px solid var(--text); border-radius: 99px; color: var(--text); font: inherit; cursor: pointer; }
+.hn button:hover { background: var(--line); }
+.hn-dark { background: #131016; color: var(--text-soft); }
+
+/* The tools are drawn in dark ink in their markup, so they take the button's own color here. */
+.tile svg [fill="#1A191E"] { fill: currentColor; }
+.tile svg [stroke="#1A191E"] { stroke: currentColor; }
+.tile svg [fill="#75658A"] { fill: var(--edge); }
+.tile svg [fill="#fff"] { stroke: var(--ground); }
+
+/* The Heron on the bench, drawn 470 by 252. Its stickers stay white, as paper is. */
+.lap { position: relative; width: 470px; height: 252px; }
+.lap > * { position: absolute; box-sizing: border-box; }
+.lap button { cursor: pointer; }
+.lap-body { left: 85px; top: 6px; width: 300px; height: 226px; border-radius: 14px; background: #5A5263; }
+.lap-under .lap-body { left: 60px; width: 350px; background: #4B4454; }
+.lap-brand { left: 200px; top: 98px; color: var(--text); font: 700 24px 'Barlow Semi Condensed', Bahnschrift, 'Segoe UI', sans-serif; }
+.lap-tag, .lap-serial { padding: 9px 10px; border: 0; border-radius: 4px; background: #fff; color: #111; text-align: left; font: 600 14px Arial, sans-serif; }
+.lap button.lap-tag:hover, .lap button.lap-serial:hover { background: #fff; }
+.lap-tag { left: 84px; top: 52px; width: 138px; }
+.lap-serial { left: 236px; top: 116px; width: 158px; font: 12px Arial, sans-serif; white-space: nowrap; }
+.lap-tag i, .lap-serial i { display: block; margin-bottom: 6px; background: repeating-linear-gradient(90deg, #111 0 2px, #fff 2px 4px, #111 4px 7px, #fff 7px 10px); }
+.lap-tag i { height: 44px; }
+.lap-serial i { height: 28px; }
+.lap-port { left: 76px; top: 160px; width: 18px; height: 19px; border: 1px solid var(--text-soft); border-radius: 4px; background: #131016; }
+.lap-port.lap-right { left: 376px; }
+.lap-port.lap-network { top: 58px; border-radius: 3px; }
+.lap-port.lap-in { background: var(--text-soft); }
+.lap-port.lap-in::before { content: ""; position: absolute; right: 14px; top: 5px; width: 86px; height: 7px; background: var(--text-soft); }
+.lap-port.lap-right.lap-in::before { right: auto; left: 14px; }
+.lap-network.lap-in { background: var(--text); box-shadow: inset 0 0 0 3px var(--line); }
+.lap-port.lap-network.lap-in::before { background: var(--text); }
+.lap-light { left: 104px; top: 163px; width: 13px; height: 13px; border-radius: 50%; background: #988CA3; }
+.lap-light.lap-right { left: 353px; }
+.lap-light.lap-amber { background: #FFA51F; box-shadow: 0 0 10px 3px #FFA51F; }
+.lap-to-network, .lap-to-left, .lap-to-right, .lap-lid { font: 600 16px 'Barlow Semi Condensed', Bahnschrift, 'Segoe UI', sans-serif; }
+.lap-to-network, .lap-to-left, .lap-to-right { width: 150px; height: 56px; padding: 0 12px; border: 3px solid var(--text); border-radius: 11px; background: none; color: var(--text); }
+.lap button.target:not(.lap-tag, .lap-serial, .lap-lid):hover { background: #F4F1F726; }
+.lap-to-network, .lap-to-left { left: -22px; padding-left: 5px; text-align: left; }
+.lap-to-network { top: 40px; }
+.lap-to-left { top: 141px; }
+.lap-to-right { left: 342px; top: 141px; text-align: right; }
+.lap-lid { left: 150px; top: 136px; width: 170px; height: 60px; border: 3px dashed var(--text); border-radius: 11px; background: var(--ground); color: var(--text); }
+.lap-name { left: 165px; top: 140px; width: 120px; padding: 10px; border-radius: 4px; background: #fff; color: #111; font: 600 15px Arial, sans-serif; text-align: center; }
+.lap-power { left: 322px; top: 16px; width: 48px; height: 48px; padding: 0; border: 2px solid var(--text-soft); border-radius: 50%; background: var(--ground); color: var(--text); font: 700 20px Arial, sans-serif; }
+.lap-power.lap-on { border-color: var(--done); color: var(--done); }
+.lap-lift, .lap-shut, .lap-unplug { height: 48px; padding: 0 16px; border: 1px solid var(--text-soft); border-radius: 9px; background: var(--ground); color: var(--text); font: 600 16px 'Barlow Semi Condensed', Bahnschrift, 'Segoe UI', sans-serif; }
+.lap-lift { left: 104px; top: 16px; }
+.lap-unplug { left: 354px; top: 196px; }
+.lap-shut { left: 178px; top: 50px; }
+.lap-screen { left: 105px; top: 0; width: 260px; height: 150px; border: 10px solid #5A5263; border-radius: 12px 12px 0 0; background: #4A3D5C; }
+.lap-base { left: 85px; top: 150px; width: 300px; height: 84px; border-radius: 0 0 14px 14px; background: #6F667A; }
+.lap-keys { left: 125px; top: 162px; width: 220px; height: 34px; border-radius: 4px; background: var(--line); }
+
+/* Too narrow for the wide drawing: the same laptop, taller, with each port's word below it */
+@container bench (max-width: 519.9px) {
+  .lap { width: 100%; height: 262px; }
+  .lap-body, .lap-under .lap-body { left: 62px; right: 62px; top: 0; width: auto; height: 260px; }
+  .lap-under .lap-body { left: 8px; right: 8px; }
+  .lap-brand { left: 0; right: 0; top: 96px; font-size: 22px; text-align: center; }
+  .lap-tag { left: 24px; top: 28px; }
+  .lap-serial { left: auto; right: 24px; top: 150px; }
+  .lap-port { left: 54px; top: 170px; }
+  .lap-port.lap-right { left: auto; right: 54px; }
+  .lap-port.lap-network { top: 72px; }
+  .lap-port.lap-in::before { width: 60px; }
+  .lap-light { left: 80px; top: 173px; }
+  .lap-light.lap-right { left: auto; right: 80px; }
+  .lap-to-network, .lap-to-left, .lap-to-right { left: 0; width: 108px; height: 84px; padding: 44px 0 0; }
+  .lap-to-network { top: 60px; width: 126px; }
+  .lap-to-left { top: 156px; }
+  .lap-to-right { left: auto; right: 0; top: 156px; padding-right: 64px; }
+  .lap-to-network, .lap-to-left { padding-left: 64px; }
+  .lap-word { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .lap-lid { left: 88px; right: 88px; top: 124px; width: auto; height: 44px; }
+  .lap-name { left: calc(50% - 60px); top: 126px; }
+  .lap-power { left: auto; right: 68px; top: 8px; }
+  .lap-lift { left: 68px; top: 8px; max-width: calc(100% - 192px); padding: 0 10px; }
+  .lap-unplug { left: auto; right: 0; top: 206px; }
+  .lap-screen { left: 34px; right: 34px; width: auto; }
+  .lap-base { left: 16px; right: 16px; width: auto; }
+  .lap-keys { left: 54px; right: 54px; width: auto; }
+  .lap-shut { left: calc(50% - 60px); width: 120px; }
+}
+
+@media (max-width: 700px) {
+  .qs button, .qs input, .qs select { min-height: 44px; }
+  .qs-bar, .qs-page { padding-left: 12px; padding-right: 12px; }
+  .qs-find { display: none; }
+  .qs-facts { grid-template-columns: 1fr; padding: 14px; }
+  .qs-head h3 { width: 100%; }
+}

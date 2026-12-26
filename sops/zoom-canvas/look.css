@@ -1,0 +1,83 @@
+/* sops/zoom-canvas/look.css */
+/* The page and an open box share one grid cell, so the box covers the page and both stretch together. */
+.zm { display: grid; min-height: 560px; background: var(--ground); color: var(--text); font: 15px/1.4 Arial, sans-serif; }
+.zm-under, .zm-over { grid-area: 1 / 1; display: grid; grid-template-rows: auto 1fr; min-width: 0; }
+.zm-under > * { min-width: 0; }
+.zm-over { z-index: 3; }
+.zm button, .zm input, .zm select { min-height: 36px; box-sizing: border-box; border: 1px solid var(--edge); border-radius: 4px; background: var(--card); color: inherit; font: inherit; }
+.zm button { padding: 6px 14px; cursor: pointer; }
+.zm button:hover { background: var(--line); }
+.zm button:disabled { background: var(--ground); color: var(--text-soft); cursor: default; }
+.zm input, .zm select { width: 100%; padding: 6px 10px; }
+.zm .zm-blue { border-color: var(--press); background: var(--press); }
+.zm .zm-blue:hover { background: var(--press-over); }
+.zm .zm-blue:disabled { border-color: var(--line); background: var(--ground); color: var(--text-soft); }
+.zm h3 { margin: 0; font: 700 19px/1.3 Arial, sans-serif; }
+.zm p { margin: 0; }
+.zm small { color: var(--text-soft); font-size: 14px; }
+
+/* The call itself, which isn't part of Zoom or Canvas */
+.zm-caller { padding: 12px 16px; border-bottom: 1px solid var(--memo-edge); background: var(--memo); }
+.zm-caller p { overflow-wrap: anywhere; }
+
+.zm-browser { padding: 8px 12px 0; background: var(--line); }
+.zm-tab { display: inline-block; padding: 7px 16px; border-radius: 8px 8px 0 0; background: var(--ground); font-size: 14px; }
+.zm-address { margin: 0 -12px; padding: 7px 14px; border-bottom: 1px solid var(--line); background: var(--ground); }
+.zm-address span { display: block; padding: 6px 14px; border-radius: 18px; background: var(--card); color: var(--text-soft); overflow-wrap: anywhere; }
+
+.zm-bar { display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: center; min-height: 44px; padding: 0 16px; border-bottom: 1px solid var(--line); background: var(--card); }
+.zm-main { display: grid; grid-template-columns: 170px minmax(0, 1fr); min-height: 360px; }
+.zm-nav { display: grid; gap: 2px; align-content: start; padding: 14px 10px; border-right: 1px solid var(--line); }
+.zm-nav b { padding: 0 10px 6px; color: var(--text-soft); font-size: 14px; }
+.zm-nav span { display: flex; align-items: center; min-height: 36px; box-sizing: border-box; padding: 0 10px; color: var(--text-soft); }
+.zm .zm-nav button { padding: 6px 10px; border-color: transparent; background: none; color: var(--link); text-align: left; text-decoration: underline; }
+.zm .zm-nav button:hover { background: var(--line); }
+.zm .zm-nav button[aria-current], .zm-nav .zm-here { border-left: 3px solid var(--text); border-radius: 0; color: var(--text); font-weight: 700; text-decoration: none; }
+.zm-page { display: grid; gap: 14px; align-content: start; justify-items: start; padding: 16px 16px 44px; }
+.zm-tabs { display: flex; flex-wrap: wrap; gap: 2px 6px; width: 100%; border-bottom: 1px solid var(--line); }
+.zm-tabs span { padding: 8px 10px; color: var(--text-soft); }
+.zm-tabs .zm-here { border-bottom: 3px solid var(--text); color: var(--text); font-weight: 700; }
+.zm-table { width: 100%; border: 1px solid var(--line); border-collapse: collapse; text-align: left; }
+.zm-table th { padding: 10px 12px; background: var(--card); }
+.zm-table td { padding: 6px 12px; border-top: 1px solid var(--line); }
+.zm-acts { display: flex; flex-wrap: wrap; gap: 8px; }
+.zm-row { display: flex; gap: 12px; align-items: center; justify-content: space-between; width: 100%; box-sizing: border-box; padding: 10px 12px; border: 1px solid var(--line); }
+.zm-security { display: grid; gap: 10px; width: min(420px, 100%); }
+.zm .zm-check { justify-self: start; padding: 6px 8px; border-color: transparent; text-align: left; }
+.zm-check span { font-size: 20px; line-height: 1; vertical-align: -2px; }
+
+.zm-plain { display: grid; gap: 16px; align-content: center; justify-items: center; min-height: 380px; box-sizing: border-box; padding: 24px 16px; text-align: center; }
+.zm-plain > p { max-width: 460px; color: var(--text); overflow-wrap: anywhere; }
+.zm-form { display: grid; gap: 12px; width: min(380px, 100%); text-align: left; }
+.zm-form form { display: grid; gap: 12px; margin: 0; }
+.zm-form label { display: grid; gap: 4px; font-weight: 700; }
+.zm-form input { font-weight: 400; }
+.zm .zm-link { justify-self: start; padding: 6px 0; border-color: transparent; background: none; color: var(--link); text-decoration: underline; }
+
+/* Chrome's own question hangs from the address bar, over the page that asked. */
+.zm-stage { display: grid; justify-items: center; min-height: 400px; }
+.zm-ask, .zm-launch { grid-area: 1 / 1; box-sizing: border-box; }
+.zm-ask { z-index: 2; align-self: start; display: grid; gap: 12px; width: min(420px, 94%); padding: 16px 18px; border: 1px solid var(--edge); border-radius: 8px; background: var(--card); }
+.zm-launch { display: grid; gap: 14px; align-content: start; justify-items: center; padding: 250px 16px 24px; text-align: center; }
+
+.zm-shade { display: grid; align-items: start; justify-items: center; padding: 32px 12px; background: var(--shade); }
+.zm-box { display: grid; gap: 16px; box-sizing: border-box; width: min(460px, 100%); padding: 18px 20px; border: 1px solid var(--edge); border-radius: 6px; background: var(--card); }
+.zm-head { display: flex; gap: 12px; align-items: center; }
+.zm-head h3 { margin-right: auto; }
+.zm-foot { display: flex; flex-wrap: wrap; gap: 10px; }
+.zm-ask .zm-foot { justify-content: flex-end; }
+
+@media (max-width: 700px) {
+  .zm button, .zm input, .zm select { min-height: 44px; }
+  .zm-main { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; }
+  .zm-nav { display: flex; flex-wrap: wrap; padding: 10px 8px; border-right: 0; border-bottom: 1px solid var(--line); }
+  .zm-nav b { width: 100%; padding-bottom: 0; }
+  .zm-nav span { min-height: 44px; }
+  .zm-page { padding: 14px 12px 56px; }
+  .zm-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .zm-table, .zm-table tbody { display: block; box-sizing: border-box; }
+  .zm-table tr { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px; align-items: center; padding: 10px 12px; }
+  .zm-table tr + tr { border-top: 1px solid var(--line); }
+  .zm-table td { padding: 0; border: 0; }
+  .zm-shade { padding: 16px 12px; }
+}

@@ -1,0 +1,157 @@
+{# sops/canvas-lti/screens/computer.html #}
+{% macro message() %}
+<div class="cv-message">
+  <b>Message from Owen Tallis, Canvas admin</b>
+  <p>Tidewater Lab is approved, request 20418. Client ID: 104170000000000236.</p>
+</div>
+{% endmacro %}
+{% macro tab_button(name, label, on) %}
+<button type="button" data-do="{{ name }}"{% if on %} aria-current="page"{% endif %}>{{ label }}</button>
+{% endmacro %}
+<div class="cv">
+<div class="cv-under">
+  {{ message() }}
+  <div class="cv-canvas">
+    <div class="cv-bar"><b>Canvas</b> <span>Marine Biology 1</span></div>
+    <div class="cv-main">
+      <nav class="cv-nav" aria-labelledby="cv-nav-title">
+        <b id="cv-nav-title">Course Navigation</b>
+        {% if page == "student" %}
+        <span class="cv-here">Home</span>
+        {% else %}
+        {{ tab_button("home", "Home", page == "home") }}
+        {% endif %}
+        <span>Announcements</span>
+        <span>Assignments</span>
+        <span>Modules</span>
+        {% if link == "shown" %}
+        <button type="button" data-do="app-link">Tidewater Lab</button>
+        {% endif %}
+        {% if page != "student" %}
+        {{ tab_button("settings", "Settings", page == "settings") }}
+        {% endif %}
+      </nav>
+      <div class="cv-page">
+      {% if page == "settings" %}
+        <div class="cv-tabs">
+          <span{% if tab == "details" %} class="cv-here"{% endif %}>Course Details</span>
+          <span>Sections</span>
+          {{ tab_button("navigation-tab", "Navigation", tab == "navigation") }}
+          {{ tab_button("apps-tab", "Apps", tab in ("apps", "configurations")) }}
+          <span>Feature Options</span>
+        </div>
+        {% if tab == "details" %}
+        <h3>Course Details</h3>
+        <p>Marine Biology 1</p>
+        {% elif tab == "apps" %}
+        <h3>Apps</h3>
+        <button type="button" data-do="view-configurations">View App Configurations</button>
+        {% elif tab == "configurations" %}
+        <div class="cv-head">
+          <h3>App Configurations</h3>
+          <button type="button" class="cv-blue" data-do="add-app">+ App</button>
+          <span class="cv-flat">View App Center</span>
+        </div>
+        <div class="cv-list">
+          {% if installed %}
+          <div class="cv-row"><b>Tidewater Lab</b><span class="cv-icon" role="img" aria-label="Settings icon">⚙</span></div>
+          {% endif %}
+        </div>
+        {% else %}
+        <h3>Navigation</h3>
+        <div class="cv-list">
+          {% for name in ("Announcements", "Assignments", "Modules") %}
+          <div class="cv-row"><span>{{ name }}</span></div>
+          {% endfor %}
+          {% if link in ("enabled", "shown") %}
+          <div class="cv-row"><span>Tidewater Lab</span></div>
+          {% endif %}
+        </div>
+        <p class="cv-over">Drag items here to hide them from students</p>
+        <div class="cv-list cv-hidden">
+          {% if link == "hidden" %}
+          <div class="cv-row">
+            <span>Tidewater Lab<br><small>Page disabled, won't appear in navigation</small></span>
+            <span class="cv-options">
+              <button type="button" data-do="options" aria-label="Options for Tidewater Lab" aria-haspopup="menu" aria-expanded="{{ "true" if popup == "options" else "false" }}"{% if popup == "options" %} data-escape{% endif %}>⋮</button>
+              {% if popup == "options" %}
+              <span role="menu" aria-label="Options for Tidewater Lab" class="cv-menu">
+                <button type="button" role="menuitem" data-do="enable">Enable</button>
+                <button type="button" role="menuitem" data-do="move">Move</button>
+              </span>
+              {% endif %}
+            </span>
+          </div>
+          {% endif %}
+        </div>
+        <button type="button" class="cv-blue" data-do="save">Save</button>
+        {% endif %}
+      {% else %}
+        <div class="cv-head">
+          <h3>Marine Biology 1</h3>
+          {% if page == "home" %}
+          <button type="button" data-do="view-as-student">View as Student</button>
+          {% endif %}
+        </div>
+      {% endif %}
+      </div>
+    </div>
+    {% if page == "student" %}
+    <div class="cv-student">
+      <span>You are currently logged into Student View</span>
+      <span class="cv-flat">Reset Student</span>
+      <button type="button" data-do="leave-student-view">Leave Student View</button>
+    </div>
+    {% endif %}
+  </div>
+</div>
+{% if popup in ("add", "found") %}
+<div role="dialog" aria-modal="true" aria-labelledby="cv-title" class="cv-over-all">
+  {# Drawn again on top of itself, so it can still be read and copied while the box is open. #}
+  {{ message() }}
+  <div class="cv-shade">
+    <div class="cv-box">
+      <div class="cv-head">
+        <h3 id="cv-title">Add App</h3>
+        <button type="button" data-do="cancel" aria-label="Close">✕</button>
+      </div>
+      {% if popup == "found" %}
+      <p>Tool "Tidewater Lab" found for client ID 104170000000000236. Would you like to install it?</p>
+      <div class="cv-foot">
+        <button type="button" data-do="cancel" data-escape>Cancel</button>
+        <button type="button" class="cv-blue" data-do="install">Install</button>
+      </div>
+      {% else %}
+      {% if tried %}
+      <p class="cv-error">Could not find an LTI configuration for client ID {{ tried }}</p>
+      {% endif %}
+      <label>Configuration Type
+        <select data-do="configuration-type">
+          {% for choice in ("Manual Entry", "By URL", "Paste XML", "By Client ID", "By LTI 2 Registration URL") %}
+          <option{% if choice == kind %} selected{% endif %}>{{ choice }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      {% if kind == "By Client ID" %}
+      <form data-do="client-id">
+        <label>Client ID
+          <input name="value" value="{{ tried }}" maxlength="60" inputmode="numeric" autocomplete="off" spellcheck="false">
+        </label>
+        <p>To obtain a client ID, an account admin will need to generate an LTI developer key.</p>
+        <div class="cv-foot">
+          <button type="button" data-do="cancel" data-escape>Cancel</button>
+          <button class="cv-blue">Submit</button>
+        </div>
+      </form>
+      {% else %}
+      <div class="cv-foot">
+        <button type="button" data-do="cancel" data-escape>Cancel</button>
+        <button type="button" class="cv-blue" data-do="submit">Submit</button>
+      </div>
+      {% endif %}
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endif %}
+</div>
