@@ -124,7 +124,7 @@ def page(browser, site):
 
 @pytest.fixture
 def run(page, site):
-    """Starts a run, guided or from the results page, and gives back a function that presses controls in turn."""
+    """Starts a run, guided or a challenge, and gives back a function that presses controls in turn."""
     def press(*names):
         for name in names:
             name, _, value = name.partition("=")
@@ -150,6 +150,7 @@ def run(page, site):
     def start(sop="tiny_sop", at=None):
         if at or not page.locator("#page-shelf").is_visible():
             page.goto(f"{site}#/{sop}/results" if at else f"{site}#/")
+        page.click(f"#pick-{sop}")
         page.click(f"#{at.replace('/', '-')}" if at else f"#learn-{sop}")
         page.locator("#hint").wait_for()
         return press

@@ -76,6 +76,7 @@ It plays every step, mistake and challenge, and names anything that can't be fin
 - `sops/` holds one folder for each procedure: its notes, steps, screens and look.
 - `trainer/engine.py` plays a procedure, and `trainer/checker.py` tries every way through it.
 - `tierup_app.py` serves the page and `POST /run/<procedure>`.
-- `static/run.js` draws the run, `static/challenge.js` the rounds and `static/results.js` the results page.
+- `static/shelf.js` draws the list and `static/results.js` the procedure you pick. `static/run.js` draws the run and
+  `static/challenge.js` the rounds.
 
 The server saves nothing. The page sends its list of moves each time, and the server replays them from the start.

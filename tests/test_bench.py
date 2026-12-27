@@ -87,6 +87,8 @@ def test_the_whole_job_by_keyboard(page, reach):
         page.keyboard.type(move["value"])
         page.keyboard.press("Enter")
 
+    reach("#pick-returned-laptop")
+    page.keyboard.press("Enter")
     reach("#learn-returned-laptop")
     page.keyboard.press("Enter")
     page.locator("#hint").wait_for()

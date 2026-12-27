@@ -59,7 +59,7 @@ a { color: var(--text-soft); }
 .note { padding: 10px 14px; background: var(--line); border-radius: 9px; }
 
 .bar { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; min-height: 64px; padding: 8px 20px; border-bottom: 1px solid var(--line); }
-.bar h1, .bar .brand { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; margin-right: auto; font: var(--card-title); }
+.bar h1 { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; margin-right: auto; font: var(--card-title); }
 .bar .mode { color: var(--text-soft); font: var(--label); }
 .bar button { border-radius: 7px; }
 .stages { display: flex; gap: 18px; font: var(--button); color: var(--text-soft); }

@@ -1,29 +1,18 @@
 /* static/results.css */
-.results { display: grid; gap: 14px; max-width: 980px; margin: 20px auto; padding: 0 20px 24px; }
-.results h1 { margin: 0; font: var(--heading); }
-#results { display: grid; gap: 16px; }
-.boxes { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-.box { display: flex; flex-direction: column; gap: 8px; align-items: start; min-height: 160px; padding: 16px 24px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; }
-.box .over { color: var(--text-soft); font: var(--label); }
-.box h2 { font: var(--card-title); }
-.box .actions { margin-top: auto; }
-.box.next { border-color: var(--edge); }
-.box.next.can { background: var(--done-ground); border-color: var(--done); }
-.box.next.can .over { color: var(--done); }
-
-.results .edges { padding: 4px 24px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; }
-.edge { display: grid; grid-template-columns: 90px 1fr 128px 128px; gap: 16px; align-items: center; min-height: 66px; padding: 8px 0; border-bottom: 1px solid var(--line); }
-.edge:last-child { border: 0; }
-.edge h2 { font: var(--card-title); }
-.edge button { padding: 8px; }
-/* Fills like the bar on the list: half for one round, full once the skill is mastered. */
-.strip { height: 8px; background: var(--ground); border-radius: 4px; box-shadow: 0 0 0 1px var(--edge); overflow: hidden; }
-.strip::before { content: ""; display: block; width: 0; height: 100%; background: var(--accent); }
-.strip.half-done::before { width: 50%; }
-.strip.mastered::before { width: 100%; }
+.course { grid-row: 1 / -1; grid-column: 2; padding: 24px 28px 16px; border-left: 1px solid var(--line); }
+.course .top { margin-bottom: 14px; }
+.course .can { margin-bottom: 14px; padding: 10px 14px; background: var(--done-ground); border-radius: 9px; color: var(--done); }
+.part { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 8px 12px; align-items: center; min-height: 62px; padding: 8px 0; border-top: 1px solid var(--line); }
+.part h3 { margin: 0; font: inherit; }
+.part p { font-size: 15px; }
+.part .actions { flex-wrap: nowrap; }
+.part button { min-width: 108px; padding: 8px 12px; }
+.part button.link { min-width: 0; color: var(--text-soft); }
 button.marked { background: var(--done-ground); border-color: var(--done-ground); color: var(--done); }
 button.marked:hover { border-color: var(--done); background: var(--done-ground); }
-.clear { display: flex; flex-wrap: wrap; gap: 14px; justify-content: flex-end; align-items: center; }
+.clear { display: flex; flex-wrap: wrap; gap: 10px 14px; justify-content: flex-end; align-items: center; padding-top: 8px; border-top: 1px solid var(--line); }
+.clear p { width: 100%; text-align: end; }
+.clear button.link { padding: 8px 0; color: var(--text-soft); }
 button.danger { background: var(--wrong-ground); border-color: var(--wrong); color: var(--wrong); }
 button.danger:hover { background: none; }
 
@@ -35,13 +24,17 @@ button.danger:hover { background: none; }
 .slips { width: 100%; }
 .went { padding: 10px 0; border-top: 1px solid var(--line); }
 
-@media (max-width: 700px) {
-    .results { margin: 16px auto; padding: 0 12px 20px; }
-    .boxes { grid-template-columns: 1fr; }
-    .box { min-height: 0; padding: 16px 20px; }
-    .results .edges { padding: 4px 20px; }
-    .edge { grid-template-columns: 1fr 1fr; gap: 10px; padding: 14px 0; }
-    .edge .strip { width: 90px; }
-    .edge .strip, .edge > div { grid-column: 1 / -1; }
+/* Under its row, whose title is just above, so the course does not say it again. */
+@media (max-width: 1040px) {
+    .course { padding: 8px 16px; background: var(--ground); border: 0; border-bottom: 1px solid var(--line); }
+    .course .top { display: none; }
+    .course .can { margin: 8px 0; }
+    .part:first-child { border-top: 0; }
+}
+@media (max-width: 560px) {
+    .part { padding: 12px 0; }
+    .part .actions { grid-column: 1 / -1; }
+    .part button:not(.link) { flex: 1; }
     .clear { justify-content: flex-start; }
+    .clear p { text-align: start; }
 }

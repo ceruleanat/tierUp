@@ -46,6 +46,8 @@ def test_a_slip_plays_out_and_is_put_right(run, page):
 
 
 def test_keyboard_alone_finishes_a_procedure(page, reach):
+    reach("#pick-tiny_sop")
+    page.keyboard.press("Enter")
     reach("#learn-tiny_sop")
     page.keyboard.press("Enter")
     page.locator("#hint").wait_for()
@@ -94,6 +96,7 @@ def test_a_job_edited_under_a_run_says_so(run, page, edit_tiny):
 def test_another_try_brings_the_look_back_too(page):
     for address in ("**/run/*", "**/look/*"):
         page.route(address, lambda route: route.abort())
+    page.click("#pick-returned-laptop")
     page.click("#learn-returned-laptop")
     page.get_by_role("button", name="Try again").wait_for()
     for address in ("**/run/*", "**/look/*"):
@@ -107,7 +110,6 @@ def test_a_saved_run_continues_or_says_why_not(run, page, edit_tiny):
     page.reload()
     expect(page.locator("#tag")).to_contain_text("Step 2 of 3")
     page.click("#leave")
-    page.click("#to-shelf")
     expect(page.locator("#learn-tiny_sop")).to_have_text("Continue at step 2")
     edit_tiny(lambda data: data["whole"].update(detail="Water it, then log it."))
     page.click("#learn-tiny_sop")
@@ -118,7 +120,6 @@ def test_a_saved_run_continues_or_says_why_not(run, page, edit_tiny):
 def test_a_broken_file_never_costs_a_saved_run(run, page, site, broken_tiny):
     run()(*WATERED)
     page.click("#leave")
-    page.click("#to-shelf")
     expect(page.locator("#learn-tiny_sop")).to_have_text("Continue at step 2")
     mend = broken_tiny()
     assert "has a mistake in it" in httpx.get(f"{site}look/tiny_sop.css").json()["error"]
@@ -126,10 +127,12 @@ def test_a_broken_file_never_costs_a_saved_run(run, page, site, broken_tiny):
     expect(page.locator("#tag-title")).to_contain_text("has a mistake in it")
     page.reload()
     expect(page.locator("#shelf-notice")).to_contain_text("a mistake in its file")
-    expect(page.locator("#learn-returned-laptop")).to_be_visible()
+    expect(page.locator("#pick-tiny_sop")).to_be_disabled()
+    expect(page.locator("#course")).to_be_visible()
     mend()
     page.goto(site)
     page.reload()
+    page.click("#pick-tiny_sop")
     page.click("#learn-tiny_sop")
     expect(page.locator("#tag")).to_contain_text("Step 2 of 3")
 
@@ -138,7 +141,6 @@ def test_a_run_begun_after_an_edit_is_kept(run, page, edit_tiny):
     edit_tiny(lambda data: data["whole"].update(detail="Edited while the list was open."))
     run()(*WATERED)
     page.click("#leave")
-    page.click("#to-shelf")
     expect(page.locator("#learn-tiny_sop")).to_have_text("Continue at step 2")
     page.click("#learn-tiny_sop")
     expect(page.locator("#tag")).to_contain_text("Step 2 of 3")
@@ -219,6 +221,7 @@ def test_no_answer_keeps_what_was_typed(run, page):
 
 def test_a_run_that_cannot_load_offers_another_try(page):
     page.route("**/run/*", lambda route: route.abort())
+    page.click("#pick-tiny_sop")
     page.click("#learn-tiny_sop")
     expect(page.locator("#tag-title")).to_have_text("Tier Up’s server isn’t answering.")
     page.unroute("**/run/*")
@@ -253,8 +256,8 @@ def test_an_unknown_address_and_a_draft_lead_to_the_list(page, site):
     expect(page.locator("#shelf-notice")).to_contain_text("no procedure at that address")
     page.goto(f"{site}#/tiny_draft/guided")
     expect(page.locator("#shelf-notice")).to_contain_text("still a draft")
-    expect(page.locator(".card.draft")).to_contain_text("Draft, with 2 questions still to answer.")
-    expect(page.locator(".card.draft button")).to_be_disabled()
+    expect(page.locator("#pick-tiny_draft")).to_contain_text("Draft, with 2 questions still to answer.")
+    expect(page.locator("#pick-tiny_draft")).to_be_disabled()
 
 
 def test_a_double_press_acts_once(run, page):
@@ -314,7 +317,6 @@ def test_the_last_step_leads_on(run, page):
     page.click("#over")
     expect(page.locator("#tag")).to_contain_text("Step 1 of 3")
     page.click("#leave")
-    page.click("#to-shelf")
     expect(page.locator("#learn-tiny_sop")).to_have_text("Learn it again")
 
 

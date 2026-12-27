@@ -2,6 +2,7 @@
 // What this browser remembers about each procedure. Nothing here is ever sent anywhere but back to the run.
 const KEY = 'dry-run';
 export const ROUNDS = { spot: 'Spot it', fix: 'Fix it' };
+export const NOT_STARTED = 'Not started';
 
 const plain = (value) => (value && typeof value === 'object' && !Array.isArray(value) ? value : {});
 
@@ -112,5 +113,5 @@ export function standing(sop) {
     const done = (learned ? 1 : (step - 1) / sop.steps) + rounds + (kept.cleanWhole ? 1 : 0);
     const percent = Math.min(99, Math.ceil((done / (sop.edges.length * kinds.length + 2)) * 100));
     const tried = percent > 0 || kept.whole || Object.keys(kept.marks).length > 0;
-    return { status: tried ? 'In progress' : 'Not started', percent, left };
+    return { status: tried ? 'In progress' : NOT_STARTED, percent, left };
 }

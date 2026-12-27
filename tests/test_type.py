@@ -9,10 +9,10 @@ from conftest import expect
 FONTS = Path(__file__).resolve().parents[1] / "static" / "fonts"
 PLACES = {"home": "", "results": "#/returned-laptop/results", "course": "#/one-class-site/guided", "bench": "#/returned-laptop/guided",
           "round": "#/returned-laptop/spot/dead-port", "whole": "#/returned-laptop/whole"}
-# Where each kind of heading is, and its size on a computer and on a phone.
+# Where each kind of heading is, and its size on a computer and on a phone, or None where it is not shown.
 HEADINGS = {
-    "home": {"#shelf-title": (26, 22), ".card h2": (17, 16)},
-    "results": {"#results-title": (24, 20), ".box h2": (17, 16), ".edge h2": (17, 16), ".brand": (17, 16)},
+    "home": {"#shelf-title": (26, 22), ".pick .name": (17, 16), ".course h2": (24, None)},
+    "results": {"#shelf-title": (26, 22), ".pick .name": (17, 16), ".course h2": (24, None)},
     "course": {"#tag-title": (24, 20), "#run-title": (17, 16), ".ask legend": (17, 16)},
     "bench": {"#tag-title": (24, 20), "#run-title": (17, 16)},
     "round": {"#tag-title": (24, 20), "#run-title": (17, 16)},
@@ -38,7 +38,8 @@ def test_headings_and_buttons_share_one_quiet_look(page, at, place):
     phone = at(place)
     for name, sizes in HEADINGS[place].items():
         looks = [each.evaluate(LOOK) for each in page.locator(name).all()]
-        assert looks and all(look == ["IBM Plex Sans", "600", f"{sizes[phone]}px", "normal", "none"] for look in looks), (name, looks)
+        wanted = sizes[phone] and ["IBM Plex Sans", "600", f"{sizes[phone]}px", "normal", "none"]
+        assert looks and all(look == wanted for look in looks), (name, looks)
     # A drawn Google, Canvas or Zoom screen keeps the look of the product it stands for, and so does the power sign.
     buttons = page.locator("button:not(.panel.computer button, .lap-power)")
     looks = [look for each in buttons.all() if (look := each.evaluate(LOOK))]

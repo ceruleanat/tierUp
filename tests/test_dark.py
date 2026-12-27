@@ -28,18 +28,20 @@ def show(page, site):
 
 
 @pytest.mark.parametrize("kept", SCENES.values(), ids=SCENES.keys())
-def test_the_results_page_is_dark_and_easy_to_read(show, page, faint, kept):
+def test_an_open_course_is_dark_and_easy_to_read(show, page, faint, kept):
     show("returned-laptop", "results", **kept)
-    page.locator(".edge").first.wait_for()
+    page.locator(".part").first.wait_for()
     assert page.locator("body").evaluate("node => getComputedStyle(node).backgroundColor") == GROUND
     assert faint() == []
 
 
-def test_a_skill_strip_fills_as_it_is_mastered(show, page):
+def test_a_skill_ring_fills_as_it_is_mastered(show, page):
     show("returned-laptop", "results", **SCENES["half"])
-    filled = page.locator(".strip").evaluate_all("strips => strips.map((strip) => getComputedStyle(strip, '::before').width)")
-    widths = dict(zip(("mastered", "half", "tried"), [float(width.removesuffix("px")) for width in (*filled[:2], filled[4])], strict=True))
-    assert widths["mastered"] == pytest.approx(2 * widths["half"], abs=1) and widths["tried"] == 0, widths
+    mastered, half, *_, tried = page.locator(".part .ring").all()[1:6]
+    assert "full" in mastered.get_attribute("class")
+    pie = half.locator("path").evaluate("path => { const { x, width, height } = path.getBBox(); return [x, width, height].map(Math.round); }")
+    assert pie == [10, 7, 14], "the right half of the ring is filled"
+    assert tried.locator("path").count() == 0
 
 
 def test_a_run_is_dark_through_a_slip_and_its_end(run, page, faint):
