@@ -122,6 +122,20 @@ def page(browser, site):
     context.close()
 
 
+def past_the_lesson(page):
+    """Waits for a run to open, and goes straight to its work when it starts with a lesson."""
+    page.locator("#hint:visible, #skip:visible, .finished:visible").first.wait_for()
+    if page.locator("#skip").is_visible():
+        page.click("#skip")
+
+
+def bring(page, name, press):
+    """Brings the screen that holds a control to the front, the way a learner would."""
+    if page.locator(f"#page-run [data-do='{name}']:visible").count() == 0:
+        panel = page.locator(f".panel:has([data-do='{name}'])").first.get_attribute("id")
+        press(f"#{panel.replace('panel-', 'tab-')}")
+
+
 @pytest.fixture
 def run(page, site):
     """Starts a run, guided or a challenge, and gives back a function that presses controls in turn."""
@@ -131,10 +145,16 @@ def run(page, site):
             quoted = value.replace('"', '\\"')
             answer = page.locator(f'[id="answer-{quoted}"]')
             if answer.count():
+                if not page.locator("#confirm").count():
+                    with page.expect_response("**/run/*"):
+                        answer.click()
+                    page.wait_for_timeout(30)
+                    continue
                 answer.check()
                 with page.expect_response("**/run/*"):
                     page.click("#confirm")
                 continue
+            bring(page, name, page.click)
             control = page.locator(f"#page-run [data-do='{name}']:visible")
             with page.expect_response("**/run/*"):
                 if control.evaluate("node => node.tagName") == "FORM":
@@ -152,7 +172,7 @@ def run(page, site):
             page.goto(f"{site}#/{sop}/results" if at else f"{site}#/")
         page.click(f"#pick-{sop}")
         page.click(f"#{at.replace('/', '-')}" if at else f"#learn-{sop}")
-        page.locator("#hint").wait_for()
+        past_the_lesson(page)
         return press
     return start
 

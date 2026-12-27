@@ -1,6 +1,5 @@
 # trainer/checker.py
 """Plays a procedure every way a learner could and names each fault with its place in the folder."""
-import copy
 from collections import deque
 from dataclasses import dataclass, field
 from html.parser import HTMLParser
@@ -9,6 +8,7 @@ from jinja2 import TemplateError
 
 from trainer.engine import GUIDED, ROUNDS, VALUE, WHOLE, Run, RunError
 from trainer.library import SopError
+from trainer.teach import faults, find_scene, scene_key
 
 MAX_STATES = 4000
 MAX_HINTS = 100
@@ -100,6 +100,8 @@ def _check_sources(sop, report):
     for place, entry in sources:
         if _plain(entry["from"]) not in notes:
             report.fault(place, f"its source isn't in notes.md: {entry['from']!r}")
+    for text in faults(sop, notes) if sop.teach is not None else []:
+        report.fault("teach.json", text)
 
 
 def _conditions(sop):
@@ -160,12 +162,6 @@ def _check_names(sop, report):
                 report.fault(place, f"no action is called {move['do']!r}")
 
 
-def _copy(run):
-    other = copy.copy(run)
-    other.facts, other.slips = dict(run.facts), [dict(slip) for slip in run.slips]
-    return other
-
-
 def _key(run):
     return tuple(run.facts.values()), tuple(slip["edge"] for slip in run.slips if not slip["fixed"])
 
@@ -175,7 +171,7 @@ class Player:
 
     def __init__(self, sop, report):
         self.sop, self.report = sop, report
-        self.used, self.slipped, self.drawn = set(), set(), {}
+        self.used, self.slipped, self.drawn, self.taught = set(), set(), {}, set()
 
     def controls(self, run):
         """Every control on the screens now, in screen order."""
@@ -229,7 +225,7 @@ class Player:
             if not self.can(run, move):
                 self.report.fault(place, f"move {at}, {move['do']!r}, isn't on any screen then")
                 return None
-            run = _copy(run)
+            run = run.copy()
             try:
                 run.play(move)
             except RunError as error:
@@ -239,7 +235,7 @@ class Player:
 
     def hint_leads_on(self, place, start):
         """Follows hint after hint to the end, so nobody is ever stuck."""
-        run = _copy(start)
+        run = start.copy()
         for _ in range(MAX_HINTS):
             if run.done():
                 return
@@ -250,6 +246,23 @@ class Player:
             run.play(move)
         slip = run.open_slip()
         self.report.fault(f"rough edge {slip['edge']!r}" if slip else place, "the hints never lead back to the end")
+
+    def coached(self, run):
+        """The coach needs words wherever a learner can be. A slip that was told brings its own."""
+        slip = run.open_slip()
+        if self.sop.teach is None or (slip and (slip["told"] or slip["theirs"])):
+            return
+        step, control = scene_key(run)
+        scene, group = find_scene(self.sop.teach, step, control)
+        self.taught.add((group, control))
+        if not scene:
+            self.report.fault("teach.json", f"step {step!r}: nothing says what to do at {control!r}")
+
+    def check_unused_scenes(self):
+        for group, scenes in (self.sop.teach or {}).get("scenes", {}).items():
+            for control in scenes:
+                if (group, control) not in self.taught:
+                    self.report.fault("teach.json", f"step {group!r}: the scene for {control!r} is never used")
 
 
 def _where(run):
@@ -268,7 +281,7 @@ def _explore(player, starts, report):
         if ask and not any(_answers(run, ask, choice) for choice in ask[1]["choices"]):
             report.fault(f"question {ask[0]!r}", "its right answer isn't one of the choices")
         for move in player.moves(run):
-            after = _copy(run)
+            after = run.copy()
             before = len(after.slips)
             try:
                 after.play(move)
@@ -282,12 +295,13 @@ def _explore(player, starts, report):
                 seen.add(_key(after))
                 waiting.append(after)
         player.hint_leads_on(_where(run), run)
+        player.coached(run)
     report.states = len(seen)
     return not waiting
 
 
 def _answers(run, ask, choice):
-    after = _copy(run)
+    after = run.copy()
     after.play({"do": ask[0], "value": choice["id"]})
     return after.again is None
 
@@ -322,7 +336,7 @@ def _play_everything(sop, report):
             if ended and any(not slip["theirs"] for slip in ended.slips):
                 report.fault(place, "its solution makes a slip")
             player.hint_leads_on(place, opened)
-            scene = _copy(opened)
+            scene = opened.copy()
             scene.round, scene.mode = None, GUIDED
             starts.append(scene)
     whole = _explore(player, starts, report)
@@ -330,6 +344,7 @@ def _play_everything(sop, report):
         if edge["id"] not in player.slipped:
             report.fault(f"rough edge {edge['id']!r}", "no move a learner can make slips on it")
     if whole:
+        player.check_unused_scenes()
         for do in sop.data["actions"]:
             if do not in player.used:
                 report.fault(f"action {do!r}", "no screen ever shows a control for it")

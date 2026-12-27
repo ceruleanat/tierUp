@@ -178,6 +178,11 @@ Choose the organization that you want to move the device to.
 
 Click Move.
 
+## GAM
+https://github.com/GAM-team/GAM
+
+GAM is a command line tool for Google Workspace admins to manage domain and user settings quickly and easily.
+
 ## GAM: Bulk Processing
 https://github.com/GAM-team/GAM/wiki/Bulk-Processing
 

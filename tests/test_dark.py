@@ -3,7 +3,7 @@ import json
 
 import pytest
 
-from conftest import HERE, expect
+from conftest import HERE, expect, past_the_lesson
 
 BOTH = {"spot": True, "fix": True}
 GROUND = "rgb(31, 28, 36)"
@@ -65,7 +65,7 @@ def test_a_course_is_dark_on_every_kind_of_screen(show, page, faint, sop):
     for done in range(0, len(path) + 1, max(1, len(path) // 8)):
         guided = {"version": version, "moves": path[:done], "step": 1, "done": False}
         show(sop, "guided", runs={"guided": guided})
-        page.locator("#hint, .finished").first.wait_for()
+        past_the_lesson(page)
         for tab in page.locator("#tabs button:visible").all():
             tab.click()
             assert faint(".panel.computer") == [], f"after {done} moves, {tab.inner_text()}"

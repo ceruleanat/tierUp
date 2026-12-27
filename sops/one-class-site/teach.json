@@ -1,0 +1,204 @@
+{
+  "cards": [
+    {
+      "mood": "neutral",
+      "title": "A teacher needs a blocked site",
+      "text": "Hi, I’m Mitis. I’ll show you around. You work in IT, the team that looks after the computers at Larkfield School. Some websites are blocked for students, which means they won’t open. A teacher just sent you a ticket, a written request for help from IT.",
+      "next": "Show me the basics",
+      "ticket": {"who": "Ms. Vance, art teacher", "short": "MV", "says": "My Digital Art class needs sketchbot.example. Only my class, please."},
+      "from": [
+        "The learner works in the IT department at Larkfield School and can sign in to the Google Admin console.",
+        "The job: a teacher asks for a site that is blocked for students."
+      ]
+    },
+    {
+      "mood": "neutral",
+      "title": "Three places you’ll use",
+      "text": "Google Admin is the website where IT manages the school’s accounts and Chromebooks. You’ll use two parts of it, Directory and Devices. You’ll also use a test student. Click each one to read what it’s for.",
+      "next": "Next",
+      "doors": [
+        {"name": "Directory", "icon": "people", "text": "Part of Google Admin. It lists the school’s people and groups. You’ll make a group for the art class here."},
+        {"name": "Devices", "icon": "laptop", "text": "Part of Google Admin. It’s for Chromebooks and the Chrome browser. You block and open websites here."},
+        {"name": "Test student", "icon": "course", "text": "Not a real student. It’s a student account that IT uses to see what students see."}
+      ],
+      "from": [
+        "At the top, click Create group.",
+        "Click URL Blocking and enter URLs as needed:",
+        "A test student is in it too, so IT can test as a student."
+      ]
+    },
+    {
+      "mood": "thinking",
+      "title": "When a group and a unit disagree",
+      "text": "In Google Admin, every student is in one organizational unit, or “unit” for short. Think of it as a labeled box. This one is called Students. A group is different: it’s a list of people. A student stays in the unit and can be in a group as well. Units and groups can both have settings.",
+      "next": "Next",
+      "sets": {
+        "people": {"ana": ["AR", "Ana"], "leo": ["LP", "Leo"], "kai": ["KM", "Kai"]},
+        "star": "ana",
+        "of": [
+          {"name": "Students", "kind": "organizational unit", "who": ["ana", "leo", "kai"], "says": "The site is blocked"},
+          {"name": "Digital Art AI", "kind": "group", "who": ["ana", "leo"], "says": "The site is open"}
+        ]
+      },
+      "guess": {
+        "ask": "Ana is in the Students unit and in the Digital Art AI group. The unit blocks the site, and the group opens it. Take a guess: does the site open for Ana?",
+        "options": ["Yes", "No"],
+        "right": 0,
+        "yes": "Exactly! When a unit and a group say different things, the group’s setting is used. Kai isn’t in the group, so the site stays blocked for Kai.",
+        "no": "Surprising, isn’t it? The site does open for Ana. When a unit and a group say different things, the group’s setting is used. Kai isn’t in the group, so the site stays blocked for Kai.",
+        "lights": ["ana", "leo"]
+      },
+      "from": [
+        "A user can belong to multiple configuration groups (unlike organizational units).",
+        "Groups always take precedence over organizational units."
+      ]
+    },
+    {
+      "mood": "thinking",
+      "title": "A new group doesn’t block anything",
+      "text": "The Students unit has a list of blocked sites. The new group has a list of its own, and it starts empty. For the students in the group, only the group’s list is used. So every site that should stay blocked has to be in the group’s list too.",
+      "next": "Next",
+      "table": {
+        "head": ["Whose list", "Sites blocked in that list"],
+        "rows": [
+          ["The Students unit", "games.example, chatpal.example and sketchbot.example"],
+          ["The Digital Art AI group, when it’s new", "None"]
+        ]
+      },
+      "guess": {
+        "ask": "You open sketchbot.example for the group, and change nothing else. Can the art class open games.example too?",
+        "options": ["No, it stays blocked", "Yes, it opens too"],
+        "right": 1,
+        "yes": "Right! The group’s list doesn’t block games.example, so it opens for the class. That’s why you’ll copy the sites that are blocked for Students into the group’s list.",
+        "no": "Easy to miss! It opens for the class, because the group’s list doesn’t block it. That’s why you’ll copy the sites that are blocked for Students into the group’s list."
+      },
+      "from": [
+        "By default, a new group has the settings of your top-level organizational unit.",
+        "Nothing is blocked for the top unit, Larkfield School.",
+        "A group's setting takes priority over the unit's, so copying the blocks makes sure they still apply."
+      ]
+    },
+    {
+      "mood": "happy",
+      "title": "That’s all you need",
+      "text": "Now do what the ticket asks. I’ll be on the screen beside you, and I’ll tell you what to do at each step. Click anything you like: nothing here is real, so nothing can break.",
+      "next": "Start the job",
+      "plan": [
+        ["Get the group ready", "Ask the school admin if the class may have the site. Then make a group, and put the class in it."],
+        ["Open the site for the class", "Open sketchbot.example for the group, and keep the other sites blocked."],
+        ["Check it", "Use the test student’s account to see that sketchbot.example opens and games.example doesn’t."]
+      ]
+    }
+  ],
+  "terms": {
+    "organizational unit": {
+      "means": "A labeled box that people are sorted into, like Students. Everybody is in one unit only, and gets the settings of that unit. People say “unit” for short.",
+      "from": "A user can belong to multiple configuration groups (unlike organizational units)."
+    },
+    "group": {
+      "means": "A list of people. It can have its own settings. When a group and a unit say different things, the group’s setting is used.",
+      "from": "Groups always take precedence over organizational units."
+    },
+    "URL": {
+      "means": "The address of a website, like games.example. It’s what you type at the top of a browser to open the site.",
+      "from": "Blocked URLs—URLs that you want to prevent users from accessing."
+    },
+    "exception": {
+      "means": "A site that opens even when it’s also on the list of blocked sites.",
+      "from": "Access is allowed even if the URLs are also defined in Blocked URLs."
+    },
+    "school admin": {
+      "means": "The person who decides what the school allows. At Larkfield School that’s Principal Adeyemi. IT sets things up, but doesn’t decide.",
+      "from": "In this example, the principal gives the approval."
+    }
+  },
+  "scenes": {
+    "*": {
+      "admin": ["What you need now is in Google Admin.", "Open the Google Admin tab, in the row at the top."],
+      "directory": ["What you need now is in the list of groups. Google Admin keeps groups in its Directory.", "Press Directory, in Google Admin’s menu."],
+      "devices": ["Google Admin blocks and opens websites in the part called Devices.", "Press Devices, in Google Admin’s menu."],
+      "pick-group": ["This page has a list of units and a list of groups. Your changes only go to the one you choose. This change is for the art class.", "Under Groups, press Digital Art AI."]
+    },
+    "approval": {
+      "can-you-start": ["Read the ticket down to the last line. It says whether the {school admin} approved the site.", "Can you open the site for the class now?"],
+      "ask-approval": ["The {school admin}, Principal Adeyemi, has to say yes before you change anything.", "On the ticket, press Ask for approval."],
+      "help-desk": ["The {school admin} hasn’t said yes yet. You ask for that on the ticket.", "Open the Help desk tab, in the row at the top, to go back to the ticket."]
+    },
+    "make-group": {
+      "how-to-reach": ["Principal Adeyemi said yes, for the Digital Art class only. But every student in the school is in the same {organizational unit}, called Students.", "How do you open the site for this class, and for nobody else?"],
+      "admin": ["You’re making a {group}, a list with only this class in it. The students stay in the Students unit. You make a group in Google Admin.", "Open the Google Admin tab, in the row at the top."],
+      "create-group": ["This is the list of the school’s groups. There’s no group for the Digital Art class yet.", "Which button makes a new group? Press it."],
+      "group-name": ["The group needs a name. A good name tells everybody what the group is for.", "In the box called Group name, type Digital Art AI. Then press Create group."]
+    },
+    "add-class": {
+      "open-group": ["The new group is in the list. It says 0 under Members, because nobody is in it yet.", "Press Digital Art AI to open the group’s own page."],
+      "add-members": ["This page shows who is in the Digital Art AI group. The people in a group are called its members. Nobody is in it yet.", "Which button puts people in the group? Press it."],
+      "who": ["Principal Adeyemi said yes for one class only. The test student goes in the group too, so you can check later what the class sees.", "Open the Who to add list, and choose the people who should get the site."],
+      "add-to-group": ["You chose the Digital Art class and the test student, but they aren’t in the group yet.", "Press Add to group to put them in."]
+    },
+    "choose-group": {
+      "devices": ["The {group} is ready, with the class in it. Next, the website itself. Websites are blocked and opened in another part of Google Admin.", "Which part of Google Admin’s menu is for Chromebooks and the Chrome browser? Press it."],
+      "pick-group": ["This page is called URL blocking. A {URL} is a website’s address. You see units and groups, and your changes only go to the one you choose.", "Who should get the site? Press that name."]
+    },
+    "add-exception": {
+      "exception": ["This page is for the Digital Art AI group now. It has two lists: Blocked URLs, and Blocked URL exceptions. An {exception} is a site that opens even when it’s blocked.", "In the box under Blocked URL exceptions, type sketchbot.example. Then press Add."]
+    },
+    "copy-blocks": {
+      "copy-list": ["The new site is in the group’s list. But look at Blocked URLs: it says None, so this group doesn’t block anything. Your note lists the three sites that are blocked for Students.", "On your note, press Copy to copy the three sites."],
+      "paste-list": ["You copied the three sites. Now put them in the group’s own list, so they stay blocked for this {group}.", "Under Blocked URLs, press Paste."]
+    },
+    "save-list": {
+      "save": ["Check the two lists. The new site is an {exception}, so it will open. The old sites are under Blocked URLs, so they stay blocked. But nothing is kept until you save it.", "Press Save to keep your changes."]
+    },
+    "test-both": {
+      "test-student": ["Your changes are saved. Before you say the job is finished, check that it really works. The test student is in the group, so that account sees what the class sees.", "Open the Test student tab, in the row at the top."],
+      "try-site": ["You’re signed in as the test student now. First check sketchbot.example, the site Ms. Vance asked for. It should open.", "Press Open sketchbot.example."],
+      "try-games": ["sketchbot.example opens. Now check a site that should still be blocked for the class.", "Press Open games.example."]
+    }
+  },
+  "yes": {
+    "can-you-start": "Right. The ticket says None yet beside School admin approval.",
+    "ask-approval": "Principal Adeyemi said yes, for the Digital Art class only.",
+    "how-to-reach": "Yes. A group can have only this class in it, so nobody else gets the site.",
+    "help-desk": "This is the ticket.",
+    "admin": "This is Google Admin.",
+    "directory": "This is the list of groups.",
+    "create-group": "Yes. A box opened, and it asks for a name.",
+    "open-group": "This is the page of the Digital Art AI group.",
+    "add-members": "A box opened. It asks who you want to add.",
+    "who": "Yes, that’s the Digital Art class and the test student.",
+    "devices": "Yes, this is where websites are blocked and opened.",
+    "pick-group": "You chose Digital Art AI. Your changes only go to that group now.",
+    "exception": "sketchbot.example is in the group’s list of exceptions.",
+    "copy-list": "You copied the three blocked sites.",
+    "paste-list": "All three sites are in the group’s list of blocked sites.",
+    "test-student": "Now you see what the test student sees.",
+    "try-site": "It opens. The Digital Art class can use the site.",
+    "try-games": "It’s still blocked, and that’s what you want."
+  },
+  "no": {
+    "help-desk": "That’s the ticket. You can always read it again, but it isn’t what you need right now.",
+    "admin": "That’s Google Admin. It isn’t what you need right now.",
+    "test-student": "That’s the test student’s account. You’ll use it at the end, to check your work.",
+    "directory": "That’s the list of groups. It isn’t what you need right now.",
+    "devices": "That’s where websites are blocked and opened. It isn’t what you need right now.",
+    "open-group": "That’s the page of the Digital Art AI group. It isn’t what you need right now.",
+    "pick-school": "That’s the whole school, with the staff too. This site is for one class.",
+    "pick-students": "That’s every student in the school. This site is for one class.",
+    "pick-group": "That’s the Digital Art AI group’s list. It matters in this job, but it isn’t what you need right now.",
+    "who": "Those aren’t the right people. Read the ticket again: who is the site for?",
+    "cancel": "The box is closed, and nothing changed.",
+    "exception": "Wait! The Students unit is chosen, so this would open the site for every student. It isn’t saved yet, so you can still take the site out.",
+    "take-out": "The site is out of the list again.",
+    "copy-list": "You copied the three blocked sites. You’ll need them soon.",
+    "paste-list": "The three blocked sites are in the group’s list. You have to do that too, so that’s fine.",
+    "try-site": "This button checks the site Ms. Vance asked for.",
+    "try-games": "This button checks a site that should stay blocked."
+  },
+  "can": [
+    "Check who has to say yes before you open a site",
+    "Make a group in Google Admin, and put one class in it",
+    "Open a site for that group only, and keep the other sites blocked",
+    "Use a test student’s account to check that it works"
+  ]
+}

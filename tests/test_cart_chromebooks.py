@@ -192,6 +192,7 @@ def test_a_spare_step_says_how_it_was_checked_and_links_the_pages(sop, name, pag
     press = run("cart-chromebooks")
     for move in before(sop, name):
         press("=".join(filter(None, (move["do"], move.get("value")))))
+    page.get_by_role("button", name="Why?").click()
     shown = page.locator("#checked")
     expect(shown).to_contain_text("Checked against Google’s help pages, not tested on a device")
     links = [each.get_attribute("href") for each in shown.get_by_role("link").all()]

@@ -4,7 +4,7 @@ from pathlib import Path
 
 import pytest
 
-from conftest import expect
+from conftest import expect, past_the_lesson
 
 LAPTOP = "returned-laptop"
 EDGES = ("two-barcodes", "dead-port", "wipe-or-retire", "sent-isnt-wiped", "old-owner")
@@ -147,7 +147,7 @@ def test_leaving_a_run_on_a_phone_comes_back_to_its_row(learner, page):
     page.set_viewport_size({"width": 390, "height": 844})
     learner()
     page.click(f"#learn-{LAPTOP}")
-    page.locator("#hint").wait_for()
+    past_the_lesson(page)
     page.click("#leave")
     expect(page.locator(f"#pick-{LAPTOP}")).to_be_in_viewport()
     expect(page.locator(f"#learn-{LAPTOP}")).to_be_in_viewport()

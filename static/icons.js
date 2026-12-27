@@ -11,4 +11,22 @@ const ICONS = {
     'zoom-canvas': '<rect x="2.500" y="6" width="12.500" height="12" rx="2"/><path d="M15 10.750l6.500-3.750v10L15 13.250"/>',
 };
 
-export const iconOf = (id) => `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${ICONS[id] ?? CHECKLIST}</svg>`;
+// The places and things a lesson names on its doors.
+const ART = {
+    laptop: LAPTOP,
+    scanner: '<path d="M3.500 8.500v-3a2 2 0 0 1 2-2h3M15.500 3.500h3a2 2 0 0 1 2 2v3M20.500 15.500v3a2 2 0 0 1-2 2h-3M8.500 20.500h-3a2 2 0 0 1-2-2v-3M7.500 8v8M10.500 8v8M13.500 8v8M16.500 8v8"/>',
+    gear: '<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.600 5.600l2.200 2.200M16.200 16.200l2.200 2.200M18.400 5.600l-2.200 2.200M7.800 16.200l-2.200 2.200"/>',
+    terminal: '<rect x="3" y="4.500" width="18" height="15" rx="2"/><path d="M7 9.500l3 2.500-3 2.500M12.500 15h4.500"/>',
+    sheet: '<rect x="4" y="3.500" width="16" height="17" rx="2"/><path d="M4 9h16M4 14.500h16M10 9v11.500"/>',
+    video: ICONS['zoom-canvas'],
+    apps: ICONS['canvas-lti'],
+    site: ICONS['one-class-site'],
+    key: '<circle cx="8" cy="15.500" r="4.500"/><path d="M11.200 12.300L20 3.500M16 7.500l3 3M13.500 10l2 2"/>',
+    course: '<path d="M12 6.500c-2-1.700-4.800-2.200-8-2v14c3.200-.2 6 .3 8 2 2-1.700 4.800-2.200 8-2v-14c-3.200-.2-6 .3-8 2zM12 6.500v14"/>',
+    people: '<circle cx="9" cy="8" r="3.500"/><path d="M2.500 20c0-4 3-6 6.500-6s6.500 2 6.500 6M16 5a3.500 3.500 0 0 1 0 6.500M18 14.500c2.200.8 3.500 2.700 3.500 5.500"/>',
+    spark: '<path d="M12 3l1.900 5.600 5.600 1.900-5.600 1.900L12 18l-1.900-5.600L4.500 10.500l5.600-1.900zM19 16v5M16.500 18.500h5"/>',
+};
+
+const draw = (shape, size) => `<svg viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${shape}</svg>`;
+export const iconOf = (id) => draw(ICONS[id] ?? CHECKLIST, 24);
+export const artOf = (name) => draw(ART[name] ?? CHECKLIST, 44);

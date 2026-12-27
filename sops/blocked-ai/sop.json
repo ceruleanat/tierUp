@@ -22,9 +22,9 @@
       "steps": [
         {
           "id": "open-student",
-          "title": "Open the test student’s page",
-          "do": "In the list of users, press Test Student.",
-          "why": "the student’s own page shows what this one account gets.",
+          "title": "Open Test Student’s page",
+          "do": "In the list of people, press the name Test Student.",
+          "why": "a person’s own page shows what that one person can use.",
           "where": "computer",
           "done": {"opened": true},
           "hint": [{"do": "test-student", "when": {"page": "users"}}, {"do": "directory"}],
@@ -33,9 +33,9 @@
         },
         {
           "id": "whats-on",
-          "title": "See what’s on for the student",
-          "do": "Press Apps, then choose what you see for the Gemini app.",
-          "why": "this shows what the student really gets, whatever you meant to set.",
+          "title": "See which apps the student can use",
+          "do": "On Test Student’s page, press Apps. Find the Gemini app in the list, then answer the question about it.",
+          "why": "this list shows what the student can really use, even if IT meant to set something else.",
           "where": "computer",
           "done": {"seen": true},
           "hint": [
@@ -49,9 +49,9 @@
         },
         {
           "id": "check-unit",
-          "title": "Check the setting for Students",
-          "do": "Press AI and agents, then Students. Choose what the Gemini app is set to.",
-          "why": "if the block is there, something else must be turning the app on.",
+          "title": "Check the Gemini setting for the Students unit",
+          "do": "In Google Admin’s menu, press AI and agents. Then press Students, read Service status, and answer the question about it.",
+          "why": "if Gemini is off for the Students unit, something else must be turning it on for this student.",
           "where": "computer",
           "done": {"unit": true},
           "hint": [
@@ -65,13 +65,13 @@
       ]
     },
     {
-      "name": "Find what turns it on",
+      "name": "Find what turns Gemini on",
       "steps": [
         {
           "id": "look-groups",
-          "title": "Look at the student’s groups",
-          "do": "Go back to the test student’s page in Directory, then press Groups.",
-          "why": "group settings override the organizational unit’s settings.",
+          "title": "See which groups the student is in",
+          "do": "Press Directory, then press Test Student to go back to the student’s page. There, press Groups.",
+          "why": "when a group and an organizational unit have different settings, the group’s setting is used.",
           "where": "computer",
           "done": {"looked": true},
           "hint": [
@@ -84,9 +84,9 @@
         },
         {
           "id": "find-group",
-          "title": "Find the group that turns it on",
-          "do": "The student is in AI Pilot. Press AI and agents, then AI Pilot under Groups.",
-          "why": "a group that turns an app on always overrides the unit that turns it off.",
+          "title": "Find the group that turns Gemini on",
+          "do": "Test Student is in a group called AI Pilot. Press AI and agents. Then, under Groups, press AI Pilot to see its Gemini setting.",
+          "why": "when a group turns an app on, the people in the group get the app, even if their unit turns it off.",
           "where": "computer",
           "done": {"found": true},
           "hint": [{"do": "pilot", "when": {"page": ["gemini", "unit", "pilot"]}}, {"do": "ai"}],
@@ -100,9 +100,9 @@
       "steps": [
         {
           "id": "take-out",
-          "title": "Take the student out of the group",
-          "do": "Open the student’s Groups again. Beside AI Pilot, press Remove.",
-          "why": "the others in the pilot keep the app, and this student goes back to the setting for Students.",
+          "title": "Take the student out of the AI Pilot group",
+          "do": "Press Directory, then Test Student, then Groups. Beside AI Pilot, press Remove.",
+          "why": "the other people in AI Pilot keep Gemini, and this student goes back to the setting for the Students unit, which is off.",
           "where": "computer",
           "done": {"member": false},
           "hint": [
@@ -116,9 +116,9 @@
         },
         {
           "id": "check-again",
-          "title": "Check the student again",
-          "do": "Press Apps, then choose what you see for the Gemini app now.",
-          "why": "the ticket is fixed when the student’s page says so. Changes can take up to 24 hours, though most are quicker.",
+          "title": "Check that Gemini is off for the student",
+          "do": "On Test Student’s page, press Apps. Find the Gemini app in the list again, then answer the question about it.",
+          "why": "the problem is only fixed when the student’s own page says Gemini is off. At a real school, a change can take up to 24 hours to work, but it’s usually quicker.",
           "where": "computer",
           "done": {"checked": true, "blocked": ""},
           "hint": [
@@ -138,7 +138,7 @@
       "step": "whats-on",
       "when": {"page": "apps"},
       "prompt": "Is the Gemini app on for this student?",
-      "again": "Look at the Gemini app’s row, under Status.",
+      "again": "In the list of apps, find the row called Gemini app. Then read what it says under Status.",
       "choices": [
         {"id": "on", "text": "Yes, it’s on", "set": {"seen": true}},
         {"id": "off", "text": "No, it’s off", "when": {"member": false}}
@@ -147,10 +147,10 @@
     "unit-setting": {
       "step": "check-unit",
       "when": {"page": "unit"},
-      "prompt": "What is it set to for Students?",
-      "again": "Look at Service status.",
+      "prompt": "What is the Gemini app set to for the Students unit?",
+      "again": "On this page, read what it says under Service status.",
       "choices": [
-        {"id": "off", "text": "Off", "set": {"unit": true}, "tell": "So the block is there, and it works for the unit. Something else turns the app on for this student."},
+        {"id": "off", "text": "Off", "set": {"unit": true}, "tell": "Right, Gemini is off for everyone who gets their setting from the Students unit. So something else turns it on for this student."},
         {"id": "on", "text": "On", "when": {"member": false}}
       ]
     },
@@ -158,7 +158,7 @@
       "step": "check-again",
       "when": {"page": "apps"},
       "prompt": "Is the Gemini app on for this student now?",
-      "again": "Look at the Gemini app’s row, under Status.",
+      "again": "In the list of apps, find the row called Gemini app. Then read what it says under Status.",
       "choices": [
         {"id": "now-on", "text": "Yes, it’s still on", "when": {"member": true}},
         {"id": "now-off", "text": "No, it’s off", "set": {"checked": true}}
@@ -182,18 +182,18 @@
     },
     "unset": {
       "label": "Unset",
-      "cases": [{"tell": "Unset would turn the app off for everybody in AI Pilot. The others are meant to have it, so leave it as it is."}]
+      "cases": [{"tell": "Unset would turn Gemini off for everybody in AI Pilot. The other people in the group are meant to have Gemini, so leave this setting as it is."}]
     },
     "remove-pilot": {
       "label": "Remove, beside AI Pilot",
       "cases": [
-        {"when": {"found": true}, "set": {"member": false}, "tell": "The student isn’t in AI Pilot any more."},
-        {"tell": "Not yet. First make sure this group is what turns the app on."}
+        {"when": {"found": true}, "set": {"member": false}, "tell": "Test Student isn’t in the AI Pilot group anymore."},
+        {"tell": "Not yet. First make sure that this group is what turns Gemini on. You can see a group’s Gemini setting under AI and agents."}
       ]
     },
     "remove-grade": {
       "label": "Remove, beside Grade 7",
-      "cases": [{"tell": "Grade 7 doesn’t turn the Gemini app on, so the student stays in it."}]
+      "cases": [{"tell": "The Grade 7 group doesn’t turn Gemini on, so the student stays in that group."}]
     },
     "block": {
       "label": "Add a URL",
@@ -203,34 +203,34 @@
         {"set": {"blocked": "$value"}, "slip": "another-block"}
       ]
     },
-    "unblock": {"label": "Take it out", "cases": [{"set": {"blocked": ""}, "tell": "The extra block is gone."}]}
+    "unblock": {"label": "Take it out", "cases": [{"set": {"blocked": ""}, "tell": "You took the website out of Blocked URLs, so the extra block is gone."}]}
   },
   "edges": [
     {
       "id": "another-block",
-      "name": "Another block on top",
+      "name": "A second block that doesn’t help",
       "from": "Mistake: adding another block.",
-      "did": "you added a URL to Blocked URLs",
-      "turn": "Take the extra block out",
-      "tell": "That’s a second block, and it only covers Chrome. The Gemini app is still on for this student, because nothing has changed what turns it on.",
-      "fix": "Beside the URL, press Take it out. Then find out what turns the app on.",
+      "did": "you added a website address (a URL) to Blocked URLs",
+      "turn": "Take the website out of Blocked URLs",
+      "tell": "Gemini was already turned off for students, so this is a second block, and it only works in Chrome. The Gemini app is still on for this student, because you haven’t changed what turns it on.",
+      "fix": "Under Devices, press Take it out beside the website’s address. Then find out what turns Gemini on.",
       "fixed": {"blocked": ""},
       "recover": [{"do": "unblock", "when": {"page": "devices"}}, {"do": "devices"}],
       "spot": {
-        "goal": "Turn Gemini off for the test student",
-        "detail": "It’s already off for the Students unit, and this student still has it.",
+        "goal": "Turn the Gemini app off for the student called Test Student",
+        "detail": "Gemini is already off for the Students unit, but Test Student can still open it.",
         "before": "look-groups",
         "done": {"member": false, "blocked": ""},
         "solution": [
           {"do": "directory"}, {"do": "test-student"}, {"do": "groups"}, {"do": "ai"}, {"do": "pilot"},
           {"do": "directory"}, {"do": "test-student"}, {"do": "groups"}, {"do": "remove-pilot"}
         ],
-        "clean": "You found the group that turned the app on, and left the first block alone.",
-        "slipped": "The app was already blocked once. What mattered was the group that turned it back on."
+        "clean": "You found the group that turned Gemini on, and you didn’t add a block that wasn’t needed.",
+        "slipped": "Gemini was already turned off for the Students unit, so another block didn’t help. The AI Pilot group turned it on for this student."
       },
       "fix-it": {
-        "goal": "Gemini has been blocked twice, and the student still has it. Sort it out.",
-        "detail": "Somebody else added the second block. Leave only what’s needed.",
+        "goal": "Gemini has been blocked in two places, but Test Student can still open it. Fix it.",
+        "detail": "Gemini is off for the Students unit, which is right. Then somebody else in IT added a second block, which isn’t needed. Take the second block away too.",
         "before": "look-groups",
         "then": [{"do": "devices"}, {"do": "block", "value": "gemini.google.com"}],
         "done": {"member": false, "blocked": ""},
@@ -238,8 +238,8 @@
           {"do": "unblock"}, {"do": "directory"}, {"do": "test-student"}, {"do": "groups"}, {"do": "ai"}, {"do": "pilot"},
           {"do": "directory"}, {"do": "test-student"}, {"do": "groups"}, {"do": "remove-pilot"}
         ],
-        "clean": "You took the extra block out and fixed the real reason, the AI Pilot group.",
-        "slipped": "Neither block was the problem. The AI Pilot group turned the app on for this student."
+        "clean": "You took the second block away, and you fixed the real cause: the student was in the AI Pilot group.",
+        "slipped": "The two blocks weren’t the cause. The AI Pilot group turned Gemini on for this student."
       }
     }
   ],
@@ -263,11 +263,11 @@
     {"do": "app-status-now", "value": "now-off"}
   ],
   "whole": {
-    "goal": "The test student can still open Gemini. Find out why, and fix it.",
-    "detail": "It’s meant to be off for students. Check the student’s page again at the end."
+    "goal": "Test Student, an account that IT uses for checking, can still open the Gemini app. Find out why, and fix it.",
+    "detail": "Gemini is meant to be off for students. At the end, look at Test Student’s page again to check that it’s off."
   },
   "end": {
     "title": "The app is off for this student",
-    "text": "The AI Pilot group was turning it on. You took the student out of the group, and nothing had to be blocked twice."
+    "text": "The AI Pilot group was turning Gemini on for Test Student. You took the student out of that group, so the setting for the Students unit works now. You didn’t have to block anything a second time."
   }
 }

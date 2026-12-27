@@ -1,0 +1,181 @@
+{
+  "cards": [
+    {
+      "mood": "neutral",
+      "title": "A teacher wants an app in a course",
+      "text": "Hi, I’m Mitis. I’ll show you around. You work in tech support at Larkfield School. One of your jobs is to look after Canvas, the website where the school’s courses are. A teacher called Tessa asked you to add an app to a course.",
+      "next": "Show me the basics",
+      "ticket": {"who": "Your job today", "short": "LS", "says": "Tessa teaches a course called Marine Biology 1. Students should be able to open an app called Tidewater Lab from the menu of that course."},
+      "from": [
+        "The learner works in tech support at Larkfield School and has the Canvas admin role.",
+        "Students should be able to open Tidewater Lab from the course menu."
+      ]
+    },
+    {
+      "mood": "neutral",
+      "title": "Three parts of a Canvas course",
+      "text": "You’ll use three parts of Tessa’s course in Canvas. Click each one to read what it’s for.",
+      "next": "Next",
+      "doors": [
+        {"name": "The course menu", "icon": "course", "text": "The list of links that students click to get around the course. At the end, Tidewater Lab has to be in this list."},
+        {"name": "Settings", "icon": "gear", "text": "The place where you add an app to the course. Students can’t see Settings."},
+        {"name": "Student View", "icon": "people", "text": "A way to look at the course as a student sees it. You’ll use it to check your work."}
+      ],
+      "from": [
+        "View the Course Navigation Menu.",
+        "For example, students cannot see the Settings navigation link like instructors can.",
+        "You can view a course the same way that your students view your course through Student View."
+      ]
+    },
+    {
+      "mood": "thinking",
+      "title": "The app has its own number",
+      "text": "To find an app like Tidewater Lab, Canvas needs its client ID, a long number that belongs to that one app. Owen, who looks after Canvas with you, sent you a message with the client ID in it. But there are two numbers in the message.",
+      "next": "Next",
+      "table": {
+        "head": ["In Owen’s message", "What the number is"],
+        "rows": [
+          ["request 20418", "The number of Tessa’s request, which Owen approved."],
+          ["Client ID: 104170000000000236", "The app’s own number. It tells Canvas which app you want."]
+        ]
+      },
+      "guess": {
+        "ask": "Canvas asks you for the client ID of Tidewater Lab. Which number do you type?",
+        "options": ["20418", "104170000000000236"],
+        "right": 1,
+        "yes": "Exactly! That’s the client ID. The other number is only for the request, so Canvas can’t find an app with it.",
+        "no": "Easy to mix up! 20418 is only the number of the request. Canvas needs the long number, the one after “Client ID”."
+      },
+      "from": [
+        "External apps that support LTI 1.3 and LTI Advantage require configuration using a client ID.",
+        "\"Tidewater Lab is approved, request 20418. Client ID: 104170000000000236.\"",
+        "The message has two numbers, and typing the request number gives the error in answer 8."
+      ]
+    },
+    {
+      "mood": "thinking",
+      "title": "Students don’t see a new app yet",
+      "text": "When you add an app to a course, its link is hidden at first, so students can’t see it. You press three buttons to get the link into the course menu: Install, Enable and Save.",
+      "next": "Next",
+      "table": {
+        "head": ["The button you press", "What happens then"],
+        "rows": [
+          ["Install", "The app is in the course now, but its link is hidden from students."],
+          ["Enable", "The link moves out of the hidden section, but the change isn’t kept yet."],
+          ["Save", "The change is kept. The link is in the course menu, where students see it."]
+        ]
+      },
+      "guess": {
+        "ask": "You pressed Enable for the app’s link. Then you went to another page, and you didn’t press Save. Can students see the link?",
+        "options": ["Yes", "No"],
+        "right": 1,
+        "yes": "Right! You didn’t press Save, so the link is hidden again. Remember this one. You’ll need it soon.",
+        "no": "Sadly not! You didn’t press Save, so the link is hidden again. Remember this one. You’ll need it soon."
+      },
+      "from": [
+        "After the app is installed, its link starts in the hidden part of the Navigation tab.",
+        "To enable a link in the hidden section, click the Options icon and select the Enable option.",
+        "Treat it as not saved: the link is hidden again when you come back, and it never reaches the course menu."
+      ]
+    },
+    {
+      "mood": "happy",
+      "title": "That’s all you need",
+      "text": "Now add Tidewater Lab to Tessa’s course yourself. I’ll be on the screen beside you, and I’ll tell you what to do at each step. Click anything you like: nothing here is real, so nothing can break.",
+      "next": "Start the job",
+      "plan": [
+        ["Add the app", "Use the client ID to find Tidewater Lab in Canvas, then install the app."],
+        ["Show it to students", "Enable the app’s link, so it isn’t hidden anymore. Then save the change."],
+        ["Check it", "Look at the course the way a student sees it, and find Tidewater Lab in the menu."]
+      ]
+    }
+  ],
+  "terms": {
+    "client ID": {
+      "means": "A long number that belongs to one app. It tells Canvas which app you want. You get it from a Canvas admin, a person who looks after Canvas.",
+      "from": "To find the client ID, talk to your Canvas Admin."
+    },
+    "external app": {
+      "means": "An app that isn’t part of Canvas itself, but that you can add to a course.",
+      "from": "Configured External Apps may create additional Course Navigation links."
+    },
+    "Course Navigation": {
+      "means": "The menu of a course in Canvas. It has a link for each part of the course.",
+      "from": "Navigation links that are visible to all users display in the top of the page. The order they display in the list is the order in which they display in Course Navigation."
+    },
+    "Student View": {
+      "means": "A way to look at the course as a student sees it, so you can check your work.",
+      "from": "You can view a course the same way that your students view your course through Student View."
+    }
+  },
+  "scenes": {
+    "*": {
+      "settings": ["This is the home page of Tessa’s course. What you need now is in the course’s settings.", "Press Settings, in the course menu."],
+      "apps-tab": ["This is the Settings page. It has a row of tabs at the top. The tab called Apps is where you add an app to the course.", "Press the Apps tab."],
+      "view-configurations": ["This is the Apps tab. Canvas has a list of the apps that are in this course, and calls it App Configurations.", "Press View App Configurations to open that list."],
+      "leave-student-view": ["You’re looking at the course as a student now. Students can’t change the course, so you can’t either.", "Press Leave Student View, in the bar at the bottom, to go back to your own view."]
+    },
+    "open": {
+      "settings": ["This is Tessa’s course, Marine Biology 1. The menu with Home and Settings in it is called {Course Navigation}. You add an app on the Settings page.", "Press Settings, in the course menu."]
+    },
+    "client-id": {
+      "add-app": ["This list shows the {external apps|external app} that are in the course. The list is empty, so Tidewater Lab isn’t in the course yet.", "Which button adds an app to the course? Press it."],
+      "configuration-type": ["Canvas can find an app in five different ways. You need the way that uses what Owen sent you, which is a {client ID}.", "Open the Configuration Type menu, and choose the way that uses what Owen sent you."],
+      "client-id": ["Now there’s a box for the {client ID}. Owen’s message is on your screen, and it has two numbers in it.", "In the box called Client ID, type the client ID from Owen’s message. Then press Submit."]
+    },
+    "install": {
+      "install": ["Canvas found an app with that client ID, and shows you its name. The app isn’t in the course yet.", "Check that the name is Tidewater Lab. Then press Install."]
+    },
+    "enable": {
+      "navigation-tab": ["Tidewater Lab is in the course now, but its link is hidden from students. The tab called Navigation is where you choose which links students see.", "Press the Navigation tab."],
+      "options": ["This tab lists the links of the course. The links that students can’t see are in the hidden section, at the bottom. Tidewater Lab is there.", "Press the three dots (⋮) beside Tidewater Lab, to open its menu."],
+      "enable": ["This small menu has two choices, Enable and Move. Move only changes the link’s place inside its own section.", "Which choice takes the link out of the hidden section? Press it."]
+    },
+    "save": {
+      "save": ["Tidewater Lab is with the links that students can see now. But look at the course menu: Tidewater Lab isn’t there yet, because you haven’t saved.", "Press Save, at the bottom of this tab, to keep the change."]
+    },
+    "student-view": {
+      "home": ["Tidewater Lab is in the course menu now. Next, check that students can see it too. You start that check from the course’s home page.", "Press Home, in the course menu."],
+      "view-as-student": ["This is the course’s home page. {Student View} shows you the course the way a student sees it.", "Press View as Student."],
+      "in-menu": ["This is what a student sees. For example, there’s no Settings link in the menu.", "Read the course menu. Is Tidewater Lab in it?"]
+    },
+    "leave": {
+      "leave-student-view": ["Students can see Tidewater Lab in the menu, so the app is where Tessa wants it. One thing is left: you’re still in {Student View}.", "Press Leave Student View, in the bar at the bottom, to go back to your own view."]
+    }
+  },
+  "yes": {
+    "home": "This is the course’s home page.",
+    "settings": "This is the course’s Settings page.",
+    "apps-tab": "This is the tab for the course’s apps.",
+    "view-configurations": "This is the list of apps in the course.",
+    "add-app": "Yes. A box opened, and it asks how Canvas should find the app.",
+    "configuration-type": "Right. Now there’s a box where you can type the client ID.",
+    "client-id": "Canvas found the app with that client ID.",
+    "install": "Tidewater Lab is installed. You can see it in the list of apps.",
+    "navigation-tab": "These are the links for the course menu.",
+    "options": "A small menu opened, with two choices.",
+    "enable": "The link isn’t in the hidden section anymore.",
+    "save": "The change is saved. Look at the course menu: Tidewater Lab is there now.",
+    "view-as-student": "Now you see the course the way a student sees it.",
+    "in-menu": "Yes. Students can open Tidewater Lab from the course menu.",
+    "leave-student-view": "You’re back in your own view of the course."
+  },
+  "no": {
+    "home": "That’s the course’s home page. It isn’t what you need right now.",
+    "settings": "That’s the course’s Settings page. It isn’t what you need right now.",
+    "apps-tab": "That tab is for adding apps to the course. It isn’t what you need right now.",
+    "navigation-tab": "That tab is for the links in the course menu. It matters in this job, but it isn’t what you need right now.",
+    "view-configurations": "That’s the list of apps in the course. It isn’t what you need right now.",
+    "view-as-student": "That shows the course the way a student sees it. You’ll use it at the end, to check your work.",
+    "configuration-type": "To find the app that way, Canvas needs something Owen didn’t send you. Read Owen’s message again.",
+    "cancel": "The box is closed, and nothing was added.",
+    "options": "You closed the small menu again.",
+    "leave-student-view": "You’re back in your own view of the course."
+  },
+  "can": [
+    "Add an app to a Canvas course with the app’s client ID",
+    "Find the right number in a message that has two",
+    "Choose which links students see in the course menu, and save that",
+    "Check your work by looking at the course the way a student sees it"
+  ]
+}

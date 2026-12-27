@@ -1,0 +1,353 @@
+{
+  "cards": [
+    {
+      "mood": "neutral",
+      "title": "An exam needs 60 Chromebooks",
+      "text": "Hi, I’m Mitis. I’ll show you around. You work in IT, the team that looks after the computers at Larkfield School. A Chromebook is a small laptop made for using the internet. The school keeps its Chromebooks in {carts|cart}. You’ll borrow 60 of them for an exam, and put all 60 back afterwards.",
+      "next": "Show me the basics",
+      "ticket": {"who": "Your job this week", "short": "LS", "says": "The music theory exam is on Wednesday at 9:00 AM in the gym. It needs 60 Chromebooks. They come from three carts: Library, Science and Art."},
+      "from": [
+        "The learner works in the IT department at Larkfield School, can sign in to the Google Admin console and has GAM set up.",
+        "The Chromebooks come from the Library, Science and Art carts."
+      ]
+    },
+    {
+      "mood": "neutral",
+      "title": "Three tools for the job",
+      "text": "You’ll use three computer programs in this job. Google Admin shows you the Chromebooks. Google Sheets holds your list of Chromebooks. GAM moves all the Chromebooks on that list at once. Click each program to read what it does.",
+      "next": "Next",
+      "doors": [
+        {"name": "Google Admin", "icon": "gear", "text": "The website where IT looks after the school’s Chromebooks. Google Admin calls them “devices”."},
+        {"name": "Google Sheets", "icon": "sheet", "text": "A spreadsheet, which is a table you can type in. Yours is called Exam list. It has one row for each of the 60 Chromebooks you’re borrowing."},
+        {"name": "GAM", "icon": "terminal", "text": "A program with no buttons for moving things. You type an instruction, called a command, and GAM moves every Chromebook in your list."}
+      ],
+      "from": [
+        "To show all devices, on the left, click All devices. Otherwise, select a child organizational unit.",
+        "Use Google Sheets, or your preferred spreadsheet software, to open the CSV file.",
+        "GAM is a command line tool for Google Workspace admins to manage domain and user settings quickly and easily."
+      ]
+    },
+    {
+      "mood": "neutral",
+      "title": "The unit decides the settings",
+      "text": "In Google Admin, every Chromebook sits in an organizational unit, or “unit” for short. Think of a unit as a labeled box. Each cart has its own unit, and there’s one more unit called Exam. The settings belong to the unit, and every Chromebook in the unit gets them. Below, LF4K2901 is the name of one Chromebook.",
+      "next": "Next",
+      "sets": {
+        "people": {"one": ["01", "LF4K2901"], "two": ["02", "LF4K2902"], "three": ["03", "LF4K2903"]},
+        "star": "two",
+        "of": [
+          {"name": "Art cart", "kind": "organizational unit", "who": ["two", "three"], "says": "Setting: works as usual"},
+          {"name": "Exam", "kind": "organizational unit", "who": ["one"], "says": "Setting: the exam app opens by itself"}
+        ]
+      },
+      "guess": {
+        "ask": "You move Chromebook LF4K2902 out of the Art cart unit and into the Exam unit. Then you restart it, which means turning it off and on again. What happens?",
+        "options": ["The exam app opens", "Nothing changes"],
+        "right": 0,
+        "yes": "Yes! LF4K2902 is in the Exam unit now, so it gets the settings of the Exam unit. That’s how you turn 60 ordinary Chromebooks into exam Chromebooks.",
+        "no": "Something does change! LF4K2902 is in the Exam unit now, so it gets the settings of the Exam unit. That’s how you turn 60 ordinary Chromebooks into exam Chromebooks.",
+        "lights": ["one", "two"]
+      },
+      "from": [
+        "To make settings for a specific group of devices, put the devices in an organizational unit.",
+        "If Auto-launch kiosk app is configured, when the device next starts, it immediately loads the kiosk app."
+      ]
+    },
+    {
+      "mood": "thinking",
+      "title": "Every Chromebook has two numbers",
+      "text": "Both numbers belong to the same Chromebook, a bit like a person who has a name and a phone number. People use one of them, and GAM uses the other.",
+      "next": "Next",
+      "table": {
+        "head": ["Number", "Looks like", "Who uses it"],
+        "rows": [
+          ["Serial number", "LF4K2901", "People. It’s printed on the Chromebook’s label, and it’s what your list has now."],
+          ["Device ID", "7c1e-0a41", "GAM. Your list doesn’t have these yet, so you’ll look them up."]
+        ]
+      },
+      "guess": {
+        "ask": "You want GAM to move a Chromebook. Which of its two numbers does GAM need?",
+        "options": ["The serial number", "The device ID"],
+        "right": 1,
+        "yes": "Right! Your list only has serial numbers, so finding all 60 device IDs is one of your first tasks.",
+        "no": "Not that one. GAM needs the device ID. Your list only has serial numbers, so finding all 60 device IDs is one of your first tasks."
+      },
+      "from": [
+        "The learner has a list of the 60 serial numbers, read from the cart labels.",
+        "3. Put the serial number column first, then use VLOOKUP to find each device ID."
+      ]
+    },
+    {
+      "mood": "thinking",
+      "title": "A formula that looks things up",
+      "text": "A spreadsheet is made of boxes called {cells|cell}. A formula is an instruction you type in a cell, and it always starts with =. This one finds a Chromebook’s device ID for you, so you don’t search by hand: =VLOOKUP(A2, Devices!A:C, 2, FALSE)",
+      "next": "Next",
+      "table": {
+        "head": ["Part of the formula", "What it tells the spreadsheet"],
+        "rows": [
+          ["=VLOOKUP", "Look something up in a table."],
+          ["A2", "Look for the serial number that’s in cell A2: column A, row 2."],
+          ["Devices!A:C", "Search on the page called Devices, in columns A, B and C."],
+          ["2", "When you find it, give me what’s in the second column of that row. That’s the device ID."],
+          ["FALSE", "Only accept exactly the same serial number, not one that’s close to it."]
+        ]
+      },
+      "guess": {
+        "ask": "You also want to know which cart each Chromebook came from. That’s in the third column. What do you change in the formula?",
+        "options": ["A2 becomes A3", "The 2 becomes a 3"],
+        "right": 1,
+        "yes": "Exactly! The number on its own says which column to read. 2 means the second column, and 3 means the third column.",
+        "no": "Close! A3 is a cell, so the formula would look for the next serial number. The number on its own says which column to read, so the 2 becomes a 3."
+      },
+      "from": [
+        "=VLOOKUP(search_key, range, index, [is_sorted])",
+        "index: The index of the column with the return value of the range.",
+        "FALSE = Exact match. This is recommended.",
+        "The learner has a list of the 60 serial numbers, read from the cart labels."
+      ]
+    },
+    {
+      "mood": "thinking",
+      "title": "One command moves all 60 Chromebooks",
+      "text": "In GAM you type a command instead of clicking buttons. It looks odd at first, but it only has three parts. Together they make one long line: gam csv exam.csv gam update cros \"~deviceId\" ou \"/Exam\"",
+      "next": "Next",
+      "table": {
+        "head": ["Part of the command", "What it tells GAM"],
+        "rows": [
+          ["gam csv exam.csv", "Open the file called exam.csv. That’s your list, saved as a file. Read it one row at a time."],
+          ["gam update cros \"~deviceId\"", "Change the Chromebook in this row. “cros” is GAM’s word for Chromebooks. The ~ sign means: use what’s in the column with this name."],
+          ["ou \"/Exam\"", "Put that Chromebook in the unit called Exam. “ou” is short for organizational unit."]
+        ]
+      },
+      "guess": {
+        "ask": "The file has 60 rows, one for each Chromebook. How many times do you type the command?",
+        "options": ["Once", "60 times"],
+        "right": 0,
+        "yes": "Once! GAM reads the file and does the same thing for every row, so all 60 Chromebooks move.",
+        "no": "Only once! GAM reads the file and does the same thing for every row, so all 60 Chromebooks move."
+      },
+      "from": [
+        "You can make substitutions in `<GAMArgumentList>` with values from the CSV file.",
+        "An argument containing exactly `~xxx` is replaced by the value of field xxx",
+        "gam csv UpdateCrOS.csv gam update cros \"~deviceId\" updatenotes \"~~notes~~\\n#notes#\""
+      ]
+    },
+    {
+      "mood": "happy",
+      "title": "That’s all you need",
+      "text": "Now get the Chromebooks ready for the exam yourself. I’ll be on the screen beside you, and I’ll give you everything you have to type. You don’t have to remember any of this. Nothing here is real, so nothing can break.",
+      "next": "Start the job",
+      "plan": [
+        ["Get ready", "Check the settings for the exam. Then finish your list, so it says which cart each Chromebook came from."],
+        ["Move them", "Move one Chromebook and test it. Then move the other 59, and check that all of them are ready for the exam."],
+        ["Put them back", "After the exam, every Chromebook goes back to the cart it came from."]
+      ]
+    }
+  ],
+  "terms": {
+    "cart": {
+      "means": "A cabinet on wheels that holds a set of Chromebooks, so a class can borrow them. This school has a Library cart, a Science cart and an Art cart.",
+      "from": "The Chromebooks come from the Library, Science and Art carts."
+    },
+    "cell": {
+      "means": "One box in a spreadsheet. Its name is the letter of its column and the number of its row. B2 is the box in column B, row 2.",
+      "from": "You can also drag a row or column to a new location."
+    },
+    "organizational unit": {
+      "means": "A labeled box that Chromebooks are sorted into, like Art cart or Exam. A Chromebook gets the settings of the unit it’s in. People say “unit” for short.",
+      "from": "To make settings for a specific group of devices, put the devices in an organizational unit."
+    },
+    "serial number": {
+      "means": "The number on a Chromebook’s label, like LF4K2901. It’s how people tell Chromebooks apart.",
+      "from": "The learner has a list of the 60 serial numbers, read from the cart labels."
+    },
+    "device ID": {
+      "means": "Another number for the same Chromebook, like 7c1e-0a41. It’s the number GAM needs.",
+      "from": "The following attributes are included in the CSV file when you export the device list: deviceId: Device ID. serialNumber: Serial number. orgUnitPath: Organizational unit."
+    },
+    "GAM": {
+      "means": "A free program for people who manage Google accounts and Chromebooks. You type a command, and GAM does the same thing for everything in a list.",
+      "from": "GAM is a command line tool for Google Workspace admins to manage domain and user settings quickly and easily."
+    },
+    "sync": {
+      "means": "When a Chromebook contacts Google Admin and collects its newest settings. “Last policy sync” is the last time it did that.",
+      "from": "Last policy sync: Date and time the device was last synchronized with the policy settings in the Admin console."
+    },
+    "policies": {
+      "means": "Another word for the settings the school gives a Chromebook. You can read them on the Chromebook itself, on a page called chrome://policy.",
+      "from": "On a managed ChromeOS device, browse to chrome://policy."
+    },
+    "spare": {
+      "means": "An extra Chromebook. You use it when one of the others isn’t ready in time.",
+      "from": "If there's still no sync and the exam is near, a spare takes its place."
+    }
+  },
+  "scenes": {
+    "*": {
+      "devices": ["This page shows settings. The list of Chromebooks is on another page. Google Admin calls Chromebooks “devices”.", "Press Devices, in Google Admin’s menu."],
+      "to": ["This box moves the Chromebook you ticked to another {organizational unit}.", "Open the Move to list, and choose the unit this Chromebook should go to."],
+      "confirm-move": ["You chose the right unit.", "Press Move to send the Chromebook there."]
+    },
+    "check-guide": {
+      "which-setting": ["This page has two tables. The top table shows the settings for the exam as they are now. The table under it is the guide for QuizLantern, the exam app. It shows what the settings must be.", "Compare the two tables row by row. Which setting is different?"],
+      "user-data": ["User data is a student’s work on the Chromebook. It’s set to Erase. If a Chromebook restarted during the exam, the student’s answers would be gone.", "In the top table, change User data to what the guide says."],
+      "save-settings": ["User data matches the guide now. But a change here isn’t kept until you save it.", "Press Save to keep the new setting."],
+      "settings": ["You’re looking at the list of Chromebooks. The settings for the exam are on another page.", "Press Settings, in Google Admin’s menu."],
+      "admin": ["The settings for the exam are in Google Admin.", "Open the Google Admin tab, in the row at the top."]
+    },
+    "export-devices": {
+      "all-devices": ["Google Admin calls Chromebooks “devices”. Your 60 Chromebooks are in three carts, and each cart is its own {organizational unit}. So you need the list of every Chromebook in the school.", "Press All devices to show every Chromebook."],
+      "export": ["Your own list has {serial numbers|serial number}, but GAM needs a {device ID} for each Chromebook. Google Admin can make a file that has both numbers for every Chromebook.", "Which button makes a file of this list? Press it."],
+      "download": ["Google Admin made the file. It’s waiting on this page, under Your tasks. CSV is the kind of file: a plain table that Google Sheets can open.", "Press Download CSV to get the file."],
+      "admin": ["Google Admin has the list of every Chromebook in the school.", "Open the Google Admin tab, in the row at the top."]
+    },
+    "look-up-ids": {
+      "sheets": ["The file you downloaded has been added to your spreadsheet. Your spreadsheet is called Exam list.", "Open the Exam list tab, in the row at the top."],
+      "devices-tab": ["This spreadsheet has two pages, Exam list and Devices. You’re on Exam list, with your 60 Chromebooks. Column B is empty: it needs a {device ID} for each Chromebook. Those are on the Devices page, the file you downloaded.", "Press Devices, beside Exam list, to see that page."],
+      "move-column": ["Your formula can only search the first column, column A. But the serial numbers are in column B, called serialNumber.", "Press Move serialNumber first, so the serial numbers are in column A."],
+      "list-tab": ["The serial numbers are in column A now, so the formula can find them.", "Press Exam list, beside Devices, to go back to your 60 Chromebooks."],
+      "look-up-id": ["Start with one Chromebook, the one in row 2. The formula takes its serial number from {cell} A2, finds it on the Devices page, and brings back the {device ID}.", "In the box called B2, type =VLOOKUP(A2, Devices!A:C, 2, FALSE) and press Enter."],
+      "fill-ids": ["The formula found the {device ID} for the first Chromebook. The other 59 rows need the same formula, but you don’t have to type it again.", "Press Fill down to copy the formula to the other 59 rows."]
+    },
+    "save-carts": {
+      "look-up-cart": ["Once a Chromebook moves to Exam, Google Admin no longer shows which cart it came from. So put the cart in your list now. It’s in the third column of the Devices page. Your last formula was =VLOOKUP(A2, Devices!A:C, 2, FALSE).", "In the box called C2, type the same formula with a 3 in place of the 2, and press Enter."],
+      "fill-carts": ["The formula found the cart for the first Chromebook. The other 59 rows need their cart too.", "Press Fill down to copy this formula to the other 59 rows."],
+      "name-id": ["{GAM} finds a column by the name in its top row. Your command will say deviceId, so the column needs exactly that name: one word, with a capital I.", "In the box called B1, type deviceId and press Enter."],
+      "name-cart": ["Column C says which cart each Chromebook came from. After the exam, {GAM} will look for this column by the name orgUnitPath.", "In the box called C1, type orgUnitPath and press Enter."],
+      "save-files": ["Your list is finished. It gets saved as two files. exam.csv is for moving the Chromebooks to Exam. carts.csv is for sending them back to their carts later.", "Press Save both files."],
+      "sheets": ["Your list of 60 Chromebooks isn’t finished yet.", "Open the Exam list tab, in the row at the top."],
+      "list-tab": ["You’re on the Devices page. Your list of 60 Chromebooks is on the other page, and it isn’t finished yet.", "Press Exam list, beside Devices, to go back to your list."]
+    },
+    "try-one": {
+      "admin": ["Your list is saved, so the Chromebooks can move. Before you move all 60, move one Chromebook and check that it works. You do that in Google Admin.", "Open the Google Admin tab, in the row at the top."],
+      "all-devices": ["The Chromebook you’ll test is LF4K2901. It’s still in the Library cart, so this list of Chromebooks in Exam doesn’t have it.", "Press All devices to show every Chromebook."],
+      "tick-2901": ["You’re moving one Chromebook first, as a test. If something is wrong, only one Chromebook has the problem, not 60.", "Find LF4K2901 in the list, and press it to tick it."],
+      "open-move": ["LF4K2901 is ticked, so what you press next happens to that Chromebook only.", "Which button puts a Chromebook in another unit? Press it."],
+      "to": ["Only one {organizational unit} has the settings for the exam. LF4K2901 has to be in it.", "Open the Move to list. Which unit should LF4K2901 go to? Choose it."],
+      "confirm-move": ["You chose Exam, but nothing has moved yet.", "Press Move to send LF4K2901 to Exam."],
+      "chromebook": ["LF4K2901 is in the Exam unit. Does the exam app open on it? You can only see that on the Chromebook itself.", "Open the Chromebook LF4K2901 tab, in the row at the top."],
+      "restart": ["This is the screen of LF4K2901. It’s in the Exam unit, but it only starts using the new settings after a restart, which means turning it off and on again.", "Press Restart, and watch which app opens."]
+    },
+    "move-rest": {
+      "gam-tab": ["The exam app works on LF4K2901, so it’s safe to move the other 59 Chromebooks. {GAM} can move them all at once.", "Open the GAM tab, in the row at the top."],
+      "gam-move": ["This is the command from the Basics. It says: read exam.csv, take the Chromebook in each row, and put it in the Exam unit. Type it exactly, with the quotation marks, the ~ and the /.", "Type gam csv exam.csv gam update cros \"~deviceId\" ou \"/Exam\" and press Run."]
+    },
+    "find-unsynced": {
+      "admin": ["All 60 Chromebooks are in the Exam unit. But a Chromebook only gets the exam settings when it {syncs|sync}, which means it collects its newest settings. Google Admin shows when each Chromebook last did that.", "Open the Google Admin tab, in the row at the top."],
+      "exam-unit": ["This list shows every Chromebook in the school. You only want to check the 60 for the exam.", "Press Exam to show only the Chromebooks in that unit."],
+      "what-is-left": ["GAM gave no error, so all 60 Chromebooks moved. Now read the dates under {Last policy sync|sync}. A date before today means that Chromebook doesn’t have the exam settings yet.", "What do you still have to do before the exam?"],
+      "unsynced": ["Two Chromebooks have an old date. You’ll fix LF4K2903, which is on your desk. A colleague is doing the same with the other one, LF4K2931.", "Open the Chromebook LF4K2903 tab, in the row at the top."],
+      "turn-on": ["This is LF4K2903. It’s been in the cart since September 28, and it’s off. A Chromebook that’s off can’t collect its settings.", "Press Turn on."],
+      "join-wifi": ["LF4K2903 is on, but it isn’t connected to the internet. It needs a connection to collect its settings.", "Press Connect to Wi-Fi."],
+      "sign-in": ["LF4K2903 is on the internet now. Next you’ll open a page on it, and you can only do that when you’re signed in.", "Press Sign in."],
+      "policy-address": ["Every school Chromebook has a page that shows its {policies}, the settings the school gave it. You open that page by typing its address, just like a website.", "In the box called Address, type chrome://policy and press Go."],
+      "reload-policies": ["This page shows the {policies} on LF4K2903. They’re still the old ones, from before the move.", "Which button collects the newest policies? Press it."],
+      "restart-unsynced": ["LF4K2903 has the exam settings now, but it only starts using them after a restart.", "Press Restart."],
+      "still-not": ["LF4K2903 is ready: its date is today. Your colleague did the same steps on LF4K2931, but its date is still old. Today is Tuesday, and the exam is tomorrow at 9:00 AM.", "What do you do about LF4K2931?"]
+    },
+    "ready-spare": {
+      "admin": ["You’re using a {spare} Chromebook, LF4K2950, in place of LF4K2931. First it has to be in the Exam unit, to get the exam settings. You move it in Google Admin.", "Open the Google Admin tab, in the row at the top."],
+      "all-devices": ["The {spare}, LF4K2950, is in a unit called Spares. This list only shows the Exam unit, so the spare isn’t in it.", "Press All devices to show every Chromebook."],
+      "tick-2950": ["The {spare} is LF4K2950. Its {organizational unit} is Spares.", "Find LF4K2950 in the list, and press it to tick it."],
+      "open-move": ["LF4K2950, the spare, is ticked.", "Which button puts it in another unit? Press it."],
+      "to": ["The spare will be used in the exam, so it needs the exam settings.", "Open the Move to list. Which unit should the spare go to? Choose it."],
+      "confirm-move": ["You chose Exam, but the spare hasn’t moved yet.", "Press Move to send the spare to Exam."],
+      "spare": ["The spare is in the Exam unit. Now it has to collect the exam settings, and you do that on the spare itself.", "Open the Chromebook LF4K2950 tab, in the row at the top."],
+      "spare-wifi": ["This is the spare. You’ll do the same things you did on LF4K2903. First, it needs the internet.", "Press Connect to Wi-Fi."],
+      "spare-sign-in": ["The spare is on the internet. You’ll open its page of {policies} next, and for that you have to be signed in.", "Press Sign in."],
+      "spare-address": ["You’re signed in. Now open the page that shows the {policies} on the spare.", "In the box called Address, type chrome://policy and press Go."],
+      "spare-reload": ["Auto-launch app is the app that opens by itself. Here it says Not set, so the spare still has the {policies} from the Spares unit.", "Press Reload policies to collect the newest ones."],
+      "did-it-arrive": ["The guide asked for two things. Auto-launch app must say QuizLantern. User data must say Do not erase all local user data.", "Read the table on the spare. Does it have both exam settings?"],
+      "spare-restart": ["The spare has both exam settings, but it only starts using them after a restart.", "Press Restart."]
+    },
+    "one-early": {
+      "admin": ["Read the message at the top. Ms. Vance, a teacher, needs Chromebook LF4K2902 back in the Art cart before the exam. The exam can do without it.", "Open the Google Admin tab, in the row at the top."],
+      "tick-2902": ["Ms. Vance needs LF4K2902 back in the Art cart. For a single Chromebook, moving it in Google Admin is quicker than using GAM.", "Find LF4K2902 in the list, and press it to tick it."],
+      "open-move": ["LF4K2902 is ticked.", "Which button puts it in another unit? Press it."],
+      "to": ["Read the message at the top again. It says which cart Ms. Vance needs this Chromebook in.", "Open the Move to list. Which cart does LF4K2902 go back to? Choose it."],
+      "confirm-move": ["You chose Art cart, but LF4K2902 hasn’t moved yet.", "Press Move to send LF4K2902 to the Art cart."]
+    },
+    "rest-back": {
+      "gam-tab": ["It’s Wednesday, and the exam is over. The Library, Science and Art carts need their Chromebooks back. {GAM} can send them all back at once.", "Open the GAM tab, in the row at the top."],
+      "gam-back": ["Most of the command is already there. It reads carts.csv, your file with the cart for each Chromebook. You only type the last part: where to send each one. The carts are in the column called orgUnitPath, and the ~ means “use what’s in this column”.", "Type \"~orgUnitPath\" with the quotation marks, and press Run."]
+    },
+    "spare-back": {
+      "where-spare": ["The {spare}, LF4K2950, wasn’t in your file. So GAM didn’t move it, and it’s still in the Exam unit. The message at the top is a note you wrote to yourself about it.", "Where do you move the spare?"],
+      "spare": ["In Google Admin the spare is in the Spares unit again. But the spare itself still has the exam settings, until it collects its newest ones.", "Open the Chromebook LF4K2950 tab, in the row at the top."],
+      "spare-sign-in": ["The student has closed the exam app, so you can use the spare. You’ll open its page of {policies}, and for that you have to be signed in.", "Press Sign in."],
+      "spare-address": ["You’re signed in. Open the page that shows the {policies} on the spare.", "In the box called Address, type chrome://policy and press Go."],
+      "spare-reload": ["Auto-launch app still says QuizLantern. So the exam app would still open by itself on the spare.", "Press Reload policies to collect the newest ones."],
+      "spare-restart": ["Read the table: Auto-launch app says Not set, so the exam settings are gone. To be sure, restart the spare and see whether the exam app opens.", "Press Restart."],
+      "is-it-gone": ["The spare has restarted. Read what its screen says.", "Did the exam app open?"]
+    }
+  },
+  "yes": {
+    "which-setting": "You found it. User data is different. App and Auto-launch app match the guide.",
+    "user-data": "User data says what the guide says.",
+    "admin": "This is Google Admin.",
+    "settings": "Here are the settings for the exam.",
+    "devices": "Here is the list of Chromebooks.",
+    "all-devices": "Now you see every Chromebook in the school.",
+    "exam-unit": "Now you see only the Chromebooks in Exam.",
+    "export": "Yes, Export makes a file of the list.",
+    "sheets": "This is your spreadsheet.",
+    "devices-tab": "This is the Devices page. It’s the file you downloaded.",
+    "list-tab": "You’re back at your list of 60 Chromebooks.",
+    "look-up-id": "It worked! The formula found the device ID, and it’s in cell B2 now.",
+    "look-up-cart": "It worked! The formula found the cart, and it’s in cell C2 now.",
+    "name-id": "Column B has the name GAM looks for.",
+    "name-cart": "Column C has the name GAM looks for.",
+    "tick-2901": "LF4K2901 is ticked.",
+    "tick-2902": "LF4K2902 is ticked.",
+    "tick-2950": "The spare, LF4K2950, is ticked.",
+    "open-move": "Yes. A box opened, and it asks where to move the Chromebook.",
+    "to": "Yes, that’s the right unit.",
+    "chromebook": "This is the screen of Chromebook LF4K2901.",
+    "restart": "The exam app opened by itself, so the exam settings work!",
+    "gam-tab": "This is GAM. Here you type a command instead of clicking.",
+    "rest-back/gam-tab": "You’re back in GAM. Most of the command is there already.",
+    "gam-move": "One command, and all 60 Chromebooks are in the Exam unit.",
+    "gam-back": "GAM sent every Chromebook in the file back to its own cart.",
+    "unsynced": "This is the screen of Chromebook LF4K2903.",
+    "turn-on": "LF4K2903 is on.",
+    "join-wifi": "LF4K2903 is connected to the internet.",
+    "sign-in": "You’re signed in on LF4K2903.",
+    "policy-address": "That’s the page with its policies.",
+    "spare": "This is the screen of the spare, LF4K2950.",
+    "spare-wifi": "The spare is connected to the internet.",
+    "spare-sign-in": "You’re signed in on the spare.",
+    "spare-address": "That’s the page with its policies."
+  },
+  "no": {
+    "admin": "That’s Google Admin. You’ll use it a lot, but it isn’t what you need right now.",
+    "sheets": "That’s your list of 60 Chromebooks. It matters in this job, but it isn’t what you need right now.",
+    "gam-tab": "That’s GAM. It moves a whole list of Chromebooks at once, but it isn’t what you need right now.",
+    "chromebook": "That’s Chromebook LF4K2901. You test the exam settings on it, but it isn’t what you need right now.",
+    "restart": "The Chromebook restarted, but its settings are the same as before.",
+    "devices": "That’s the list of Chromebooks. It isn’t what you need right now.",
+    "settings": "Those are the settings for the exam. They aren’t what you need right now.",
+    "all-devices": "That’s the list of every Chromebook in the school. It isn’t what you need right now.",
+    "exam-unit": "That’s the list of Chromebooks in Exam. It isn’t what you need right now.",
+    "user-data": "User data said that before you changed it. Read the User data row in the guide again.",
+    "devices-tab": "That’s the Devices page, the file you downloaded. It isn’t what you need right now.",
+    "list-tab": "That’s your list of 60 Chromebooks. It isn’t what you need right now.",
+    "name-id": "That’s the name for column B. Look at which column you’re asked to name.",
+    "name-cart": "That’s the name for column C. Look at which column you’re asked to name.",
+    "tick-2901": "That’s LF4K2901. Compare the number with the one you’re asked to find.",
+    "tick-2902": "That’s LF4K2902. Compare the number with the one you’re asked to find.",
+    "tick-2903": "That’s LF4K2903. Compare the number with the one you’re asked to find.",
+    "tick-2931": "That’s LF4K2931. Compare the number with the one you’re asked to find.",
+    "tick-2950": "That’s LF4K2950, the spare. Compare the number with the one you’re asked to find.",
+    "open-move": "Move puts a Chromebook in another unit. That isn’t what you need right now.",
+    "to": "That’s a different unit. Read again where this Chromebook has to go.",
+    "cancel": "The box is closed, and no Chromebook moved.",
+    "unsynced": "That’s Chromebook LF4K2903, the one on your desk. It isn’t what you need right now.",
+    "spare": "That’s the spare, LF4K2950. It matters in this job, but it isn’t what you need right now."
+  },
+  "can": [
+    "Fill in missing numbers with a formula, instead of searching for each one by hand",
+    "Test one Chromebook first, then move a whole list of them with one command",
+    "Check that a Chromebook has its new settings, not only that it moved",
+    "Put every Chromebook back in the cart it came from"
+  ]
+}

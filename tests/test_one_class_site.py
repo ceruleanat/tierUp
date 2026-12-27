@@ -54,7 +54,8 @@ def test_every_step_but_the_approval_links_to_a_google_page_its_notes_name(sop):
 def test_copying_the_blocks_says_why_and_how_it_was_checked(sop):
     notes = (SOP / "notes.md").read_text(encoding="utf-8")
     step = after(sop, "copy-blocks")["step"]
-    assert step["title"] == "Copy the old blocks over"
+    assert step["title"] == "Copy the blocked sites into the group’s list"
+    assert "three sites that are blocked for Students" in step["do"], "a number says what it counts"
     assert "takes priority over the unit’s" in step["why"] and "makes sure they still apply" in step["why"]
     assert step["checked"]["note"] == "Checked against Google’s help pages, not tested on a device"
     assert len(step["checked"]["pages"]) == 3 and all(page["link"] in notes for page in step["checked"]["pages"])

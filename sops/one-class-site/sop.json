@@ -29,8 +29,8 @@
         {
           "id": "approval",
           "title": "Check the school admin approved it",
-          "do": "Read the ticket and choose what to do. Then press Ask for approval.",
-          "why": "the school admin decides, and IT sets it up after that.",
+          "do": "Read the ticket and answer the question about it. Then, on the ticket, press Ask for approval.",
+          "why": "the school admin decides if the class may have the site. IT only opens it after that.",
           "where": "computer",
           "done": {"approved": true},
           "hint": [
@@ -43,8 +43,8 @@
         {
           "id": "make-group",
           "title": "Make a group for the class",
-          "do": "Choose how to reach only this class. Then, in Google Admin, press Create group and name it Digital Art AI.",
-          "why": "a group can have its own settings, and nobody has to move to another organizational unit.",
+          "do": "Answer the question about how to open the site for this class only. Then, in Google Admin, press Create group and name the group Digital Art AI.",
+          "why": "a group can have its own settings, and no student has to move to another organizational unit.",
           "where": "computer",
           "done": {"group": true},
           "hint": [
@@ -59,7 +59,7 @@
         {
           "id": "add-class",
           "title": "Add the class to the group",
-          "do": "Open Digital Art AI and press Add members. Choose the Digital Art class, then press Add to group.",
+          "do": "Open the Digital Art AI group and press Add members. Under Who to add, choose the Digital Art class with the test student. Then press Add to group.",
           "why": "only the people in this group will get the site.",
           "where": "computer",
           "done": {"members": true},
@@ -75,13 +75,13 @@
       ]
     },
     {
-      "name": "Open the site for them",
+      "name": "Open the site for the class",
       "steps": [
         {
           "id": "choose-group",
-          "title": "Choose the group in URL blocking",
-          "do": "Press Devices. Under Groups, press Digital Art AI.",
-          "why": "what you set here goes to whoever is chosen on the left.",
+          "title": "Choose the group on the URL blocking page",
+          "do": "In Google Admin, press Devices. Then, under Groups, press Digital Art AI.",
+          "why": "your changes on this page go to the unit or group that you chose.",
           "where": "computer",
           "done": {"chosen": true},
           "hint": [
@@ -95,8 +95,8 @@
         {
           "id": "add-exception",
           "title": "Add the site as an exception",
-          "do": "Under Blocked URL exceptions, type sketchbot.example and press Add.",
-          "why": "an exception opens a site even when the site is also in Blocked URLs.",
+          "do": "In the box under Blocked URL exceptions, type sketchbot.example. Then press Add.",
+          "why": "a site on the exceptions list opens, even when it’s also on the Blocked URLs list.",
           "where": "computer",
           "done": {"added": true},
           "hint": [
@@ -110,9 +110,9 @@
         },
         {
           "id": "copy-blocks",
-          "title": "Copy the old blocks over",
-          "do": "On your note, press Copy. Under Blocked URLs, press Paste.",
-          "why": "a group’s setting takes priority over the unit’s. Copying the blocks makes sure they still apply.",
+          "title": "Copy the blocked sites into the group’s list",
+          "do": "Your note lists the three sites that are blocked for Students. On the note, press Copy. Then, under Blocked URLs, press Paste.",
+          "why": "a group’s setting takes priority over the unit’s. Copying the blocks makes sure they still apply to this class.",
           "where": "computer",
           "done": {"old": "pasted"},
           "hint": [
@@ -135,9 +135,9 @@
         },
         {
           "id": "save-list",
-          "title": "Save the group’s list",
-          "do": "Check that the site is an exception and the old blocks are there. Then press Save.",
-          "why": "for these students the group’s settings come first, so its list has to be complete.",
+          "title": "Save the group’s two lists",
+          "do": "Check that sketchbot.example is under Blocked URL exceptions, and that the three blocked sites are under Blocked URLs. Then press Save.",
+          "why": "for this class, the group’s lists are used instead of the ones for Students, so they have to be complete.",
           "where": "computer",
           "done": {"saved": "all"},
           "hint": [
@@ -156,9 +156,9 @@
       "steps": [
         {
           "id": "test-both",
-          "title": "Test as a student",
-          "do": "Press the Test student tab. Open sketchbot.example, then games.example.",
-          "why": "one should open and the other should still be blocked. Settings usually work in minutes, but can take up to 24 hours.",
+          "title": "Check both sites as the test student",
+          "do": "Open the Test student tab. Press Open sketchbot.example, then press Open games.example.",
+          "why": "sketchbot.example should open, and games.example should still be blocked. At a real school, a new setting usually works in minutes, but can take up to 24 hours.",
           "where": "computer",
           "done": {"site": true, "games": true},
           "hint": [
@@ -176,22 +176,22 @@
     "can-you-start": {
       "step": "approval",
       "when": {"decided": false},
-      "prompt": "Can you set this up now?",
-      "again": "Look at School admin approval on the ticket.",
+      "prompt": "Can you open the site for the class now?",
+      "again": "On the ticket, read what it says beside School admin approval.",
       "choices": [
         {"id": "teacher-asked", "text": "Yes, the teacher asked for it", "when": {"approved": true}},
         {"id": "ask-first", "text": "Not yet, ask the school admin first", "set": {"decided": true}},
-        {"id": "whole-grade", "text": "Yes, for the whole grade", "when": {"approved": true}}
+        {"id": "whole-grade", "text": "Yes, and open it for the whole grade", "when": {"approved": true}}
       ]
     },
     "how-to-reach": {
       "step": "make-group",
       "when": {"planned": false, "whole": ["no", "typed"]},
-      "prompt": "How do you open it for this class only?",
-      "again": "It’s only for this class, and the students stay in the Students unit.",
+      "prompt": "How do you open the site for this class only?",
+      "again": "The site is for this class and nobody else, and the students have to stay in the Students unit.",
       "choices": [
         {"id": "unit", "text": "Move the class to another organizational unit", "when": {"planned": true}},
-        {"id": "grade", "text": "Open it for the whole grade", "when": {"planned": true}},
+        {"id": "grade", "text": "Open the site for the whole grade", "when": {"planned": true}},
         {"id": "group", "text": "Make a group with only this class in it", "set": {"planned": true}}
       ]
     }
@@ -205,15 +205,15 @@
     "ask-approval": {
       "label": "Ask for approval",
       "cases": [
-        {"when": {"decided": false}, "tell": "First read the ticket and choose what to do."},
+        {"when": {"decided": false}, "tell": "First read the ticket, and answer the question about it."},
         {"set": {"approved": true}}
       ]
     },
     "create-group": {
       "label": "Create group",
       "cases": [
-        {"when": {"approved": false}, "tell": "Not yet. The school admin hasn’t approved it."},
-        {"when": {"planned": false}, "tell": "Not yet. First choose how to reach only this class."},
+        {"when": {"approved": false}, "tell": "Not yet. The school admin hasn’t approved the site for this class."},
+        {"when": {"planned": false}, "tell": "Not yet. First answer the question: how do you open the site for this class only?"},
         {"set": {"popup": "create"}}
       ]
     },
@@ -221,8 +221,8 @@
       "label": "Group name",
       "takes": "text",
       "cases": [
-        {"when": {"$value": "digital art ai"}, "set": {"popup": "", "group": true}, "tell": "The group is made. Nobody is in it yet."},
-        {"tell": "Name it Digital Art AI, so everybody can see what it’s for."}
+        {"when": {"$value": "digital art ai"}, "set": {"popup": "", "group": true}, "tell": "You made the Digital Art AI group. Nobody is in it yet."},
+        {"tell": "Name the group Digital Art AI, so everybody can see what it’s for."}
       ]
     },
     "cancel": {"label": "Cancel", "cases": [{"set": {"popup": "", "who": "Choose people"}}]},
@@ -239,10 +239,10 @@
         {
           "when": {"who": "Digital Art, 24 students and the test student"},
           "set": {"popup": "", "who": "Choose people", "members": true},
-          "tell": "The class is in. In the real console you find each person by email, or upload a CSV file."
+          "tell": "The class and the test student are in the group now. In the real Google Admin, you add each person by their email address, or upload a file with a list of people (a CSV file)."
         },
-        {"when": {"who": "Choose people"}, "tell": "Nobody is chosen yet."},
-        {"tell": "That’s the whole grade. The school admin approved it for Digital Art only."}
+        {"when": {"who": "Choose people"}, "tell": "You haven’t chosen anybody yet. First choose people under Who to add."},
+        {"tell": "That’s the whole grade. The school admin approved the site for Digital Art only."}
       ]
     },
     "pick-school": {"label": "Larkfield School", "cases": [{"set": {"page": "url-school"}}]},
@@ -250,7 +250,7 @@
     "pick-group": {
       "label": "Digital Art AI",
       "cases": [
-        {"when": {"members": false}, "tell": "Not yet. First add the class to the group, or this won’t reach anybody."},
+        {"when": {"members": false}, "tell": "Not yet. Nobody is in this group, so a change here wouldn’t reach anybody. First add the class to the group."},
         {"set": {"page": "url-group", "chosen": true}}
       ]
     },
@@ -258,16 +258,16 @@
       "label": "Blocked URL exceptions",
       "takes": "text",
       "cases": [
-        {"when": {"approved": false}, "tell": "Not yet. The school admin hasn’t approved it."},
+        {"when": {"approved": false}, "tell": "Not yet. The school admin hasn’t approved the site for this class."},
         {"when": {"page": "url-group", "$value": ["sketchbot.example", "https://sketchbot.example", "https://sketchbot.example/"]}, "set": {"added": true}},
         {"when": {"page": "url-students", "$value": ["sketchbot.example", "https://sketchbot.example", "https://sketchbot.example/"]}, "set": {"whole": "typed"}},
-        {"tell": "The ticket asks for sketchbot.example."}
+        {"tell": "The ticket asks for a different site. Type sketchbot.example, then press Add."}
       ]
     },
     "take-out": {
       "label": "Take it out",
       "cases": [
-        {"when": {"whole": "saved"}, "set": {"whole": "undoing"}, "tell": "It isn’t on the list any more, but the list isn’t saved yet."},
+        {"when": {"whole": "saved"}, "set": {"whole": "undoing"}, "tell": "The site isn’t on the list anymore, but you haven’t saved the list yet. Press Save."},
         {"set": {"whole": "no"}}
       ]
     },
@@ -278,10 +278,10 @@
       "cases": [
         {"when": {"page": "url-students", "whole": "typed"}, "set": {"whole": "saved"}, "slip": "whole-school"},
         {"when": {"page": "url-students", "whole": "undoing"}, "set": {"whole": "no"}, "tell": "Saved. The site is blocked for Students again."},
-        {"when": {"page": "url-group", "added": true, "old": "pasted"}, "set": {"saved": "all"}, "tell": "The group’s list is saved."},
+        {"when": {"page": "url-group", "added": true, "old": "pasted"}, "set": {"saved": "all"}, "tell": "You saved both of the group’s lists."},
         {"when": {"page": "url-group", "added": true}, "set": {"saved": "some"}, "slip": "blocks-left-out"},
-        {"when": {"page": "url-group"}, "tell": "Not yet. The site isn’t under Blocked URL exceptions."},
-        {"tell": "Nothing has changed here, so there’s nothing to save."}
+        {"when": {"page": "url-group"}, "tell": "Not yet. First add sketchbot.example under Blocked URL exceptions."},
+        {"tell": "You haven’t changed anything on this page, so there’s nothing to save."}
       ]
     },
     "try-site": {
@@ -295,7 +295,7 @@
       "label": "Open games.example",
       "cases": [
         {"when": {"saved": "all"}, "set": {"page": "games", "games": true}},
-        {"when": {"saved": "some"}, "set": {"page": "games"}, "tell": "This one is meant to be blocked. Look at the group’s Blocked URLs."},
+        {"when": {"saved": "some"}, "set": {"page": "games"}, "tell": "games.example is meant to be blocked. In Google Admin, look at the Blocked URLs of the Digital Art AI group."},
         {"set": {"page": "games"}}
       ]
     }
@@ -308,12 +308,12 @@
   "edges": [
     {
       "id": "blocks-left-out",
-      "name": "The old blocks left out",
+      "name": "The blocked sites left out of the group’s list",
       "from": "Mistake: the old blocks left out of the group's list.",
-      "did": "you saved the group without the old blocks",
-      "turn": "Put the old blocks back",
-      "tell": "For this class, the group’s list now counts instead of the one for Students. Nothing is blocked in it, so the class can open games.example and chatpal.example too.",
-      "fix": "On your note, press Copy. Under Blocked URLs, press Paste, then Save.",
+      "did": "you saved the group without the three blocked sites",
+      "turn": "Put the blocked sites in the group’s list",
+      "tell": "For this class, the group’s list is used now, and not the list for Students. The group’s list doesn’t block any sites, so the class can open games.example and chatpal.example too.",
+      "fix": "On your note, press Copy. Under Blocked URLs, press Paste. Then press Save.",
       "fixed": {"saved": "all"},
       "recover": [
         {"do": "copy-list", "when": {"page": "url-group", "old": "none"}},
@@ -324,35 +324,35 @@
         {"do": "admin"}
       ],
       "spot": {
-        "goal": "Open sketchbot.example for Digital Art",
-        "detail": "The group is ready, and it’s open in URL blocking. Everything else should stay as it is.",
+        "goal": "Open the site sketchbot.example for the Digital Art class",
+        "detail": "The class is already in the Digital Art AI group, and that group is chosen on the URL blocking page. For every other site, nothing should change.",
         "before": "add-exception",
         "done": {"saved": "all", "whole": "no"},
         "solution": [
           {"do": "exception", "value": "sketchbot.example"}, {"do": "copy-list"}, {"do": "paste-list"}, {"do": "save"}
         ],
-        "clean": "The class gets one new site, and the old blocks still work for them.",
-        "slipped": "The group’s list counts instead of the one for Students, so the old blocks have to be in it."
+        "clean": "The class can open one new site, and the sites that were blocked before are still blocked.",
+        "slipped": "For this class, the group’s list is used instead of the list for Students. So the sites blocked for Students have to be in the group’s list too."
       },
       "fix-it": {
-        "goal": "Digital Art can open games.example now. Put that right.",
-        "detail": "Somebody opened sketchbot.example for the class this morning. The class still needs that one.",
+        "goal": "The Digital Art class can open games.example, but that site should be blocked. Fix it.",
+        "detail": "This morning, somebody in IT opened sketchbot.example for the class. The class still needs sketchbot.example, so keep that site open.",
         "before": "copy-blocks",
         "then": [{"do": "save"}],
         "done": {"saved": "all", "whole": "no"},
         "solution": [{"do": "copy-list"}, {"do": "paste-list"}, {"do": "save"}],
-        "clean": "The old blocks are back in the group’s list, and the class kept its site.",
-        "slipped": "What was missing were the old blocks, in the group’s own list."
+        "clean": "The blocked sites are in the group’s list now, and the class can still open sketchbot.example.",
+        "slipped": "The sites that are blocked for Students were missing from the group’s own list."
       }
     },
     {
       "id": "whole-school",
-      "name": "Open for every student",
+      "name": "The site opened for every student",
       "from": "Mistake: the site opened for every student.",
-      "did": "you added the site to the Students unit",
-      "turn": "Close the site for everybody else",
-      "tell": "Students was chosen on the left, so every student can open sketchbot.example now. The school admin approved it for Digital Art only.",
-      "fix": "For Students, press Take it out beside the site, then press Save. The site goes in the group’s list instead.",
+      "did": "you opened the site for the Students unit",
+      "turn": "Block the site for the other students again",
+      "tell": "The Students unit was chosen, so every student can open sketchbot.example now. The school admin approved the site for Digital Art only.",
+      "fix": "Choose Students, press Take it out beside sketchbot.example, then press Save. The site belongs in the list of the Digital Art AI group instead.",
       "fixed": {"whole": "no"},
       "recover": [
         {"do": "take-out", "when": {"page": "url-students", "whole": "saved"}},
@@ -363,26 +363,26 @@
         {"do": "admin"}
       ],
       "spot": {
-        "goal": "Open sketchbot.example for the class, and only for them",
-        "detail": "The class is already in the Digital Art AI group. Their old blocks have to stay.",
+        "goal": "Open the site sketchbot.example for the Digital Art class, and for nobody else",
+        "detail": "The class is already in the Digital Art AI group. The sites that are blocked for the class now have to stay blocked.",
         "before": "choose-group",
         "done": {"saved": "all", "whole": "no"},
         "solution": [
           {"do": "devices"}, {"do": "pick-group"}, {"do": "exception", "value": "sketchbot.example"},
           {"do": "copy-list"}, {"do": "paste-list"}, {"do": "save"}
         ],
-        "clean": "Only the class got the site. You checked who was chosen before you changed anything.",
-        "slipped": "The settings go to whoever is chosen on the left, so look there first."
+        "clean": "Only the class can open the site. The right group was chosen before you changed anything.",
+        "slipped": "Your changes go to the unit or group that is chosen, so check which one that is first."
       },
       "fix-it": {
-        "goal": "Every student can open sketchbot.example. Only Digital Art should.",
-        "detail": "The class has its own group already, and its list is right.",
+        "goal": "Every student can open sketchbot.example, but only the Digital Art class should. Fix it.",
+        "detail": "The class has its own group, called Digital Art AI. The lists for that group are already right.",
         "before": "test-both",
         "then": [{"do": "pick-students"}, {"do": "exception", "value": "sketchbot.example"}, {"do": "save"}, {"do": "admin"}],
         "done": {"whole": "no"},
         "solution": [{"do": "devices"}, {"do": "pick-students"}, {"do": "take-out"}, {"do": "save"}],
-        "clean": "The site is closed for the other students, and the class kept it through its group.",
-        "slipped": "The site had to come out of the list for Students, and that list had to be saved."
+        "clean": "The site is blocked for the other students again. The class can still open it, because of its group.",
+        "slipped": "You had to take the site out of the exceptions for Students, and then save that change."
       }
     }
   ],
@@ -408,11 +408,11 @@
     {"do": "try-games"}
   ],
   "whole": {
-    "goal": "Ms. Vance’s class needs a site that’s blocked. Open it for them, the right way.",
-    "detail": "Only that class should get it, and nothing else should change. Test it as a student at the end."
+    "goal": "Ms. Vance’s Digital Art class needs a website that’s blocked for students. Do the whole job, from reading the ticket to checking that the site opens.",
+    "detail": "Only that class should be able to open the site, and nothing else should change. At the end, check it with the test student’s account."
   },
   "end": {
     "title": "The class has its site",
-    "text": "The school admin approved it, and only Digital Art can open it. Everything that was blocked for them still is."
+    "text": "The school admin approved sketchbot.example, and only the Digital Art class can open it. The other blocked sites are still blocked for the class."
   }
 }

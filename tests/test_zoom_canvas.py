@@ -14,7 +14,10 @@ STAGES = {
     "Sign in to school Zoom": ["read-message", "open-sso", "domain", "school-signin"],
     "Keep outsiders out": ["edit-class", "authentication", "our-school", "save"],
 }
-EDGES = {"email-as-domain": "An email address as the domain", "any-account": "Any Zoom account gets in"}
+EDGES = {
+    "email-as-domain": "An email address in the Company Domain box",
+    "any-account": "Anybody with a Zoom account can join",
+}
 SOURCES = ("https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB",
            "https://mitsloanedtech.mit.edu/support/how-to-join-a-zoom-meeting-from-a-canvas-course/")
 EMAIL = "dev.arora@larkfield.example"
@@ -154,4 +157,4 @@ def test_the_whole_job_plays_on_a_phone(run, page, sideways):
     press("all-occurrences", "authentication", f"profile={SCHOOL}")
     assert sideways() == 0
     press("save")
-    expect(page.locator("#tag-title")).to_have_text("All three callers are sorted")
+    expect(page.locator("#tag-title")).to_have_text("You helped all three callers")

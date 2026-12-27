@@ -1,0 +1,163 @@
+{
+  "cards": [
+    {
+      "mood": "neutral",
+      "title": "You’ve got a ticket",
+      "text": "Hi, I’m Mitis. I’ll show you around. You work in IT, the team that looks after the computers at Larkfield School. A ticket is a message that asks IT for help, and this one is for you. It’s about Gemini, an AI app made by Google. Never done this before? Good, this is where you learn.",
+      "next": "Show me the basics",
+      "ticket": {"who": "Mr. Osei, teacher", "short": "OO", "says": "Gemini is meant to be off for students. The test student can still open it."},
+      "from": "The learner works in the IT department at Larkfield School and can sign in to the Google Admin console."
+    },
+    {
+      "mood": "neutral",
+      "title": "Meet Google Admin",
+      "text": "Google Admin is the website where IT manages the Google apps for the whole school. Only IT can open it. It has a menu, and you’ll meet three parts of that menu here. Click each one to read what it’s for.",
+      "next": "Next",
+      "doors": [
+        {"name": "Directory", "icon": "people", "text": "The list of people at the school. Open a person’s page to see which apps they can use and which groups they’re in."},
+        {"name": "Devices", "icon": "laptop", "text": "Chromebooks and the Chrome browser. This is where websites get blocked."},
+        {"name": "AI and agents", "icon": "spark", "text": "Settings for AI apps, such as Gemini. This is where IT chooses who can use them."}
+      ],
+      "from": [
+        "In the Google Admin console, go to Menu, Directory, Users.",
+        "Applies to managed Chrome browsers and ChromeOS devices.",
+        "As an administrator, you control who uses the Gemini app in your organization."
+      ]
+    },
+    {
+      "mood": "neutral",
+      "title": "Everyone is in one unit",
+      "text": "In Google Admin, every person is in one organizational unit, or “unit” for short. Think of it as a labeled box that people are sorted into. Below you see two units, Students and Staff. When you change a setting for a unit, it changes for everyone in that unit.",
+      "next": "Next",
+      "sets": {
+        "people": {"bea": ["BL", "Bea"], "kai": ["KM", "Kai"], "test": ["TS", "Test Student"], "omar": ["OO", "Mr. Osei"]},
+        "star": "test",
+        "lit": ["bea", "kai", "test", "omar"],
+        "key": "means this person can open Gemini.",
+        "of": [
+          {"name": "Students", "kind": "organizational unit", "who": ["bea", "kai", "test"], "switch": "Gemini for Students"},
+          {"name": "Staff", "kind": "organizational unit", "who": ["omar"], "switch": "Gemini for Staff"}
+        ],
+        "try": {
+          "ask": "Try it: press the switch called Gemini for Students to turn it off. Watch what happens to the people.",
+          "done": "You pressed one switch, and everyone in the Students unit lost Gemini. Mr. Osei can still open it, because he’s in the Staff unit."
+        }
+      },
+      "from": "A user or device belongs to only one organizational unit and inherits that organizational unit's settings."
+    },
+    {
+      "mood": "thinking",
+      "title": "When a group and a unit disagree",
+      "text": "A group is a list of people. It’s different from a unit: a person is in one unit only, but can be in many groups. Below, Test Student is in the Students unit and also in a group called AI Pilot. Groups can turn apps on too.",
+      "next": "Next",
+      "sets": {
+        "people": {"bea": ["BL", "Bea"], "kai": ["KM", "Kai"], "test": ["TS", "Test Student"], "omar": ["OO", "Mr. Osei"]},
+        "star": "test",
+        "of": [
+          {"name": "Students", "kind": "organizational unit", "who": ["bea", "kai", "test"], "says": "Gemini: Off"},
+          {"name": "AI Pilot", "kind": "group", "who": ["omar", "test"], "says": "Gemini: On"}
+        ]
+      },
+      "guess": {
+        "ask": "The Students unit turns Gemini off, and the AI Pilot group turns it on. Test Student is in both. Take a guess: can Test Student open Gemini?",
+        "options": ["Yes", "No"],
+        "right": 0,
+        "yes": "Exactly! When a group turns an app on, the people in that group get the app, even if their unit turns it off. Remember this one. You’ll need it for the ticket.",
+        "no": "Surprising, isn’t it? Test Student can open it. When a group turns an app on, the people in that group get the app, even if their unit turns it off. Remember this one. You’ll need it for the ticket.",
+        "lights": ["test", "omar"]
+      },
+      "from": [
+        "As an admin, you can use groups to customize settings for different users, without changing your organizational structure.",
+        "Turn on service for users in the group. Always overrides the organizational unit's setting."
+      ]
+    },
+    {
+      "mood": "happy",
+      "title": "That’s all you need",
+      "text": "Now fix the problem in the ticket yourself. I’ll be on the screen beside you, and I’ll tell you what to do at each step. Click anything you like: nothing here is real, so nothing can break.",
+      "next": "Start the job",
+      "plan": [
+        ["Look at the student", "Check that Gemini really is on for Test Student. Then check that it’s off for the Students unit."],
+        ["Find what turns Gemini on","Look at the groups Test Student is in. One of them turns Gemini on."],
+        ["Fix it and check", "Change what turns Gemini on for Test Student. Then look again, to be sure that it’s off."]
+      ]
+    }
+  ],
+  "terms": {
+    "organizational unit": {
+      "means": "A labeled box that people are sorted into, like Students or Staff. Everyone is in one unit only, and gets the settings of that unit. People say “unit” for short.",
+      "from": "A user or device belongs to only one organizational unit and inherits that organizational unit's settings."
+    },
+    "group": {
+      "means": "A list of people. A person can be in many groups. When a group turns an app on, everyone in the group gets that app, even if their unit turns it off.",
+      "from": "Turn on service for users in the group. Always overrides the organizational unit's setting."
+    },
+    "test student": {
+      "means": "Not a real student. It’s a student account that shows IT what students can open.",
+      "from": "Mr. Osei, a teacher, reports that the test student can still open Gemini."
+    }
+  },
+  "scenes": {
+    "*": {
+      "directory": ["What you need now is on Test Student’s page. You open that page from the list of people.", "Press Directory, in Google Admin’s menu, to see the list of people."]
+    },
+    "open-student": {
+      "test-student": ["Mr. Osei says the {test student} can still open Gemini. This is the list of people at the school. Press a name to open that person’s page.", "Whose page do you need for this ticket? Press that name."]
+    },
+    "whats-on": {
+      "apps": ["This page is about the {test student} only. First, check that Mr. Osei is right: can this student really use Gemini?", "Which button shows the apps this student can use? Press it."],
+      "app-status": ["These are the apps for Test Student. On means the student can use the app. Off means they can’t.", "Find the row called Gemini app. Is it on for this student?"],
+      "test-student": ["This is the list of people again. You still have to check which apps Test Student can use.", "Press Test Student to open that page."]
+    },
+    "check-unit": {
+      "ai": ["So Gemini is on for Test Student. But the ticket says it’s meant to be off for students. Check that next. Test Student is in the {organizational unit} called Students.", "Which part of Google Admin’s menu is for AI apps such as Gemini? Press it."],
+      "students": ["This page is about the Gemini app. Each {organizational unit} and each {group} has its own setting here, on or off.", "Which unit is Test Student in? Press its name."],
+      "unit-setting": ["This is the Gemini setting for everyone in the Students unit. “Service status” means: is the app on or off?", "Read Service status. What is Gemini set to for Students?"]
+    },
+    "look-groups": {
+      "directory": ["Gemini is off for the Students unit, but Test Student still has it. So something else turns it on for this student. Remember the Basics: a {group} can turn an app on, even if the unit turns it off.", "Press Directory to go back to the list of people. You’re going to look at the student’s groups."],
+      "test-student": ["This is the list of people. A person’s own page shows which groups that person is in.", "Press Test Student to open that page."],
+      "groups": ["This is Test Student’s page again. You want to know which {groups|group} this student is in.", "Which button shows the student’s groups? Press it."]
+    },
+    "find-group": {
+      "ai": ["Test Student is in two groups, AI Pilot and Grade 7. One of them turns Gemini on. The page about Gemini shows the setting of a group.", "Press AI and agents, in Google Admin’s menu, to go back to the Gemini settings."],
+      "pilot": ["This page shows the Gemini setting of each unit and {group}. Test Student is in AI Pilot, and that group is in the list here.", "Under Groups, press AI Pilot to see its setting."]
+    },
+    "take-out": {
+      "directory": ["AI Pilot turns Gemini on for everyone in it. The other people in AI Pilot are meant to have Gemini, so don’t change the group’s setting. Take only Test Student out of the group.", "Press Directory to go back to the list of people."],
+      "test-student": ["You take a student out of a group on the student’s own page.", "Press Test Student to open that page."],
+      "groups": ["This is Test Student’s page. You want to take this student out of a {group}.", "Press Groups to see the student’s groups."],
+      "remove-pilot": ["These are the two groups Test Student is in. Each group has its own Remove button. Remove takes only this student out. The group itself stays.", "Which group turns Gemini on? Press Remove beside that group."]
+    },
+    "check-again": {
+      "apps": ["Test Student isn’t in AI Pilot anymore. Before you say the problem is fixed, check that Gemini really is off for this student.", "Press Apps to see which apps this student can use now."],
+      "app-status-now": ["These are the apps Test Student can use now.", "Find the row called Gemini app. Is it on for this student now?"],
+      "test-student": ["You still have to check that Gemini is off for Test Student.", "Press Test Student to open that page."]
+    }
+  },
+  "yes": {
+    "test-student": "This is Test Student’s own page.",
+    "apps": "Yes! These are the apps this student can use.",
+    "app-status": "Right, Gemini is on for this student. So what Mr. Osei wrote is true.",
+    "ai": "Yes, this is the page with the settings for the Gemini app.",
+    "students": "Yes, that’s the unit. Now you see its setting.",
+    "directory": "This is the list of people.",
+    "groups": "These are the groups Test Student is in.",
+    "pilot": "You found it! AI Pilot turns Gemini on, so everyone in that group gets it."
+  },
+  "no": {
+    "devices": "Good try! Devices is for Chromebooks and the Chrome browser, and for blocking websites. This ticket is about an app.",
+    "directory": "That’s the list of people. It’s useful, but it isn’t what you need right now.",
+    "ai": "Those are the settings for AI apps. They matter in this job, but they aren’t what you need right now.",
+    "students": "That’s the setting for the Students unit. It isn’t what you need right now.",
+    "pilot": "That’s the setting for the AI Pilot group. It matters in this job, but it isn’t what you need right now.",
+    "apps": "That shows which apps the student can use. It isn’t what you need right now.",
+    "groups": "Those are the groups the student is in. They matter in this job, but they aren’t what you need right now.",
+    "test-student": "That’s Test Student’s page. It isn’t what you need right now."
+  },
+  "can": [
+    "Check which apps one person can really use",
+    "Explain what a unit is and what a group is, and which setting is used when they disagree",
+    "Find what causes a problem, fix that, and check that it worked"
+  ]
+}

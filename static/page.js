@@ -1,5 +1,7 @@
 // static/page.js
 export const byId = (id) => document.getElementById(id);
+export const FIELDS = 'button, input, select';
+export const DIALOG = '[role=dialog]';
 
 export function el(tag, props = {}, ...children) {
     const node = document.createElement(tag);

@@ -1,4 +1,5 @@
 // static/challenge.js
+import { buddy } from './coach.js';
 import { counted, el, goTo } from './page.js';
 import { dropRun, openRound, practiceNext, progress, ROUNDS, savedRun } from './progress.js';
 
@@ -69,10 +70,19 @@ function wholeEnd(sop, view, again) {
         next ? actions(next, resultsOf(sop)) : actions(resultsOf(sop))];
 }
 
+/** A coached job ends on what the learner can do now, and leads straight into trying it alone. */
+function coachedEnd(sop, view, again) {
+    const next = practiceNext(sop);
+    return [buddy('happy'), el('p', { class: 'finished' }, `✓ All ${view.end.total} steps`), title(view.end.title), el('p', {}, view.end.text),
+        el('div', { class: 'can' }, el('strong', {}, 'You can now:'), el('ul', { class: 'can' }, ...view.coach.can.map((each) => el('li', {}, each)))),
+        actions(next ? ['Now try it without me →', () => begin(sop, next.start), 'onward'] : [...resultsOf(sop), 'onward'], ['↻ Do it again', again, 'over'])];
+}
+
 /** What the tag says once a run is over. `justNow` is false when a finished run is only being looked at again. */
 export function drawEnd(sop, view, justNow, again) {
     if (view.round) return roundEnd(sop, view, justNow, again);
     if (view.mode === 'whole') return wholeEnd(sop, view, again);
+    if (view.coach) return coachedEnd(sop, view, again);
     return [el('p', { class: 'finished' }, `✓ All ${view.end.total} steps`), title(view.end.title), el('p', {}, view.end.text),
         el('p', {}, 'Next, get past the rough edges with no guide.'),
         actions(['Go to the challenges →', () => goTo(sop.id, 'results'), 'onward'], ['↻ Start over', again, 'over'])];

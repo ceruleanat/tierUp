@@ -1,0 +1,229 @@
+{
+  "cards": [
+    {
+      "mood": "neutral",
+      "title": "A laptop came back",
+      "text": "Hi, I’m Mitis. I’ll show you around. You work in IT, the team that looks after the computers at Quillmoor Paper Co. Dana gave back a work laptop, and it’s on your workbench. You’ll clear it and get it ready for Ines, the next person who will use it.",
+      "next": "Show me the basics",
+      "ticket": {"who": "Your job today", "short": "QM", "says": "Dana Whitlock gave this laptop back. Ines Calloway needs it on Monday."},
+      "from": "The job: Dana Whitlock has given back a laptop, QM-0417, and Ines Calloway needs it on Monday."
+    },
+    {
+      "mood": "neutral",
+      "title": "You’ll work in three places",
+      "text": "There are two computers in this job: your own computer, and the laptop Dana gave back. When I say “the laptop”, I always mean the one Dana gave back. Click each place to read what’s there.",
+      "next": "Next",
+      "doors": [
+        {"name": "Your computer", "icon": "list", "text": "A program called Quillstock is open here. The company uses it to keep track of all its laptops."},
+        {"name": "Bench", "icon": "scanner", "text": "Your workbench. The laptop is on it, with a barcode scanner, a charger, a network cable and a label printer."},
+        {"name": "The laptop’s screen", "icon": "laptop", "text": "What you see on the laptop itself when you open its lid."}
+      ],
+      "from": [
+        "Quillstock can't see the laptop, or its charger, until it is online.",
+        "Turn the laptop over and scan the asset tag, the one that starts with QM.",
+        "Open the lid and check that the laptop greets the person on the request."
+      ]
+    },
+    {
+      "mood": "thinking",
+      "title": "Two stickers, two jobs",
+      "text": "There are two stickers on the bottom of the laptop. Each sticker has a barcode, the black and white stripes a scanner can read, and a number. The two numbers are different, and they’re used for different things.",
+      "next": "Next",
+      "table": {
+        "head": ["Sticker", "Its number starts with", "What it’s for"],
+        "rows": [
+          ["Asset tag", "QM", "The number the company gave this laptop. Quillstock uses it to find the laptop."],
+          ["Serial number", "S/N", "The laptop’s own number. You use it to check that you have the right laptop."]
+        ]
+      },
+      "guess": {
+        "ask": "You want Quillstock to find this laptop and show you its page. Which sticker do you scan?",
+        "options": ["The one with QM", "The one with S/N"],
+        "right": 0,
+        "yes": "Exactly! Scan the asset tag, the one with QM. After that, you use the serial number to check that it’s the right laptop.",
+        "no": "Easy to mix up! It’s the asset tag, the one with QM. The serial number is for checking that it’s the right laptop."
+      },
+      "from": [
+        "The serial number is a barcode too. Scan that by mistake and Quillstock says No device found.",
+        "Compare the serial number on the sticker with the one in Quillstock."
+      ]
+    },
+    {
+      "mood": "thinking",
+      "title": "“Wipe sent” doesn’t mean “wiped”",
+      "text": "To wipe a laptop means to erase everything on it. Here it has nothing to do with cleaning the screen! You press Wipe in Quillstock, on your own computer. Quillstock then sends the instruction to the laptop, and the laptop erases itself. The word beside Status tells you how far it is.",
+      "next": "Next",
+      "table": {
+        "head": ["Status says", "What it means"],
+        "rows": [
+          ["Wipe sent", "Quillstock has asked the laptop to erase itself. The laptop hasn’t started yet."],
+          ["Wiping", "The laptop has started erasing, but it isn’t finished."],
+          ["Wiped", "It’s finished. Everything on the laptop is erased."]
+        ]
+      },
+      "guess": {
+        "ask": "Status says “Wipe sent”. Are Dana’s files gone from the laptop?",
+        "options": ["Yes", "No"],
+        "right": 1,
+        "yes": "Right! Dana’s files are all still on the laptop until Status says Wiped. Remember this one.",
+        "no": "Not yet! Dana’s files are all still on the laptop until Status says Wiped. Remember this one.",
+        "lights": []
+      },
+      "from": "Wipe sent only means the laptop has been asked. The wipe starts when the laptop next checks in."
+    },
+    {
+      "mood": "happy",
+      "title": "That’s all you need",
+      "text": "Now get the laptop ready for Ines yourself. I’ll be on the screen beside you, and I’ll tell you what to do at each step. Click anything you like: nothing here is real, so nothing can break.",
+      "next": "Start the job",
+      "plan": [
+        ["Check it in", "Make sure it’s the right laptop, and tell Quillstock it’s back. Then plug it in and turn it on."],
+        ["Wipe it", "Erase Dana’s files from the laptop, and wait until it’s finished."],
+        ["Get it ready", "In Quillstock, take Dana’s name off the laptop and put Ines’s name on it."],
+        ["Hand it over", "Stick a label with Ines’s name on the lid, and send Ines an email to say it’s ready."]
+      ]
+    }
+  ],
+  "terms": {
+    "asset tag": {
+      "means": "The sticker with the number the company gave this laptop. The number starts with QM. Quillstock uses it to find the laptop.",
+      "from": "Turn the laptop over and scan the asset tag, the one that starts with QM."
+    },
+    "serial number": {
+      "means": "The laptop’s own number. No two laptops should have the same one. On the sticker it comes after the letters S/N.",
+      "from": "Compare the serial number on the sticker with the one in Quillstock."
+    },
+    "wipe": {
+      "means": "To erase everything on a laptop. The laptop starts erasing the next time it contacts Quillstock, so it takes a moment.",
+      "from": "Wipe sent only means the laptop has been asked. The wipe starts when the laptop next checks in."
+    },
+    "port": {
+      "means": "A small opening in the side of a laptop where you plug something in, like a charger or a cable.",
+      "from": "Turn it back over and plug the charger into the left port. The light beside it glows amber."
+    },
+    "online": {
+      "means": "Connected to a network, so it can send and receive information. Quillstock can only reach a laptop that’s online.",
+      "from": "Quillstock can't see the laptop, or its charger, until it is online."
+    },
+    "owner": {
+      "means": "The person Quillstock says the laptop belongs to right now.",
+      "from": "Open Actions and choose Clear owner. A wipe doesn't do this for you."
+    }
+  },
+  "scenes": {
+    "*": {
+      "actions": ["The Actions menu is open in Quillstock, and you don’t need anything in it right now.", "Press Actions again to close the menu."],
+      "cancel": ["This box asks if you want to do something, and you don’t want to do that now.", "Press Cancel to close the box without changing anything."],
+      "shut-lid": ["The laptop is open, and there’s nothing you need to do on its screen right now.", "Press Shut the lid."],
+      "devices": ["This is the Requests page, the list of people waiting for a laptop. What you need now is on the page about this laptop.", "Press Devices, at the top of Quillstock, to see the laptop’s page."],
+      "unplug": ["The charger is in a {port} that doesn’t give the laptop any power.", "Press Unplug it, on the bench, to take the charger out."],
+      "wipe": ["The laptop has power and it’s {online}, so it can get an instruction from Quillstock. This menu lists what you can do to the laptop.", "Which choice erases Dana’s files, but keeps the laptop in Quillstock? Press it."],
+      "wipe-yes": ["Quillstock asks if you’re sure, because erased files don’t come back. You do want to erase everything on this laptop.", "Press Wipe, in the box, to say yes."],
+      "clear-owner": ["Dana’s files are gone from the laptop, but Quillstock still says the {owner} is Dana.", "Which choice in this menu takes Dana’s name off the laptop? Press it."]
+    },
+    "scan": {
+      "turn": ["First, find this laptop in Quillstock. For that you scan its {asset tag}, a sticker on the bottom of the laptop. Right now you’re looking at the lid.", "On the bench, press Turn it over to see the bottom of the laptop."],
+      "take-scanner": ["Now you can see two stickers, and each one has a barcode. You need something that can read a barcode.", "Which thing on the bench reads barcodes? Press it to pick it up."],
+      "scan-tag": ["You’re holding the scanner. One sticker is the {asset tag}, and the other is the {serial number}. Quillstock finds a laptop by its asset tag.", "Which sticker is the asset tag? Press it to scan it."]
+    },
+    "match": {
+      "serial": ["Quillstock found the laptop. Now make sure the stickers belong to it. Read the {serial number} on the sticker, after S/N. Then read Serial number in Quillstock.", "Are the two serial numbers exactly the same?"],
+      "check-in": ["Look at Status in Quillstock. It says “With owner”, so Quillstock thinks Dana still has the laptop. But it’s here, on your bench.", "Press Check in to tell Quillstock that the laptop is back."],
+      "turn": ["You need to read the {serial number}. It’s on a sticker on the bottom of the laptop.", "Press Turn it over to see the stickers again."]
+    },
+    "charge": {
+      "turn": ["The laptop’s battery is empty, so it needs its charger. But the bottom of the laptop is facing up, and you can’t see where to plug the charger in.", "Press Turn it over, so the lid faces up again."],
+      "take-charger": ["Now you can see the {ports|port} on the sides of the laptop. Those are the openings for plugs.", "Which thing on the bench gives a laptop power? Press it to pick it up."],
+      "port-left": ["You’re holding the charger. The plug fits in two of the {ports|port}, and they look the same. But only one of the two gives the laptop power. You can’t tell which one yet.", "Press Left port or Right port to try it. Then watch the small light beside it."],
+      "light": ["The charger is plugged in. The small light beside the plug shows if the laptop is getting power.", "Look at the light beside the charger. What does it do?"]
+    },
+    "power": {
+      "take-cable": ["The laptop is charging. Next it has to be {online}, or Quillstock can’t send it anything. It gets online through a cable.", "Which thing on the bench connects a laptop to the network? Press it to pick it up."],
+      "port-network": ["You’re holding the network cable. Its plug is wider than the charger’s plug, so it has a {port} of its own.", "Which port is for the network cable? Press it."],
+      "power": ["The charger and the network cable are both plugged in, but the laptop is still off.", "Press the power button on the laptop to turn it on. It’s the round button with ⏻ on it."]
+    },
+    "wipe": {
+      "actions": ["The laptop is on and {online}. Look at Files in Quillstock: Dana’s files are still on the laptop. You have to {wipe} it, which means erase everything on it.", "In Quillstock, press Actions to see what you can do to the laptop."]
+    },
+    "wait": {
+      "refresh": ["Look at Status in Quillstock. Until it says Wiped, Dana’s files are still on the laptop. The word there doesn’t change by itself. It only changes when you press Refresh.", "Press Refresh. Read Status, and press Refresh again until it says Wiped."],
+      "actions": ["The Actions menu is open, but Status doesn’t say Wiped yet. The laptop has to finish erasing first.", "Press Actions again to close the menu."]
+    },
+    "clear": {
+      "actions": ["The files are gone, but one thing is left. Look at Owner in Quillstock: it still says Dana Whitlock. Dana’s name has to come off before Ines can have the laptop.", "In Quillstock, press Actions, the menu where you found Wipe."]
+    },
+    "assign": {
+      "requests": ["Quillstock now says the laptop has no {owner}. The next owner is the person who asked for a laptop. Quillstock keeps a list of those people.", "Which page would show who asked for a laptop? Press its name at the top of Quillstock."],
+      "assign": ["Ines Calloway asked for a Heron 14, and that’s the kind of laptop you have. To give it to Ines, tell Quillstock which laptop it is, by its {asset tag}.", "In the box called Asset tag, type QM-0417. Then press Assign."]
+    },
+    "name": {
+      "open-lid": ["Quillstock says the laptop belongs to Ines now. Check that the laptop itself says so too.", "On the bench, press Open the lid, and read the laptop’s screen."],
+      "name": ["Read the laptop’s screen, but don’t press Sign in. The first person who signs in becomes the {owner}, and that has to be Ines.", "Whose name is on the laptop’s screen?"],
+      "shut-lid": ["The laptop shows the right name, Ines Calloway. You’re finished with its screen. Ines will be the one who signs in.", "Press Shut the lid."]
+    },
+    "print": {
+      "devices": ["This kind of laptop is called a Heron, and every Heron looks the same with its lid shut. So you’ll put a label with Ines’s name on this one. You print it from the page about this laptop.", "Press Devices, at the top of Quillstock, to go to the laptop’s page."],
+      "print": ["This is the laptop’s page in Quillstock. The label will have Ines’s name on it.", "Which button prints the label? Press it."]
+    },
+    "stick": {
+      "take-label": ["The label is printed. It’s in the label printer, on the bench.", "On the bench, press Take the label."],
+      "stick-label": ["You’re holding the label. It says Ines Calloway.", "Stick it where Ines will see it when the laptop is shut. Press that part of the laptop."]
+    },
+    "ready": {
+      "ready": ["The laptop is wiped, it belongs to Ines in Quillstock, and Ines’s name is on the lid. The last thing is to tell Ines. When you press Ready for pickup, Quillstock sends the email for you.", "In Quillstock, press Ready for pickup."]
+    }
+  },
+  "yes": {
+    "scan/turn": "Now you see the bottom of the laptop, with its two stickers.",
+    "match/turn": "Now you can see the stickers and the serial number again.",
+    "charge/turn": "The lid faces up now, and you can see the ports.",
+    "take-scanner": "You’re holding the scanner.",
+    "scan-tag": "Yes! Quillstock found the laptop and opened the page about it.",
+    "serial": "The two serial numbers are the same, so this really is Dana’s laptop.",
+    "check-in": "Quillstock knows the laptop is back. Status says Returned.",
+    "take-charger": "You’re holding the charger.",
+    "port-left": "The charger is plugged in. Look at the light beside it.",
+    "light": "Yes. Amber is a yellow-orange color, and here it means the laptop is charging.",
+    "take-cable": "You’re holding the network cable.",
+    "port-network": "The network cable is plugged in.",
+    "power": "The laptop is on, and Quillstock can reach it now.",
+    "actions": "The menu is open.",
+    "wipe": "That’s the right choice. A box opened. Read it before you press anything.",
+    "wipe-yes": "Quillstock has sent the wipe to the laptop. Now watch Status.",
+    "refresh": "Status says Wiped! Dana’s files are gone from the laptop.",
+    "clear-owner": "Dana’s name is off the laptop. Owner says None.",
+    "requests": "Yes, this is the list of people waiting for a laptop.",
+    "assign": "Quillstock says the laptop belongs to Ines now.",
+    "open-lid": "The laptop is open. Read what’s on its screen.",
+    "name": "Yes, it says Ines Calloway. That’s the right person.",
+    "shut-lid": "The lid is shut.",
+    "devices": "You’re back on the laptop’s page.",
+    "print": "The label is printed.",
+    "take-label": "You’re holding the label.",
+    "stick-label": "The label is on the lid. Now everybody can see which laptop is for Ines.",
+    "cancel": "The box is closed, and nothing changed.",
+    "unplug": "The charger is out, and you’re holding it."
+  },
+  "no": {
+    "turn": "That’s the other side of the laptop. What you need right now isn’t on this side.",
+    "take-scanner": "That’s the scanner, which reads barcodes. It isn’t what you need right now.",
+    "take-charger": "That’s the charger, which gives the laptop power. It isn’t what you need right now.",
+    "take-cable": "That’s the network cable, which connects the laptop to the network. It isn’t what you need right now.",
+    "take-label": "That’s the label with Ines’s name. It isn’t what you need right now.",
+    "put-down": "You put it down. That’s fine, you can pick it up again.",
+    "devices": "That’s where the laptop’s page is. It’s useful, but it isn’t what you need right now.",
+    "requests": "That’s the list of people waiting for a laptop. It matters in this job, but it isn’t what you need right now.",
+    "actions": "That’s the menu of things you can do to the laptop. It isn’t what you need right now.",
+    "retire": "Wait! A box opened. Read what Retire does before you press anything in it.",
+    "wipe": "Wipe erases the laptop. It matters in this job, but it isn’t what you need right now.",
+    "cancel": "The box is closed, and nothing changed.",
+    "open-lid": "You can look at the laptop’s screen, but there’s nothing to do on it right now.",
+    "power": "The laptop is on, but that isn’t what you need right now.",
+    "print": "That prints the label with Ines’s name. It isn’t what you need right now."
+  },
+  "can": [
+    "Check in a laptop that came back, and make sure it’s the right one",
+    "Erase a laptop, and know when it’s really finished",
+    "Give a laptop to the next person with nothing of the last person’s left on it"
+  ]
+}

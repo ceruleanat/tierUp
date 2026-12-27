@@ -45,6 +45,17 @@ Tip: Click the Status column to sort apps by their On/Off status.
 
 Remember, group settings override organizational unit settings.
 
+## How the organizational structure works
+https://support.google.com/a/answer/4352075
+
+A user or device belongs to only one organizational unit and inherits that organizational unit's settings.
+
+## Groups
+https://support.google.com/a/answer/33329
+
+As an admin, you can use groups to customize settings for different users, without changing your organizational
+structure.
+
 ## Turn the Gemini App on or off
 https://support.google.com/a/answer/14571493
 

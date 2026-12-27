@@ -15,8 +15,8 @@ STAGES = {
     "Check it": ["student-view", "leave"],
 }
 EDGES = {
-    "wrong-number": "Two numbers in one message",
-    "not-saved": "Enabled but not saved",
+    "wrong-number": "The wrong number from Owen’s message",
+    "not-saved": "The link enabled, but not saved",
     "student-test": "Testing the app in Student View",
 }
 CLIENT_ID = "104170000000000236"

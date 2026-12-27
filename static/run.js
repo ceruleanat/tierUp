@@ -1,14 +1,16 @@
 // static/run.js
 import { drawHand, moveArrivals, standing } from './bench.js';
 import { costOf, drawEnd, headOf } from './challenge.js';
-import { byId, el, goTo, say } from './page.js';
-import { dropRun, record, savedRun, saveRun } from './progress.js';
+import { burst, clear, drawCoach, drawPath, follow, isAway, letGo, settle, spoken } from './coach.js';
+import { drawLesson } from './lesson.js';
+import { byId, DIALOG, el, FIELDS, goTo, say } from './page.js';
+import { dropRun, keepTaught, progress, record, savedRun, saveRun } from './progress.js';
 
 export const CHANGED = 'This job changed since your last run. Start from step 1.';
 const NO_ANSWER = 'That didn’t go through. Press the button again.';
 const NOT_LOADED = 'Tier Up’s server isn’t answering.';
 const ANSWER_WAIT = 10000;
-const POPUP = '[role=dialog], [role=menu]';
+const POPUP = `${DIALOG}, [role=menu]`;
 const phone = window.matchMedia('(max-width: 900px)');
 
 // The run on the page: its procedure, its moves, the server's last view, and what is in front.
@@ -27,13 +29,30 @@ async function send(mine, moves) {
     }
 }
 
-export function closeRun() {
-    run = null;
+/** A coached run looks different from the rest, and from itself during its lesson and at its end. */
+function dress(mine) {
+    const { classList } = byId('page-run');
+    const coached = Boolean(mine?.view?.coach);
+    if (!coached || mine.learning || mine.view.done) letGo();
+    classList.toggle('coached', coached);
+    classList.toggle('learning', coached && mine.learning);
+    classList.toggle('ended', coached && !mine.learning && mine.view.done);
+    byId('lesson').hidden = !(coached && mine.learning);
 }
 
-export async function openRun(sop, start, note = '') {
-    const mine = { sop, start, moves: [], view: null, note, wrong: null, tab: null, front: null, opener: null, holding: '', taken: null, html: {}, busy: true };
+export function closeRun() {
+    run = null;
+    dress(null);
+    settle();
+}
+
+export async function openRun(sop, start, note = '', teach = true) {
+    const mine = {
+        sop, start, moves: [], view: null, note, wrong: null, tab: null, front: null, opener: null, holding: '', taken: null, html: {}, busy: true,
+        learning: false, near: null,
+    };
     run = mine;
+    dress(null);
     document.title = `${sop.title} · Tier Up`;
     // A new address each time: a browser never asks again for a stylesheet that once failed to load.
     byId('look').href = `/look/${sop.id}.css?at=${Date.now()}`;
@@ -49,23 +68,47 @@ export async function openRun(sop, start, note = '') {
     if (lost) {
         drawStuck(NOT_LOADED, 'Try again', () => openRun(sop, start, note));
     } else if (saved && (refused || (view && view.sop.version !== saved.version))) {
-        restartChanged(mine);
+        restartChanged(mine, true);
     } else if (!view) {
         drawStuck(error, 'Back to the list', () => goTo());
     } else {
         mine.moves = moves;
         accept(mine, view, null);
+        const starting = teach && !moves.length;
+        if (view.lesson && !view.done && (starting || !progress(sop.id).taught)) openLesson();
     }
 }
 
-function restartChanged(mine) {
+/** Starts an edited job again: with its lesson when it was just opened, straight at the work when it was being played. */
+function restartChanged(mine, teach = false) {
     dropRun(mine.sop.id, mine.start);
-    openRun(mine.sop, mine.start, CHANGED);
+    openRun(mine.sop, mine.start, CHANGED, teach);
 }
 
 function startOver() {
     dropRun(run.sop.id, run.start);
-    openRun(run.sop, run.start);
+    openRun(run.sop, run.start, '', false);
+}
+
+/** Shows the lesson, before a job's first press or in the middle of it, and then the work again. */
+function openLesson() {
+    const mine = run;
+    const turn = (learning) => {
+        if (mine !== run) return;
+        mine.learning = learning;
+        dress(mine);
+        drawStages(mine.view);
+        window.scrollTo(0, 0);
+        byId(learning ? 'lesson-title' : 'tag-title').focus({ preventScroll: true });
+        mark(mine.view.hint);
+        settle(mine.near);
+        if (learning) return;
+        keepTaught(mine.sop.id);
+        clear();
+        say(spoken(mine.view, false));
+    };
+    drawLesson(mine.view.lesson, { finish: () => turn(false), back: mine.moves.length > 0 });
+    turn(true);
 }
 
 function accept(mine, view, move) {
@@ -97,6 +140,10 @@ async function play(move, control) {
         return;
     }
     mine.busy = true;
+    if (control && byId('work').contains(control)) {
+        const box = control.getBoundingClientRect();
+        mine.near = { x: box.right + window.scrollX, y: box.top + window.scrollY };
+    }
     const moves = [...mine.moves, move];
     const { view, error, refused } = await send(mine, moves);
     if (mine !== run) return;
@@ -112,7 +159,7 @@ async function play(move, control) {
     mine.busy = false;
     if (view) {
         mine.moves = moves;
-        mine.note = view.tell ?? '';
+        mine.note = (!view.coach?.note && view.tell) || '';
         mine.wrong = view.ask?.again ? move.value : null;
         accept(mine, view, move);
         return;
@@ -142,6 +189,10 @@ function drawStuck(text, label, onclick) {
 }
 
 function drawStages(view) {
+    if (view.coach) {
+        byId('stages').replaceChildren(...drawPath(view, run.learning));
+        return;
+    }
     byId('stages').replaceChildren(...view.stages.map((stage) => {
         const done = stage.steps.filter((each) => each === 'done').length;
         return el('li', { class: stage.state, 'aria-current': stage.state === 'now' ? 'step' : null }, stage.name,
@@ -190,6 +241,12 @@ function drawTag(mine, move) {
         byId('tag').replaceChildren(...drawEnd(mine.sop, view, Boolean(move), startOver));
         return;
     }
+    if (view.coach) {
+        byId('tag').replaceChildren(...drawCoach(view, {
+            play, move, learn: openLesson, wrong: mine.wrong, slip: slip && drawSlip(slip), hand: drawHand(byId('benches')), pages: drawPages(step),
+        }));
+        return;
+    }
     const parts = [
         step ? el('p', { class: 'soft count' }, `Step ${step.number} of ${step.total}`) : null,
         el('h2', { id: 'tag-title', tabindex: '-1' }, step ? step.title : slip ? slip.turn : goal.title),
@@ -209,7 +266,7 @@ const panelOf = (id) => byId(`panel-${id}`);
 
 /** A popup covers its own screen: everything beside it there stops working until it is answered. */
 function cover(panel) {
-    for (let node = panel.querySelector('[role=dialog]'); node && node !== panel; node = node.parentElement) {
+    for (let node = panel.querySelector(DIALOG); node && node !== panel; node = node.parentElement) {
         for (const beside of node.parentElement.children) if (beside !== node) beside.inert = true;
     }
 }
@@ -250,6 +307,7 @@ function drawTabs(mine) {
         onclick: () => {
             bring(mine, id);
             byId(`tab-${id}`).focus();
+            settle(mine.near);
         },
     }, name)));
     for (const { id } of screens) {
@@ -303,7 +361,7 @@ function place(mine, had, move) {
     const popup = [...byId('work').querySelectorAll(POPUP)].find(shown);
     if (popup && !popup.contains(document.activeElement) && (!had.popup || had.within)) {
         if (!had.popup) mine.opener = move?.do;
-        focusOn(popup.querySelector('[data-escape]') ?? popup.querySelector('button, input, select'));
+        focusOn(popup.querySelector('[data-escape]') ?? popup.querySelector(FIELDS));
         return;
     }
     if (document.activeElement !== document.body && shown(document.activeElement)) return;
@@ -311,11 +369,25 @@ function place(mine, had, move) {
     const again = (had.id && shown(byId(had.id)) && !byId(had.id).disabled && byId(had.id))
         || (had.do && controls(had.do).find(shown))
         || (had.within && mine.opener && controls(mine.opener).find(shown))
-        || (mine.view.ask && byId('ask').querySelector('input'))
+        || (mine.view.ask && byId('ask').querySelector('input, button'))
         || [...byId('benches').querySelectorAll('.target')].find(shown)
         || (mine.taken && controls(mine.taken).find(shown))
         || byId('tag-title');
     focusOn(again);
+}
+
+/** After a press beside the coach: the coach finds its place, the work comes into view, and a finished part is cheered. */
+function drawnCoached(mine, before, move, stagesDone) {
+    settle(mine.near);
+    if (!move) return;
+    const done = byId('stages').querySelectorAll('.done i');
+    if (mine.view.done) {
+        window.scrollTo(0, 0);
+        burst(document.querySelector('.tag .buddy'));
+    } else if (done.length > stagesDone) {
+        burst(done[done.length - 1]);
+    }
+    if (move.do !== 'hint' && move.do !== before?.ask?.id) follow(move.do);
 }
 
 function draw(mine, before, move) {
@@ -325,6 +397,8 @@ function draw(mine, before, move) {
         id: active.id, do: active.closest('[data-do]')?.dataset.do, inside: !before || byId('page-run').contains(active),
         popup: [...byId('work').querySelectorAll(POPUP)].some(shown), within: Boolean(active.closest(POPUP)),
     };
+    const stagesDone = byId('stages').querySelectorAll('.done').length;
+    dress(mine);
     drawStages(view);
     drawPanels(mine, move);
     drawTag(mine, move);
@@ -337,11 +411,19 @@ function draw(mine, before, move) {
     if (pointed) bring(mine, pointed.id);
     else if (moved) bring(mine, view.step.where);
     else bring(mine, mine.tab ?? view.screens[0].id);
-    if (view.hint) mine.note = hintText(view.hint, view.ask?.id === view.hint.do);
+    const isAsk = view.ask?.id === view.hint?.do;
+    const next = view.hint && hintText(view.hint, isAsk);
+    // Beside the coach the arrow is enough, unless there is something to type or choose.
+    if (next) mine.note = view.coach && (isAsk || view.hint.value == null) ? '' : next;
     drawNote();
     if (view.done && !before?.done) byId('tag-title').focus();
     else place(mine, had, move);
+    if (view.coach) drawnCoached(mine, before, move, stagesDone);
     reveal(mine);
+    if (view.coach && !view.done) {
+        say([mine.note || next, picked && `${picked}.`, moved && `Step ${view.step.number}.`, spoken(view, move)].filter(Boolean).join(' '));
+        return;
+    }
     const news = [mine.note, picked && `${picked}.`, view.ask?.again, view.slip && `${view.slip.tell} ${view.slip.fix ?? ''}`,
         !before && view.goal && !view.done && !view.slip && `${view.goal.title} ${view.goal.detail}`,
         view.done ? byId('tag-title').textContent : moved && `Step ${view.step.number}. ${view.step.title}. ${view.step.do}`];
@@ -351,12 +433,12 @@ function draw(mine, before, move) {
 const work = byId('work');
 byId('page-run').addEventListener('click', (event) => {
     const control = event.target.closest('[data-do]');
-    if (control?.tagName === 'BUTTON') play({ do: control.dataset.do });
+    if (control?.tagName === 'BUTTON') play({ do: control.dataset.do }, control);
 });
 work.addEventListener('submit', (event) => {
     event.preventDefault();
     const form = event.target.closest('form[data-do]');
-    if (form) play({ do: form.dataset.do, value: form.elements.value.value });
+    if (form) play({ do: form.dataset.do, value: form.elements.value.value }, form);
 });
 work.addEventListener('change', (event) => {
     if (event.target.matches('select[data-do]')) play({ do: event.target.dataset.do, value: event.target.value }, event.target);
@@ -368,13 +450,13 @@ function walk(event) {
     if (!popup) return;
     const steps = popup.matches('[role=menu]') ? { ArrowDown: 1, ArrowUp: -1 } : { Tab: event.shiftKey ? -1 : 1 };
     if (!(event.key in steps)) return;
-    const all = [...popup.querySelectorAll('button, input, select')].filter((each) => !each.disabled);
+    const all = [...popup.querySelectorAll(FIELDS)].filter((each) => !each.disabled);
     event.preventDefault();
     all[(all.indexOf(event.target) + steps[event.key] + all.length) % all.length].focus();
 }
 
 document.addEventListener('keydown', (event) => {
-    if (!run?.view || event.altKey || event.ctrlKey || event.metaKey) return;
+    if (!run?.view || run.learning || event.altKey || event.ctrlKey || event.metaKey) return;
     if (event.key === 'Escape') {
         // A popup closes first. The held thing goes down even while a phone shows another tab than the bench.
         const out = [...work.querySelectorAll('[data-escape]')].find(shown) ?? byId('benches').querySelector('[data-escape]');
@@ -390,4 +472,14 @@ document.addEventListener('keydown', (event) => {
     }
 });
 phone.addEventListener('change', () => { if (run?.view) bring(run, run.tab); });
-window.addEventListener('resize', () => { if (run?.view) mark(run.view.hint); });
+
+/** The window, the work or the coach changed its size: the arrow and the coach find their places again. */
+function refit() {
+    if (!run?.view) return;
+    mark(run.view.hint);
+    settle(run.near);
+}
+const sizes = new ResizeObserver(refit);
+for (const each of [work, document.querySelector('.tag')]) sizes.observe(each);
+window.addEventListener('resize', refit);
+window.addEventListener('scroll', () => { if (run?.view && isAway()) settle(run.near); }, { passive: true });

@@ -3,7 +3,10 @@
 
 Nothing is stored, and nothing here knows any one procedure: every word and rule comes from its folder.
 """
+import copy
+
 from trainer.library import SopError
+from trainer.teach import show_coach, show_lesson
 
 MAX_TEXT = 60
 HINT = "hint"
@@ -51,6 +54,12 @@ class Run:
         elif start not in (GUIDED, WHOLE):
             raise RunError(NOT_UNDERSTOOD)
         self.mode = mode
+
+    def copy(self):
+        """The same run, free to play on without touching this one."""
+        other = copy.copy(self)
+        other.facts, other.slips = dict(self.facts), [dict(slip) for slip in self.slips]
+        return other
 
     def calm(self):
         """Clears what only the last move said."""
@@ -231,7 +240,9 @@ def view_after(sop, start, moves):
     if not isinstance(moves, list):
         raise RunError(NOT_UNDERSTOOD)
     run = Run(sop, start)
+    before = move = None
     for move in moves:
+        before = run.copy()
         run.play(move)
     slips = [{"edge": slip["edge"], "name": sop.edges[slip["edge"]]["name"], "did": sop.edges[slip["edge"]]["did"],
               "step": slip["step"], "fixed": slip["fixed"]} for slip in run.slips if not slip["theirs"]]
@@ -253,4 +264,6 @@ def view_after(sop, start, moves):
         "hints": run.hints,
         "done": run.done(),
         "end": _end(run, slips),
+        "lesson": show_lesson(run),
+        "coach": show_coach(run, before, move),
     }

@@ -3,7 +3,7 @@ import re
 
 import pytest
 
-from conftest import HERE, TINY, expect
+from conftest import HERE, TINY, bring, expect
 from trainer import library
 from trainer.engine import view_after
 
@@ -11,19 +11,12 @@ LAPTOP = library.load(HERE.parent / "sops/returned-laptop").data
 PROCEDURES = [TINY, *(source.parent for source in (HERE.parent / "sops").glob("*/sop.json"))]
 ON_PAGE = "#page-run [data-do='{}']:visible"
 TO_THE_CHARGER = ("turn", "take-scanner", "scan-tag", "serial=match", "check-in", "turn", "take-charger")
-MOVES = "JSON.parse(localStorage.getItem('dry-run'))?.['returned-laptop']?.runs.guided.moves.length ?? 0"
+MOVES = "JSON.parse(localStorage.getItem('dry-run'))?.['returned-laptop']?.runs.guided?.moves.length ?? 0"
 
 
 def answers(page, move):
     """Whether this move answers the question in the tag."""
     return page.locator(f'[id="answer-{move.get("value")}"]').count() > 0
-
-
-def bring(page, name, press):
-    """Brings the screen that holds a control to the front, the way a learner would."""
-    if page.locator(ON_PAGE.format(name)).count() == 0:
-        panel = page.locator(f".panel:has([data-do='{name}'])").first.get_attribute("id")
-        press(f"#{panel.replace('panel-', 'tab-')}")
 
 
 def played(page, count):
@@ -45,7 +38,7 @@ def step_through(page, press, answer, fill):
         if move["do"].startswith("take-"):
             expect(page.locator("#tag .hand")).to_contain_text("You’re holding the")
             expect(page.locator("#tag .hand:visible, .bench-hand:visible")).to_have_count(1)
-    expect(page.locator("#tag")).to_contain_text("✓ All 12 steps")
+    expect(page.locator("#tag")).to_contain_text("You can now")
 
 
 @pytest.mark.parametrize("width, height", [(1280, 860), (390, 844)])
@@ -58,7 +51,6 @@ def test_the_whole_job_by_mouse(run, page, width, height):
 
     def answer(value):
         page.locator(f'[id="answer-{value}"]').click()
-        page.click("#confirm")
 
     def fill(move):
         form = page.locator(ON_PAGE.format(move["do"]))
@@ -74,13 +66,7 @@ def test_the_whole_job_by_keyboard(page, reach):
         page.keyboard.press("Enter")
 
     def answer(value):
-        reach("[name=answer]")
-        page.keyboard.press("Space")
-        for _ in range(6):
-            if page.evaluate("document.activeElement.value") == value:
-                break
-            page.keyboard.press("ArrowDown")
-        press("#confirm")
+        press(f'[id="answer-{value}"]')
 
     def fill(move):
         reach(f"[data-do='{move['do']}'] [name=value]")
@@ -91,7 +77,8 @@ def test_the_whole_job_by_keyboard(page, reach):
     page.keyboard.press("Enter")
     reach("#learn-returned-laptop")
     page.keyboard.press("Enter")
-    page.locator("#hint").wait_for()
+    page.locator("#lesson-title").wait_for()
+    press("#skip")
     step_through(page, press, answer, fill)
 
 
@@ -140,18 +127,20 @@ def test_a_wrong_reading_is_asked_again(run, page):
     press(*TO_THE_CHARGER, "port-left")
     expect(page.locator(".lap-amber.arriving")).to_have_count(1)
     bench = page.locator("#panel-bench").inner_html()
+    expect(page.locator(".arriving")).to_have_count(0)
     press("light=off")
-    expect(page.locator("#ask")).to_contain_text("Look again")
+    expect(page.locator("#tag .verdict.oops")).to_be_visible()
+    expect(page.locator("#answer-off")).to_have_class("wrong")
     expect(page.locator("#tag")).to_contain_text("Step 3 of 12")
     expect(page.locator(".slip")).to_have_count(0)
-    assert page.locator("#panel-bench").inner_html() == bench
+    assert page.locator("#panel-bench").inner_html() == bench.replace(" arriving", "")
 
 
 def test_an_honest_answer_to_a_wrong_move_explains_it(run, page):
     press = run("returned-laptop")
     press(*TO_THE_CHARGER, "port-right", "light=off")
-    expect(page.locator(".slip")).to_contain_text("no light, no power")
-    expect(page.locator(".slip")).to_contain_text("Unplug it")
+    expect(page.locator(".slip")).to_contain_text("isn’t getting any power")
+    expect(page.locator(".slip")).to_contain_text("Unplug the charger")
     press("unplug")
     expect(page.locator("#tag .hand")).to_contain_text("You’re holding the charger")
     press("port-left", "light=amber")
@@ -205,7 +194,7 @@ def test_a_refresh_keeps_the_bench(run, page):
     press("port-left")
     page.reload()
     expect(page.locator(".lap-amber")).to_be_visible()
-    expect(page.locator("#ask")).to_contain_text("What does the light do?")
+    expect(page.locator("#tag-title")).to_have_text("Look at the light beside the charger. What does it do?")
     expect(page.locator("#tag")).to_contain_text("Step 3 of 12")
 
 
@@ -240,7 +229,7 @@ def test_only_what_just_arrived_moves(run, page):
     expect(page.locator(".arriving")).to_have_count(0)
 
 
-MOVED = "window.moved = []; document.addEventListener('animationstart', (event) => moved.push(event.target.dataset.arrive))"
+MOVED = "window.moved = []; document.addEventListener('animationstart', ({ target }) => target.dataset.arrive && moved.push(target.dataset.arrive))"
 
 
 def test_what_a_drawing_hid_does_not_arrive_again(run, page):

@@ -1,0 +1,187 @@
+{
+  "cards": [
+    {
+      "mood": "neutral",
+      "title": "Three people need help with Zoom",
+      "text": "Hi, I’m Mitis. I’ll show you around. You work in tech support at Larkfield School, so people call you when something on their computer doesn’t work. Today’s calls are about Zoom, the app the school uses for live classes on video. Three people are going to call you.",
+      "next": "Show me the basics",
+      "ticket": {"who": "Your three calls today", "short": "LS", "says": "Priya, a student, can’t find today’s live class. Dev, a student, pressed Join but can’t get in. Tessa, their teacher, wants only people from the school in the class."},
+      "from": [
+        "The learner works in tech support at Larkfield School.",
+        "Priya Nand, a student in Marine Biology 1, can't find today's live class.",
+        "Dev Arora, another student, pressed Join and isn't let in."
+      ]
+    },
+    {
+      "mood": "neutral",
+      "title": "One live class, three places",
+      "text": "You’ll use three places to help your callers. They all have to do with the same live class, so they’re easy to mix up. Click each one to read what it’s for.",
+      "next": "Next",
+      "doors": [
+        {"name": "Canvas", "icon": "course", "text": "The website where the school’s courses are. Students find their live class here, and press Join."},
+        {"name": "The Zoom app", "icon": "video", "text": "The program that shows the live class. It opens after a student presses Join."},
+        {"name": "Zoom’s website", "icon": "gear", "text": "The place where a teacher changes the settings of a class, such as who can join."}
+      ],
+      "from": [
+        "In your Canvas course, click Zoom in the Course Navigation Menu.",
+        "A new window or tab will open in your browser asking if you’d like to launch the Zoom app.",
+        "Sign in to the Zoom web portal."
+      ]
+    },
+    {
+      "mood": "thinking",
+      "title": "Signing in to Zoom through the school",
+      "text": "Students at Larkfield sign in to Zoom through the school. This is called SSO, short for single sign-on. Zoom first asks which school you belong to. You answer with a short name that stands for the school, and Zoom calls that name the company domain.",
+      "next": "Next",
+      "table": {
+        "head": ["At Larkfield School", "What it is"],
+        "rows": [
+          ["larkfield.zoom.us", "The web address of the school’s own Zoom."],
+          ["larkfield", "The company domain. It’s the first part of that address, before the first dot."]
+        ]
+      },
+      "guess": {
+        "ask": "Dev is signing in, and Zoom asks for the company domain. What do you type?",
+        "options": ["Dev’s email address", "larkfield"],
+        "right": 1,
+        "yes": "Exactly! Zoom is asking which school, not which person. After that, the school’s own sign-in page checks who Dev is.",
+        "no": "People often do that! But Zoom is asking which school, not which person. So you type larkfield."
+      },
+      "from": [
+        "The school's own Zoom address is larkfield.zoom.us, so its company domain is larkfield.",
+        "Under Company Domain, enter the domain of the account.",
+        "Note: Do not enter the account's email address.",
+        "You will be redirected to your single sign-on provider to sign in."
+      ]
+    },
+    {
+      "mood": "thinking",
+      "title": "Who can join the class?",
+      "text": "A teacher can make people sign in to Zoom before they join a class. The teacher then chooses which Zoom accounts are allowed. There are two choices, and their names sound nearly the same.",
+      "next": "Next",
+      "table": {
+        "head": ["The choice in Zoom", "Who can join the class"],
+        "rows": [
+          ["Sign in to Zoom", "Anybody who is signed in to any Zoom account."],
+          ["Signed-in users in my account", "Only people who are signed in to the school’s own Zoom."]
+        ]
+      },
+      "guess": {
+        "ask": "Somebody who isn’t from the school has a Zoom account of their own. Which choice keeps that person out of the class?",
+        "options": ["Sign in to Zoom", "Signed-in users in my account"],
+        "right": 1,
+        "yes": "Right! In this choice, “my account” means the whole school’s Zoom account, not just the teacher’s. Remember this one. You’ll need it for Tessa.",
+        "no": "Not that one! That person can sign in to Zoom too, with their own account. The other choice keeps them out, because “my account” means the school’s Zoom account."
+      },
+      "from": [
+        "Sign in to Zoom: Allows any user to join the meeting or webinar, as long as they are signed into their Zoom account.",
+        "Signed-in users in my account: Allows any signed-in user in the account to join the meeting or webinar."
+      ]
+    },
+    {
+      "mood": "happy",
+      "title": "That’s all you need",
+      "text": "Now take the three calls yourself. You’ll see each caller’s screen. I’ll be beside you, and I’ll tell you what to do at each step. Click anything you like: nobody here is real, so nothing can break.",
+      "next": "Take the first call",
+      "plan": [
+        ["Find the class", "Tell Priya where the live class is in Canvas, then open the class on Priya’s computer."],
+        ["Sign in to school Zoom", "Find out why Dev can’t get in, then sign Dev in through the school."],
+        ["Keep outsiders out", "Change Tessa’s class, so that only people with a school Zoom account can join."]
+      ]
+    }
+  ],
+  "terms": {
+    "Course Navigation": {
+      "means": "The menu of a course in Canvas. It has a link for each part of the course.",
+      "from": "In your Canvas course, click Zoom in the Course Navigation Menu."
+    },
+    "SSO": {
+      "means": "Short for single sign-on. You sign in on your school’s own page, and that signs you in to Zoom.",
+      "from": "You will be redirected to your single sign-on provider to sign in."
+    },
+    "company domain": {
+      "means": "A short name that tells Zoom which school you belong to. Here it’s larkfield, the first part of larkfield.zoom.us.",
+      "from": "The school's own Zoom address is larkfield.zoom.us, so its company domain is larkfield."
+    },
+    "authentication": {
+      "means": "Checking who somebody is. In Zoom, people show who they are by signing in before they join.",
+      "from": "This can be useful if you want to restrict your participant list to verified users or users from a certain organization."
+    },
+    "occurrence": {
+      "means": "One single time that a repeating class happens, like the class on Monday, October 5.",
+      "from": "In the Edit Recurring Meeting dialog, click either Edit This Occurrence or Edit All Occurrences."
+    }
+  },
+  "scenes": {
+    "*": {
+      "meetings": ["This is Tessa’s profile page on Zoom’s website. Zoom calls a live class a meeting, so the classes are on the page called Meetings.", "Press Meetings, in Zoom’s menu."],
+      "edit": ["This is the list of Tessa’s live classes. There’s one, called Monday live class.", "Press Edit beside Monday live class, to change its settings."],
+      "all-occurrences": ["This class happens every Monday. Zoom calls each Monday an {occurrence}, and asks if you want to change one of them or all of them. Tessa wants outsiders kept out every week.", "Which button changes the class for every Monday? Press it."]
+    },
+    "find-zoom": {
+      "where-to-look": ["You see Priya’s screen, but only Priya can click. Read the {Course Navigation} menu, the list of links in the course.", "What do you tell Priya to open, to find today’s live class?"]
+    },
+    "which-button": {
+      "what-to-press": ["Priya’s screen shows a list of the Monday classes. Today is Monday, October 5.", "Which button do you tell Priya to press, to go into today’s class?"]
+    },
+    "join": {
+      "join": ["Priya couldn’t do it and asked you for help, so now you can click on Priya’s computer. The classes are in the list called Upcoming Meetings.", "Press Join beside the October 5 class."]
+    },
+    "open-zoom": {
+      "open-zoom": ["The class opens in the Zoom app. Priya’s web browser, Chrome, always asks before it opens another app.", "Press Open zoom.us, so that Chrome opens the Zoom app."],
+      "launch": ["You closed Chrome’s question, so the Zoom app didn’t open.", "Press Launch Meeting to make Chrome ask again."]
+    },
+    "read-message": {
+      "what-dev-needs": ["Dev pressed Join, and Zoom showed this message. It says who can join the class.", "Read the message on Dev’s screen. What does Dev need to do?"]
+    },
+    "open-sso": {
+      "switch-account": ["Dev asked you for help, so now you can click on Dev’s computer. Dev has to sign in to Zoom with the school’s account.", "Which button lets Dev switch to another account? Press it."],
+      "sso": ["This is Zoom’s sign-in page. At Larkfield, people sign in to Zoom through the school, with {SSO}.", "Press SSO."]
+    },
+    "domain": {
+      "company-domain": ["Zoom is asking which school Dev belongs to. The {company domain} is the first part of the school’s Zoom address, larkfield.zoom.us.", "In the box called Company Domain, type larkfield. Then press Continue."]
+    },
+    "school-signin": {
+      "school-signin": ["This page belongs to the school, not to Zoom. Dev’s school email address is already filled in.", "Press Sign in, to sign Dev in."]
+    },
+    "authentication": {
+      "authentication": ["These are the settings of Tessa’s class. Right now, nobody has to sign in before they join. Zoom’s word for that is {authentication}, and the setting is under Security.", "Under Security, tick the box called Require authentication to join."]
+    },
+    "our-school": {
+      "profile": ["Now people have to sign in before they join. But the choice in the menu is Sign in to Zoom, so any Zoom account works, even one from outside the school.", "Open the menu under the box you ticked. Choose who can join: only people with a school account."]
+    },
+    "save": {
+      "save": ["Now only people with a school account can join. But Zoom doesn’t keep your changes until you save them.", "Press Save to keep your changes."]
+    }
+  },
+  "yes": {
+    "where-to-look": "Yes. Priya pressed Zoom, and now sees the list of live classes.",
+    "what-to-press": "Right. Only the next class has a Join button.",
+    "join": "Chrome is asking a question before it opens Zoom.",
+    "launch": "Chrome is asking its question again.",
+    "what-dev-needs": "Right. Zoom only lets Dev in with the school’s Zoom account.",
+    "switch-account": "This is the page where Dev can sign in with another account.",
+    "sso": "Yes. Next, Zoom asks which school.",
+    "company-domain": "Zoom knows which school it is now, and it opened the school’s own sign-in page.",
+    "meetings": "This is the list of Tessa’s live classes.",
+    "edit": "Zoom is asking a question before you can change the class.",
+    "all-occurrences": "Good. What you change now counts for every Monday.",
+    "authentication": "The box is ticked, so people have to sign in before they join.",
+    "profile": "Yes, that choice keeps out people who aren’t from the school."
+  },
+  "no": {
+    "meetings": "That’s the list of Tessa’s live classes. It isn’t what you need right now.",
+    "edit": "That button is for changing the class. It isn’t what you need right now.",
+    "close-recurring": "You closed the question, and nothing changed.",
+    "all-occurrences": "That’s for changing every Monday. It isn’t what you need right now.",
+    "authentication": "You took the tick away, so nobody has to sign in before they join. Tick the box again.",
+    "cancel-edit": "You left the page without saving, so nothing changed.",
+    "profile": "With that choice, any Zoom account can join, even one from outside the school. Read the two choices again."
+  },
+  "can": [
+    "Show somebody where to find a live class in Canvas",
+    "Sign somebody in to Zoom through their school",
+    "Explain the difference between “any Zoom account” and “the school’s own Zoom accounts”",
+    "Change a repeating class for every week, not just for one day"
+  ]
+}

@@ -9,10 +9,12 @@ from conftest import HERE, expect
 
 WATERED = ("take-green", "pour", "soil=dark")
 WHOLE = (*WATERED, "type-name=Bo Lind", "save", "ok")
-# The dark colors and two tints of them, green, red, then the drawn screens' blue and amber.
+# The dark colors and two tints of them, green, red, then the drawn screens' blue and amber. Last, the lesson and its
+# coach: gold and a switch's green, the light card with its inks, then green and amber on that card.
 PALETTE = {
     "#1F1C24", "#2A2630", "#3D3747", "#F4F1F7", "#B5AEBF", "#B9A7C9", "#7C738A", "#C9BAD6",
     "#8FD6AE", "#1F3D2D", "#FFB3A8", "#4A2A28", "#9CC9EA", "#2C6C9B", "#245A82", "#3A3324", "#6E6245",
+    "#F2C879", "#40351F", "#3F9C6B", "#D9D2E1", "#E4DCEC", "#4B4457", "#48376A", "#14452B", "#D5F0E0", "#553A08", "#FBE8C8",
 }
 
 
@@ -167,14 +169,16 @@ def test_a_broken_screen_says_so(site, shelf_dir):
     assert reply.status_code == 500 and "has a mistake in it" in reply.json()["error"]
 
 
+@pytest.mark.parametrize("at", [None, "spot/dead-port"], ids=["coached", "alone"])
 @pytest.mark.parametrize("width, height", [(1366, 768), (1280, 650), (390, 664)])
-def test_a_hint_and_a_message_are_on_screen(run, page, width, height):
+def test_a_hint_and_a_message_are_on_screen(run, page, width, height, at):
     page.set_viewport_size({"width": width, "height": height})
-    run("returned-laptop")
+    run("returned-laptop", at)
     page.click("#hint")
     expect(page.locator(".hinted")).to_be_in_viewport(ratio=1)
     expect(page.locator("#look-here")).to_be_in_viewport(ratio=1)
-    expect(page.locator("#note")).to_be_in_viewport(ratio=1)
+    if at:
+        expect(page.locator("#note")).to_be_in_viewport(ratio=1)
     page.route("**/run/*", lambda route: route.abort())
     page.locator(".hinted").click()
     expect(page.locator("#note")).to_contain_text("That didn’t go through")

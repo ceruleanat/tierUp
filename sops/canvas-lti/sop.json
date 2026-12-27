@@ -24,9 +24,9 @@
       "steps": [
         {
           "id": "open",
-          "title": "Open the app configurations",
-          "do": "In Course Navigation, press Settings. Press the Apps tab, then View App Configurations.",
-          "why": "Tidewater Lab is approved, but it isn’t in the course until somebody with the Canvas admin role adds it.",
+          "title": "Open the list of apps in the course",
+          "do": "In the course menu, press Settings. Press the tab called Apps. Then press View App Configurations, which opens the list of apps.",
+          "why": "Tidewater Lab is approved, but it isn’t in the course until somebody who looks after Canvas adds it. That’s you.",
           "where": "computer",
           "done": {"opened": true},
           "hint": [
@@ -40,8 +40,8 @@
         {
           "id": "client-id",
           "title": "Find the app by its client ID",
-          "do": "Press + App. The help page calls this button Add App. Set Configuration Type to By Client ID, type the client ID from Owen’s message, then press Submit.",
-          "why": "Tidewater Lab is an LTI 1.3 app, and those have to be set up with a client ID.",
+          "do": "Press + App (the help page calls this button Add App). In the Configuration Type menu, choose By Client ID. In the box called Client ID, type the client ID from Owen’s message. Then press Submit.",
+          "why": "Canvas needs the client ID to set up this kind of app. The kind is called LTI 1.3.",
           "where": "computer",
           "done": {"accepted": true},
           "hint": [
@@ -57,9 +57,9 @@
         },
         {
           "id": "install",
-          "title": "Install the app",
-          "do": "Check that the box names Tidewater Lab, then press Install. The app then shows under App Configurations.",
-          "why": "Canvas has only found the app so far. Installing it is what adds it to the course.",
+          "title": "Install Tidewater Lab in the course",
+          "do": "Check that the box says Tidewater Lab. Then press Install. After that, you see the app in the list called App Configurations.",
+          "why": "Canvas has only found the app so far. The Install button is what adds the app to the course.",
           "where": "computer",
           "done": {"installed": true},
           "hint": [{"do": "install"}],
@@ -73,9 +73,9 @@
       "steps": [
         {
           "id": "enable",
-          "title": "Enable the app’s link",
-          "do": "Press the Navigation tab in Settings. Find Tidewater Lab in the hidden section, press its Options icon (⋮) and choose Enable.",
-          "why": "the link starts in the hidden section, where students can’t see it.",
+          "title": "Take the app’s link out of the hidden section",
+          "do": "In Settings, press the tab called Navigation. Find Tidewater Lab in the hidden section, at the bottom. Press the three dots beside it (⋮), then press Enable.",
+          "why": "the link of a new app starts in the hidden section, and students can’t see the links there.",
           "where": "computer",
           "done": {"link": ["enabled", "shown"]},
           "hint": [
@@ -88,9 +88,9 @@
         },
         {
           "id": "save",
-          "title": "Save the Navigation tab",
-          "do": "Press Save at the bottom of the tab. Tidewater Lab then shows in Course Navigation.",
-          "why": "Save is the last thing the help page tells you to press. Students get the link once it’s in the course menu.",
+          "title": "Save the change on the Navigation tab",
+          "do": "At the bottom of the Navigation tab, press Save. Then look at the course menu: Tidewater Lab is in it.",
+          "why": "Save is the last button the help page tells you to press. Students get the link once it’s in the course menu.",
           "where": "computer",
           "done": {"link": "shown"},
           "hint": [{"do": "save"}],
@@ -104,9 +104,9 @@
       "steps": [
         {
           "id": "student-view",
-          "title": "Look at the course as a student",
-          "do": "Press Home, then View as Student. Look for Tidewater Lab in the course menu.",
-          "why": "Student View shows the course the way students see it.",
+          "title": "Look at the course the way a student sees it",
+          "do": "In the course menu, press Home. On the home page, press View as Student. Then look for Tidewater Lab in the course menu, and answer the question.",
+          "why": "you want to be sure that students see the link too, not only you. Student View shows the course the way students see it.",
           "where": "computer",
           "done": {"seen": true},
           "hint": [
@@ -119,9 +119,9 @@
         },
         {
           "id": "leave",
-          "title": "Leave Student View",
-          "do": "Press Leave Student View in the bar at the bottom.",
-          "why": "it takes you back to your own view of the course. Students can’t see Settings, for example.",
+          "title": "Go back to your own view of the course",
+          "do": "In the bar at the bottom of the screen, press Leave Student View.",
+          "why": "while you’re in Student View, you only see what students see. For example, you can’t open Settings.",
           "where": "computer",
           "done": {"left": true},
           "hint": [{"do": "leave-student-view"}],
@@ -136,7 +136,7 @@
       "step": "student-view",
       "when": {"page": "student"},
       "prompt": "Is Tidewater Lab in the course menu?",
-      "again": "Look again. Read down the course menu.",
+      "again": "Read every link in the course menu again, from top to bottom.",
       "choices": [
         {"id": "there", "text": "Yes, it’s there", "when": {"link": "shown"}, "set": {"seen": true}},
         {"id": "missing", "text": "No, it’s missing", "when": {"link": ["none", "hidden"]}}
@@ -185,7 +185,7 @@
     "add-app": {
       "label": "+ App",
       "cases": [
-        {"when": {"installed": true}, "tell": "Tidewater Lab is installed already. It’s in the list."},
+        {"when": {"installed": true}, "tell": "You already installed Tidewater Lab. You can see it in this list, so you don’t have to add it again."},
         {"set": {"popup": "add", "kind": "Manual Entry", "tried": ""}}
       ]
     },
@@ -196,7 +196,7 @@
     },
     "submit": {
       "label": "Submit",
-      "cases": [{"tell": "Owen gave you a client ID, so set Configuration Type to By Client ID first."}]
+      "cases": [{"tell": "Not yet. Owen sent you a client ID, so first open the Configuration Type menu and choose By Client ID."}]
     },
     "client-id": {
       "label": "Client ID",
@@ -206,9 +206,9 @@
           "when": {"$value": "104170000000000236"},
           "set": {"popup": "found", "tried": "", "accepted": true}
         },
-        {"when": {"$value": ""}, "tell": "Type the client ID from Owen’s message first."},
+        {"when": {"$value": ""}, "tell": "The box is empty. First type the client ID from Owen’s message."},
         {"when": {"$value": ["20418", "request 20418"]}, "set": {"tried": "$value"}, "slip": "wrong-number"},
-        {"set": {"tried": "$value"}, "tell": "That isn’t the client ID in Owen’s message. Compare the two."}
+        {"set": {"tried": "$value"}, "tell": "The number you typed isn’t the client ID in Owen’s message. Compare the two numbers, digit by digit."}
       ]
     },
     "cancel": {
@@ -216,7 +216,7 @@
       "cases": [
         {
           "when": {"popup": "found"}, "set": {"popup": "none", "accepted": false},
-          "tell": "The box closed, and the app wasn’t installed."
+          "tell": "You closed the box before you pressed Install, so the app isn’t in the course."
         },
         {"set": {"popup": "none", "tried": ""}}
       ]
@@ -241,7 +241,7 @@
       "cases": [
         {
           "set": {"popup": "none"},
-          "tell": "Move only moves a link within its own section, so this one would still be hidden."
+          "tell": "Move only changes a link’s place inside its own section, so Tidewater Lab would still be hidden."
         }
       ]
     },
@@ -249,15 +249,15 @@
       "label": "Save",
       "cases": [
         {"when": {"link": "enabled"}, "set": {"link": "shown", "popup": "none"}},
-        {"when": {"link": "shown"}, "tell": "This is saved already."},
-        {"set": {"popup": "none"}, "tell": "Nothing has changed on this tab yet."}
+        {"when": {"link": "shown"}, "tell": "You already saved this change, so there’s nothing left to save."},
+        {"set": {"popup": "none"}, "tell": "You haven’t changed anything on this tab yet, so there’s nothing to save."}
       ]
     },
     "app-link": {
       "label": "Tidewater Lab",
       "cases": [
         {"when": {"page": "student"}, "slip": "student-test"},
-        {"tell": "The link is in the menu. What the app itself shows isn’t part of this job."}
+        {"tell": "The link to Tidewater Lab is in the course menu, and that’s what this job is about. You don’t have to open the app itself."}
       ]
     },
     "view-as-student": {
@@ -275,12 +275,12 @@
   "edges": [
     {
       "id": "wrong-number",
-      "name": "Two numbers in one message",
+      "name": "The wrong number from Owen’s message",
       "from": "The message has two numbers, and typing the request number gives the error in answer 8.",
-      "did": "you typed the request number",
-      "turn": "Type the other number",
-      "tell": "Canvas looks for an app with that client ID, and there isn’t one. 20418 is the number of the request.",
-      "fix": "In the same box, type the number after Client ID in Owen’s message, then press Submit.",
+      "did": "you typed the request number instead of the client ID",
+      "turn": "Type the other number from Owen’s message",
+      "tell": "Canvas looked for an app with the client ID 20418, and there isn’t one. 20418 is the number of Tessa’s request, not the number of the app.",
+      "fix": "In the Client ID box, type the long number that comes after “Client ID” in Owen’s message. Then press Submit.",
       "fixed": {"accepted": true},
       "recover": [
         {"do": "settings", "when": {"page": "home"}},
@@ -291,8 +291,8 @@
         {"do": "configuration-type", "value": "By Client ID"}
       ],
       "spot": {
-        "goal": "Install Tidewater Lab in this course",
-        "detail": "Owen’s message has what you need.",
+        "goal": "Install the app Tidewater Lab in this course",
+        "detail": "The list of apps in the course is open. What you need to type is in Owen’s message on your screen.",
         "before": "client-id",
         "done": {"installed": true},
         "solution": [
@@ -301,12 +301,12 @@
           {"do": "client-id", "value": "104170000000000236"},
           {"do": "install"}
         ],
-        "clean": "You typed the client ID. The other number in the message only names the request.",
-        "slipped": "The message has two numbers. Canvas only finds the app by the one after Client ID."
+        "clean": "You typed the client ID. The other number in Owen’s message is only the number of the request.",
+        "slipped": "Owen’s message has two numbers in it. Canvas can only find the app with the number that comes after “Client ID”."
       },
       "fix-it": {
-        "goal": "Canvas can’t find this app. Get it installed.",
-        "detail": "Somebody else started this and stopped at the error.",
+        "goal": "Canvas can’t find the app Tidewater Lab. Find out why, then install the app.",
+        "detail": "Somebody else in tech support started this job, and stopped when Canvas showed the error message you see now.",
         "before": "client-id",
         "then": [
           {"do": "add-app"},
@@ -315,18 +315,18 @@
         ],
         "done": {"installed": true},
         "solution": [{"do": "client-id", "value": "104170000000000236"}, {"do": "install"}],
-        "clean": "They had typed the request number. With the client ID, Canvas found the app.",
-        "slipped": "The error shows the number that was typed. Compare it with the client ID in the message."
+        "clean": "Somebody had typed the request number. You typed the client ID, and Canvas found the app.",
+        "slipped": "The error message shows the number that somebody typed. Compare that number with the client ID in Owen’s message."
       }
     },
     {
       "id": "not-saved",
-      "name": "Enabled but not saved",
+      "name": "The link enabled, but not saved",
       "from": "Enabled but not saved. Leaving the Navigation tab without Save, see 12.",
       "did": "you left the Navigation tab without pressing Save",
-      "turn": "Enable it again, then save",
-      "tell": "You left before pressing Save, so the change is gone. Tidewater Lab is hidden again, and it isn’t in the course menu.",
-      "fix": "Go back to the Navigation tab in Settings, enable Tidewater Lab again and press Save.",
+      "turn": "Enable the link again, then press Save",
+      "tell": "You left the tab before you pressed Save, so your change wasn’t kept. Tidewater Lab is in the hidden section again, and it isn’t in the course menu.",
+      "fix": "In Settings, go back to the Navigation tab. Press the three dots beside Tidewater Lab (⋮), press Enable, then press Save.",
       "fixed": {"link": "shown"},
       "recover": [
         {"do": "settings", "when": {"page": "home"}},
@@ -335,60 +335,60 @@
         {"do": "save"}
       ],
       "spot": {
-        "goal": "Put Tidewater Lab in the course menu",
-        "detail": "It’s installed, but students can’t see its link yet.",
+        "goal": "Put the link to the app Tidewater Lab in the course menu",
+        "detail": "The app is already installed in the course, but students can’t see its link yet.",
         "before": "enable",
         "done": {"link": "shown"},
         "solution": [{"do": "navigation-tab"}, {"do": "options"}, {"do": "enable"}, {"do": "save"}],
-        "clean": "You enabled the link and saved the tab, so the link is in the course menu.",
-        "slipped": "Enabling a link isn’t kept until you press Save at the bottom of the Navigation tab."
+        "clean": "You enabled the link and pressed Save, so the link is in the course menu.",
+        "slipped": "After you enable a link, you have to press Save at the bottom of the Navigation tab. Without Save, the change isn’t kept."
       },
       "fix-it": {
-        "goal": "Students can’t find Tidewater Lab. Put it in their menu.",
-        "detail": "Somebody says they turned it on this morning.",
+        "goal": "Students can’t find the app Tidewater Lab in the course menu. Put its link there.",
+        "detail": "Somebody else in tech support says they turned the link on this morning.",
         "before": "enable",
         "then": [{"do": "navigation-tab"}, {"do": "options"}, {"do": "enable"}, {"do": "home"}],
         "done": {"link": "shown"},
         "solution": [
           {"do": "settings"}, {"do": "navigation-tab"}, {"do": "options"}, {"do": "enable"}, {"do": "save"}
         ],
-        "clean": "They had enabled the link and left without saving. You enabled it again and pressed Save.",
-        "slipped": "The link was lost the same way again. It only stays once you press Save."
+        "clean": "Somebody had enabled the link, but left without pressing Save. You enabled the link again and pressed Save.",
+        "slipped": "The same thing went wrong again: the link was enabled, but not saved. The link only stays in the menu after you press Save."
       }
     },
     {
       "id": "student-test",
       "name": "Testing the app in Student View",
       "from": "Pressing Tidewater Lab there doesn't work and doesn't mean the install failed.",
-      "did": "you tried the app in Student View",
-      "turn": "Go back to your own view",
-      "tell": "External apps don’t work in Student View. This says nothing about your install.",
-      "fix": "Check that the link is in the course menu, then press Leave Student View.",
+      "did": "you tried to open the app in Student View",
+      "turn": "Go back to your own view of the course",
+      "tell": "Added apps like Tidewater Lab don’t work in Student View, even when they’re installed the right way. So this says nothing about your install.",
+      "fix": "Check that the link is in the course menu. Then press Leave Student View, in the bar at the bottom.",
       "fixed": {"page": "home"},
       "recover": [
         {"do": "in-menu", "value": "there", "when": {"seen": false}},
         {"do": "leave-student-view"}
       ],
       "spot": {
-        "goal": "Make sure students have Tidewater Lab in their menu",
-        "detail": "The app is installed and its link is saved. Finish back in your own view.",
+        "goal": "Check that students see the app Tidewater Lab in the course menu",
+        "detail": "The app is installed, and its link is saved. When you’ve checked, go back to your own view of the course.",
         "before": "student-view",
         "done": {"left": true},
         "solution": [
           {"do": "home"}, {"do": "view-as-student"}, {"do": "in-menu", "value": "there"}, {"do": "leave-student-view"}
         ],
-        "clean": "You checked for the link and left it at that. Student View shows the menu, but external apps don’t work there.",
-        "slipped": "External apps don’t work in Student View. Use it to check that the link is there, not to try the app."
+        "clean": "You checked that the link is in the menu, and you didn’t try to open the app. Added apps don’t work in Student View.",
+        "slipped": "Added apps don’t work in Student View. Use Student View to check that the link is in the menu, not to open the app."
       },
       "fix-it": {
-        "goal": "Somebody says the install failed. Did it?",
-        "detail": "They tried Tidewater Lab right here. Finish their check, and end in your own view.",
+        "goal": "Somebody says that Tidewater Lab isn’t installed the right way. Check if students have the link.",
+        "detail": "That person tried to open the app on the screen you see now. Finish the check, then go back to your own view of the course.",
         "before": "student-view",
         "then": [{"do": "home"}, {"do": "view-as-student"}, {"do": "app-link"}],
         "done": {"left": true},
         "solution": [{"do": "in-menu", "value": "there"}, {"do": "leave-student-view"}],
-        "clean": "Nothing they saw meant the install failed. They tried the app in Student View, where external apps don’t work.",
-        "slipped": "Trying the app in Student View again tells you nothing new. External apps don’t work there."
+        "clean": "The link is in the menu, so students have it. The app only didn’t open because that person tried it in Student View, where added apps don’t work.",
+        "slipped": "Added apps don’t work in Student View. So opening the app there doesn’t tell you if it’s installed the right way."
       }
     }
   ],
@@ -415,11 +415,11 @@
     {"do": "leave-student-view", "when": {"page": "student", "link": ["none", "hidden"]}}
   ],
   "whole": {
-    "goal": "Let students open Tidewater Lab from the course menu",
-    "detail": "Tessa Marlow teaches Marine Biology 1 and asked for it. Owen on your IT team approved it. Add it to the course, and check the menu as a student sees it."
+    "goal": "Add the app Tidewater Lab to a Canvas course, so that students can open it from the course menu",
+    "detail": "Tessa Marlow, who teaches Marine Biology 1, asked for this app. Owen, who works in IT with you, approved it and sent you a message. At the end, check that students see the app in the menu, then go back to your own view."
   },
   "end": {
     "title": "Tidewater Lab is in the course menu",
-    "text": "The app is installed, its link is saved, and you saw it the way students do."
+    "text": "You installed the app, and you saved its link. Then you checked in Student View that students see the link in the course menu."
   }
 }

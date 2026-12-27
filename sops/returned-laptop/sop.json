@@ -34,7 +34,7 @@
           "id": "scan",
           "title": "Scan the asset tag",
           "do": "Turn the laptop over. Pick up the scanner, then press the sticker that starts with QM.",
-          "why": "Quillstock opens a laptop by its asset tag, and by nothing else.",
+          "why": "Quillstock finds a laptop by the number on its asset tag, and by nothing else.",
           "where": "bench",
           "done": {"found": true},
           "hint": [
@@ -46,9 +46,9 @@
         },
         {
           "id": "match",
-          "title": "Match the serial number, then check it in",
-          "do": "The laptop is face down on the bench. Read the number after S/N and compare it with Quillstock.",
-          "why": "stickers get swapped. If the numbers differ, you’d wipe somebody else’s laptop.",
+          "title": "Compare the serial numbers, then check the laptop in",
+          "do": "The laptop is face down on the bench. Read the number after S/N on the sticker, and compare it with Serial number in Quillstock.",
+          "why": "stickers sometimes end up on the wrong laptop. If the two numbers are different, you’d erase somebody else’s laptop.",
           "where": "computer",
           "done": {"matched": true, "status": ["Returned", "Wipe sent", "Wiping", "Wiped", "Ready for pickup"]},
           "hint": [
@@ -63,7 +63,7 @@
           "id": "charge",
           "title": "Plug in the charger",
           "do": "Turn the laptop lid up. Pick up the charger, choose a port, then check the light beside it.",
-          "why": "a returned laptop has a flat battery, and it can’t be wiped if it won’t start.",
+          "why": "the battery of a returned laptop is usually empty. Without the charger the laptop won’t start, and then you can’t wipe it.",
           "where": "bench",
           "done": {"charger": "left", "light": true},
           "hint": [
@@ -75,9 +75,9 @@
         },
         {
           "id": "power",
-          "title": "Plug in the network cable and press power",
+          "title": "Plug in the network cable and turn the laptop on",
           "do": "The network port is on the left, above the charger. Plug the cable in, then press the power button.",
-          "why": "Quillstock can’t see the laptop, or its charger, until it is online.",
+          "why": "Quillstock can’t see the laptop, or its charger, until the laptop is online, which means connected to the network.",
           "where": "bench",
           "done": {"wired": true, "on": true},
           "hint": [
@@ -94,9 +94,9 @@
       "steps": [
         {
           "id": "wipe",
-          "title": "Send the wipe",
-          "do": "In Quillstock, open Actions and choose Wipe.",
-          "why": "Dana’s files have to be gone before anyone else signs in.",
+          "title": "Tell Quillstock to wipe the laptop",
+          "do": "In Quillstock, open Actions and choose Wipe. Then press Wipe in the box to say yes.",
+          "why": "Dana’s files have to be gone before anyone else signs in to this laptop.",
           "where": "computer",
           "done": {"status": ["Wipe sent", "Wiping", "Wiped", "Ready for pickup"]},
           "hint": [{"do": "devices", "when": {"page": "requests"}}, {"do": "actions"}],
@@ -105,8 +105,8 @@
         {
           "id": "wait",
           "title": "Wait until Quillstock says Wiped",
-          "do": "“Wipe sent” only means the laptop has been asked. Power updates by itself, but Status doesn’t, so press Refresh.",
-          "why": "hand it over now and the next person gets Dana’s files.",
+          "do": "“Wipe sent” only means the laptop has been asked to erase itself. Status doesn’t change by itself, so press Refresh until it says Wiped.",
+          "why": "if you gave the laptop to Ines now, Dana’s files would still be on it.",
           "where": "computer",
           "done": {"status": ["Wiped", "Ready for pickup"]},
           "hint": [{"do": "devices", "when": {"page": "requests"}}, {"do": "refresh"}],
@@ -119,9 +119,9 @@
       "steps": [
         {
           "id": "clear",
-          "title": "Clear the old owner",
-          "do": "Open Actions and choose Clear owner.",
-          "why": "a wipe clears the laptop. It doesn’t clear Dana’s name in Quillstock.",
+          "title": "Take Dana’s name off the laptop in Quillstock",
+          "do": "In Quillstock, open Actions and choose Clear owner.",
+          "why": "a wipe erases what’s on the laptop. It doesn’t take Dana’s name off the laptop’s page in Quillstock.",
           "where": "computer",
           "done": {"owner": ["nobody", "Ines Calloway"]},
           "hint": [{"do": "devices", "when": {"page": "requests"}}, {"do": "actions"}],
@@ -129,9 +129,9 @@
         },
         {
           "id": "assign",
-          "title": "Assign the new owner",
-          "do": "Open Requests and find who the laptop is for. Type its asset tag there, then press Assign.",
-          "why": "the request has the right name and spelling, so you don’t have to remember either.",
+          "title": "Give the laptop to Ines in Quillstock",
+          "do": "In Quillstock, open Requests and find who the laptop is for. Type the laptop’s asset tag in the box there, then press Assign.",
+          "why": "the request already has the right name, spelled the right way, so you don’t have to type the name yourself.",
           "where": "computer",
           "done": {"owner": "Ines Calloway"},
           "hint": [
@@ -142,9 +142,9 @@
         },
         {
           "id": "name",
-          "title": "Check the name, and don’t sign in",
-          "do": "Open the lid. The laptop should greet the person on the request. Choose the name you see, then shut the lid.",
-          "why": "the first person to sign in becomes its owner.",
+          "title": "Check the name on the laptop, and don’t sign in",
+          "do": "Open the lid. The laptop’s screen should show the name of the person on the request. Choose the name you see, then shut the lid.",
+          "why": "the first person to sign in becomes the laptop’s owner, and that has to be Ines.",
           "where": "laptop",
           "done": {"named": true, "lid": "shut"},
           "hint": [{"do": "open-lid", "when": {"lid": "shut"}}, {"do": "name", "value": "ines"}],
@@ -157,9 +157,9 @@
       "steps": [
         {
           "id": "print",
-          "title": "Print the name label",
+          "title": "Print a label with Ines’s name",
           "do": "Go back to the laptop’s page in Quillstock and press Print label.",
-          "why": "every Heron looks the same with its lid shut.",
+          "why": "every Heron laptop looks the same with its lid shut. The label shows that this one is for Ines.",
           "where": "computer",
           "done": {"label": ["printed", "stuck"]},
           "hint": [{"do": "devices", "when": {"page": "requests"}}, {"do": "print"}],
@@ -167,9 +167,9 @@
         },
         {
           "id": "stick",
-          "title": "Stick the label on the lid",
-          "do": "Take the label from the printer, then press the lid.",
-          "why": "Ines has to know which one is hers.",
+          "title": "Stick the label on the laptop’s lid",
+          "do": "Take the label from the label printer, then press the laptop’s lid.",
+          "why": "Ines has to know which laptop is hers.",
           "where": "bench",
           "done": {"label": "stuck"},
           "hint": [
@@ -180,9 +180,9 @@
         },
         {
           "id": "ready",
-          "title": "Mark it ready for pickup",
+          "title": "Tell Ines the laptop is ready for pickup",
           "do": "In Quillstock, press Ready for pickup.",
-          "why": "this emails Ines, so it comes last, when the laptop really is ready.",
+          "why": "this button sends Ines an email straight away. So press it last, when the laptop really is ready.",
           "where": "computer",
           "done": {"status": "Ready for pickup"},
           "hint": [{"do": "devices", "when": {"page": "requests"}}, {"do": "ready"}],
@@ -195,32 +195,32 @@
     "serial": {
       "step": "match",
       "when": {"matched": false, "face": "under"},
-      "prompt": "Do the numbers match?",
-      "again": "Look again, one group at a time.",
+      "prompt": "Are the two serial numbers exactly the same?",
+      "again": "Look again. Each serial number has three parts, with a dash between them. Compare one part at a time.",
       "choices": [
-        {"id": "match", "text": "They match", "when": {"found": true}, "set": {"matched": true}},
-        {"id": "differ", "text": "They’re different", "when": {"found": false}}
+        {"id": "match", "text": "Yes, they’re the same", "when": {"found": true}, "set": {"matched": true}},
+        {"id": "differ", "text": "No, they’re different", "when": {"found": false}}
       ]
     },
     "light": {
       "step": "charge",
       "when": {"charger": ["left", "right"], "light": false, "face": "top", "lid": "shut"},
-      "prompt": "What does the light do?",
-      "again": "Look again at the light beside the plug.",
+      "prompt": "What does the light beside the charger do?",
+      "again": "That isn’t what the light does. Look again at the small light beside the port with the charger in it.",
       "choices": [
         {
-          "id": "off", "text": "Stays off", "when": {"charger": "right"}, "set": {"light": true},
+          "id": "off", "text": "It stays off", "when": {"charger": "right"}, "set": {"light": true},
           "slip": "dead-port"
         },
-        {"id": "amber", "text": "Glows amber", "when": {"charger": "left"}, "set": {"light": true}},
-        {"id": "white", "text": "Glows white", "when": {"charger": "none"}}
+        {"id": "amber", "text": "It glows amber (yellow-orange)", "when": {"charger": "left"}, "set": {"light": true}},
+        {"id": "white", "text": "It glows white", "when": {"charger": "none"}}
       ]
     },
     "name": {
       "step": "name",
       "when": {"lid": "open", "named": false},
-      "prompt": "Whose name is on the laptop?",
-      "again": "Look again at the laptop’s screen.",
+      "prompt": "Whose name is on the laptop’s screen?",
+      "again": "That isn’t what the screen says. Look again at the laptop’s screen, not at Quillstock.",
       "choices": [
         {"id": "dana", "text": "Dana Whitlock", "when": {"owner": "Dana Whitlock"}},
         {"id": "ines", "text": "Ines Calloway", "when": {"owner": "Ines Calloway"}, "set": {"named": true}},
@@ -232,11 +232,11 @@
     "turn": {
       "label": "Turn it over",
       "cases": [
-        {"when": {"lid": "open"}, "tell": "Shut the lid first."},
+        {"when": {"lid": "open"}, "tell": "The laptop is open. Shut the lid first, then you can turn it over."},
         {"when": {"face": "under"}, "set": {"face": "top"}},
         {
           "when": {"matched": true, "status": ["Returned", "Wipe sent", "Wiping", "Wiped", "Ready for pickup"]},
-          "tell": "You’ve read both stickers already. Everything left is on this side."
+          "tell": "You’ve read both stickers already. Everything you still need is on this side of the laptop."
         },
         {"set": {"face": "under"}}
       ]
@@ -248,7 +248,7 @@
       "label": "Label printer",
       "cases": [
         {"when": {"label": "printed"}, "set": {"held": "label"}},
-        {"tell": "There’s nothing in the printer."}
+        {"tell": "That’s the label printer. There’s no label in it right now."}
       ]
     },
     "put-down": {"label": "Put it down", "cases": [{"set": {"held": "nothing"}}]},
@@ -273,7 +273,7 @@
       "label": "Left port",
       "cases": [
         {"when": {"held": "charger"}, "set": {"held": "nothing", "charger": "left", "light": false}},
-        {"tell": "The network plug is too wide for this one."}
+        {"tell": "The plug on the network cable is too wide for this port."}
       ]
     },
     "port-right": {
@@ -283,14 +283,14 @@
           "when": {"held": "charger"}, "set": {"held": "nothing", "charger": "right", "light": false},
           "slip": "dead-port", "quiet": true
         },
-        {"tell": "The network plug is too wide for this one."}
+        {"tell": "The plug on the network cable is too wide for this port."}
       ]
     },
     "port-network": {
       "label": "Network port",
       "cases": [
         {"when": {"held": "cable"}, "set": {"held": "nothing", "wired": true}},
-        {"tell": "The charger is too narrow for this one. It just falls out."}
+        {"tell": "The charger’s plug is too narrow for this port, so it falls out again."}
       ]
     },
     "unplug": {
@@ -300,9 +300,9 @@
     "power": {
       "label": "Power button",
       "cases": [
-        {"when": {"on": true}, "tell": "It’s on already. Leave it running."},
+        {"when": {"on": true}, "tell": "The laptop is on already. Leave it on."},
         {"when": {"charger": "left"}, "set": {"on": true}},
-        {"tell": "The logo flashes and goes dark. The battery is flat, and nothing is charging it."}
+        {"tell": "The laptop’s logo flashes, and then the laptop goes off again. The battery is empty, and nothing is charging it."}
       ]
     },
     "open-lid": {"label": "Open the lid", "cases": [{"set": {"lid": "open"}}]},
@@ -313,9 +313,9 @@
       "cases": [
         {
           "when": {"owner": "Ines Calloway"},
-          "tell": "It asks for a password. Stop there: whoever signs in first becomes its owner, and that has to be Ines."
+          "tell": "The laptop asks for a password. Stop there: whoever signs in first becomes its owner, and that has to be Ines."
         },
-        {"tell": "It wants Dana’s password. You don’t have it, and you don’t need it."}
+        {"tell": "The laptop asks for Dana’s password. You don’t have it, and you don’t need it."}
       ]
     },
     "devices": {
@@ -332,7 +332,7 @@
         {"when": {"matched": true}, "set": {"status": "Returned", "popup": "none"}},
         {
           "set": {"status": "Returned", "popup": "none"},
-          "tell": "It’s checked in, but nobody has compared the numbers yet. Do that before you go on."
+          "tell": "The laptop is checked in, but nobody has compared the two serial numbers yet. Do that before you go on."
         }
       ]
     },
@@ -342,14 +342,14 @@
         {
           "when": {"status": "Wipe sent", "on": true, "wired": true},
           "set": {"status": "Wiping", "popup": "none"},
-          "tell": "The laptop just checked in, so the wipe has started. It isn’t finished yet."
+          "tell": "Status says Wiping. The laptop got the instruction and started erasing, but it isn’t finished yet."
         },
         {
           "when": {"status": "Wipe sent"}, "set": {"popup": "none"},
-          "tell": "Still “Wipe sent”. The laptop hasn’t been online for 3 days, so it hasn’t heard about it."
+          "tell": "Status still says “Wipe sent”. The laptop was last online 3 days ago, so it hasn’t got the instruction to erase itself."
         },
         {"when": {"status": "Wiping"}, "set": {"status": "Wiped", "popup": "none"}},
-        {"set": {"popup": "none"}, "tell": "Nothing new."}
+        {"set": {"popup": "none"}, "tell": "Quillstock looked for changes and found nothing new."}
       ]
     },
     "actions": {
@@ -493,8 +493,8 @@
       "name": "Two barcodes",
       "from": "The serial number is a barcode too. Scan that by mistake and Quillstock says No device found.",
       "did": "you scanned the serial number",
-      "turn": "Scan the other barcode",
-      "tell": "The laptop isn’t missing. That was its serial number, and Quillstock looks laptops up by asset tag.",
+      "turn": "Scan the other sticker",
+      "tell": "Quillstock says “No device found”, but the laptop isn’t missing. You scanned its serial number, and Quillstock only finds laptops by their asset tag.",
       "fix": "Pick up the scanner again and press the sticker that starts with QM.",
       "fixed": {"found": true},
       "recover": [
@@ -513,7 +513,7 @@
       },
       "fix-it": {
         "goal": "Oskar says this laptop isn’t in Quillstock. Is he right?",
-        "detail": "He scanned it once and gave up. Get its page open.",
+        "detail": "Oskar, a colleague, scanned it once and gave up. Get Quillstock to open the page about this laptop.",
         "before": "scan",
         "then": [{"do": "turn"}, {"do": "take-scanner"}, {"do": "scan-serial"}],
         "done": {"found": true},
@@ -528,13 +528,13 @@
       "from": "The right port looks the same but only carries data, so its light stays off.",
       "did": "you plugged the charger into the right port",
       "turn": "Move the charger",
-      "tell": "You saw it: no light, no power. This port only carries data, and the battery is flat.",
-      "fix": "Unplug it and use the left port.",
+      "tell": "The light stays off, so the laptop isn’t getting any power. The right port looks the same as the left one, but it only carries data (files and other information), not power.",
+      "fix": "Unplug the charger, then plug it into the left port.",
       "fixed": {"charger": ["none", "left"]},
       "recover": [{"do": "turn", "when": {"face": "under"}}, {"do": "unplug"}],
       "spot": {
         "goal": "Get this laptop charging",
-        "detail": "It’s checked in, and the battery is flat.",
+        "detail": "It’s checked in, and its battery is empty.",
         "before": "charge",
         "done": {"charger": "left", "light": true},
         "solution": [
@@ -545,7 +545,7 @@
       },
       "fix-it": {
         "goal": "Oskar says this laptop is broken. Is it?",
-        "detail": "He plugged it in an hour ago, and it still won’t start.",
+        "detail": "Oskar, a colleague, plugged in the charger an hour ago, and the laptop still won’t start.",
         "before": "charge",
         "then": [{"do": "turn"}, {"do": "take-charger"}, {"do": "port-right"}],
         "done": {"charger": "left", "light": true},
@@ -559,9 +559,9 @@
       "name": "Wipe or Retire",
       "from": "Don't choose Retire. It lets the laptop go from Quillstock with the files still on it.",
       "did": "you chose Retire",
-      "turn": "Get it back, then wipe it",
-      "tell": "Quillstock let go of the laptop. Dana’s files are still on it, and you can’t send a wipe anymore.",
-      "fix": "Quillstock keeps retired laptops for 30 days. Set Show to Retired, press Restore, then send the wipe.",
+      "turn": "Get the laptop back, then wipe it",
+      "tell": "Retire took the laptop off Quillstock’s list of laptops in use. It didn’t erase anything: Dana’s files are still on the laptop, and you can’t send a wipe to it now.",
+      "fix": "You can still get it back, because Quillstock keeps a retired laptop for 30 days. Set Show to Retired, press Restore, then send the wipe.",
       "fixed": {"retired": false},
       "recover": [
         {"do": "devices", "when": {"page": "requests"}},
@@ -599,8 +599,8 @@
       "from": "Wipe sent only means the laptop has been asked. The wipe starts when the laptop next checks in.",
       "did": "you went on before it said Wiped",
       "turn": "Wait for Wiped",
-      "tell": "Quillstock cleared Dana’s name, but look at Files: they are all still on the laptop. The wipe has been sent, and it hasn’t finished.",
-      "fix": "Press Refresh until Status says Wiped.",
+      "tell": "Quillstock took Dana’s name off, but look at Files: Dana’s files are all still on the laptop. The wipe was sent, but the laptop hasn’t finished erasing.",
+      "fix": "Press Refresh, and keep pressing it until Status says Wiped.",
       "fixed": {"status": ["Wiped", "Ready for pickup"]},
       "recover": [
         {"do": "devices", "when": {"page": "requests"}},
@@ -618,7 +618,7 @@
       },
       "fix-it": {
         "goal": "Oskar says this laptop is ready for Ines. Give it to her.",
-        "detail": "He has cleared Dana’s name. Check his work first.",
+        "detail": "Oskar, a colleague, has already taken Dana’s name off. Check his work before you give the laptop to Ines.",
         "before": "wait",
         "then": [{"do": "actions"}, {"do": "clear-owner"}],
         "done": {"status": "Wiped", "owner": "Ines Calloway"},
@@ -634,14 +634,14 @@
       "name": "The old owner is still there",
       "from": "Skip it and the next step fails with Error 409: owner conflict.",
       "did": "you assigned it before clearing Dana’s name",
-      "turn": "Clear the old owner",
-      "tell": "Not assigned. A wipe clears the laptop. It doesn’t clear Dana’s name in Quillstock.",
-      "fix": "Press OK, go to Devices, open Actions and choose Clear owner. Then assign Ines again.",
+      "turn": "Take Dana’s name off first",
+      "tell": "Quillstock didn’t give the laptop to Ines. “Owner conflict” means that Dana is still its owner in Quillstock. The wipe erased the laptop, but it didn’t take Dana’s name off.",
+      "fix": "Press OK. Then press Devices, open Actions and choose Clear owner. After that, go back to Requests and assign the laptop again.",
       "fixed": {"owner": ["nobody", "Ines Calloway"]},
       "recover": [{"do": "devices", "when": {"page": "requests"}}, {"do": "actions"}],
       "spot": {
         "goal": "Give this laptop to the next person",
-        "detail": "It’s wiped. Requests says who is waiting.",
+        "detail": "It’s wiped. The Requests page in Quillstock says who is waiting for a laptop.",
         "before": "clear",
         "done": {"owner": "Ines Calloway"},
         "solution": [
@@ -652,7 +652,7 @@
       },
       "fix-it": {
         "goal": "Oskar got an error and went to lunch. Finish the job.",
-        "detail": "He was giving this laptop to Ines Calloway.",
+        "detail": "Oskar, a colleague, was giving this laptop to Ines Calloway in Quillstock.",
         "before": "clear",
         "then": [{"do": "requests"}, {"do": "assign", "value": "QM-0417"}],
         "done": {"owner": "Ines Calloway"},
@@ -666,12 +666,12 @@
     }
   ],
   "whole": {
-    "goal": "Dana gave this laptop back. Ines needs it Monday.",
-    "detail": "Take it from here to ready for pickup."
+    "goal": "Dana gave this laptop back. Get it ready for Ines, who needs it on Monday.",
+    "detail": "Do the whole job yourself. You’re finished when Quillstock has told Ines that the laptop is ready for pickup."
   },
   "end": {
     "title": "Ready for Ines",
-    "text": "The laptop is wiped, it’s hers in Quillstock, and her name is on the lid."
+    "text": "Dana’s files are gone from the laptop, it belongs to Ines in Quillstock, and the label with her name is on the lid. Quillstock has emailed Ines that it’s ready."
   },
   "path": [
     {"do": "turn"},

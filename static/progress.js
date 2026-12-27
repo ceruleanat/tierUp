@@ -22,18 +22,26 @@ function write(kept) {
     }
 }
 
-/** One procedure's progress: its runs, marks and slips by rough edge, the last whole job, and what was finished. */
+/** One procedure's progress: its runs, marks and slips, the last whole job, what was finished, and if its lesson was seen. */
 export function progress(sop) {
-    const { runs, marks, slips, whole, cleanWhole, learned } = plain(read()[sop]);
+    const { runs, marks, slips, whole, cleanWhole, learned, taught } = plain(read()[sop]);
     return {
         runs: plain(runs), marks: plain(marks), slips: plain(slips), whole: whole?.total ? whole : null,
-        cleanWhole: Boolean(cleanWhole), learned: Boolean(learned),
+        cleanWhole: Boolean(cleanWhole), learned: Boolean(learned), taught: Boolean(taught),
     };
 }
 
 function keep(sop, changes) {
     write({ ...read(), [sop]: { ...progress(sop), ...changes } });
 }
+
+/** The lesson was played through or skipped. */
+export function keepTaught(sop) {
+    keep(sop, { taught: true });
+}
+
+/** Whether this browser has been through no procedure's lesson yet. */
+export const isNewcomer = () => !Object.values(read()).some((kept) => plain(kept).taught);
 
 /** The run saved for this starting point: {version, moves, step, done}, or null. */
 export function savedRun(sop, start) {

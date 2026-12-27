@@ -18,13 +18,14 @@ FAULTS = (ValueError, TemplateError, LookupError, TypeError, AttributeError, OSE
 
 @dataclass(frozen=True)
 class Sop:
-    """One procedure: its folder, its sop.json, and its screens ready to draw."""
+    """One procedure: its folder, its sop.json, its screens ready to draw, and its teach.json when it has a lesson."""
 
     id: str
     folder: Path
     data: dict
     screens: Environment
     version: str
+    teach: dict | None = None
 
     @property
     def steps(self):
@@ -35,20 +36,24 @@ class Sop:
         return {edge["id"]: edge for edge in self.data["edges"]}
 
 
-def load(folder):
-    folder = Path(folder)
-    source = folder / "sop.json"
+def _read(source):
     try:
-        data = json.loads(source.read_text(encoding="utf-8"))
+        return json.loads(source.read_text(encoding="utf-8"))
     except (OSError, ValueError) as error:
         raise SopError(f"{source.name}: {error}") from error
-    # Hashed as content, so new spacing or line endings never restart a learner's saved run.
+
+
+def load(folder):
+    folder = Path(folder)
+    data = _read(folder / "sop.json")
+    lesson = folder / "teach.json"
+    # Hashed as content, so new spacing, line endings or lesson words never restart a learner's saved run.
     digest = hashlib.sha256(json.dumps(data, sort_keys=True).encode())
     for screen in sorted((folder / "screens").glob("*.html")):
         digest.update(screen.read_text(encoding="utf-8").encode())
     drawn = Environment(loader=FileSystemLoader(folder / "screens"), autoescape=True, undefined=StrictUndefined,
                         trim_blocks=True, lstrip_blocks=True)
-    return Sop(folder.name, folder, data, drawn, digest.hexdigest()[:12])
+    return Sop(folder.name, folder, data, drawn, digest.hexdigest()[:12], _read(lesson) if lesson.exists() else None)
 
 
 def _folders(root):

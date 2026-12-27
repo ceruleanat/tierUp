@@ -57,9 +57,9 @@
         },
         {
           "id": "export-devices",
-          "title": "Export every device",
+          "title": "Get a file of every Chromebook",
           "do": "Press Devices, then All devices, then Export. When the link appears under Your tasks, press Download CSV.",
-          "why": "GAM needs device IDs, and your list only has serial numbers. The file has both.",
+          "why": "GAM needs device IDs, and your list only has serial numbers. The file you export has both numbers for every Chromebook.",
           "where": "computer",
           "done": {"export": "done"},
           "hint": [
@@ -76,7 +76,7 @@
           "id": "look-up-ids",
           "title": "Look up each device ID",
           "do": "On the Devices tab of your sheet, move serialNumber to the first column. Then, in B2 of the exam list, type =VLOOKUP(A2, Devices!A:C, 2, FALSE) and fill it down.",
-          "why": "VLOOKUP only searches the first column. The 2 means the second column, and FALSE means an exact match.",
+          "why": "the formula, called VLOOKUP, only searches the first column. The 2 means it brings back the second column, and FALSE means the serial number has to be exactly the same.",
           "where": "computer",
           "done": {"ids": "exact-down"},
           "hint": [
@@ -94,7 +94,7 @@
           "id": "save-carts",
           "title": "Look up each cart, and save both files",
           "do": "In C2, type the same formula with a 3 in place of the 2, and fill it down. Name the columns deviceId and orgUnitPath. Then press Save both files.",
-          "why": "after the move, the Admin console only shows Exam. Your file remembers which cart each one came from.",
+          "why": "after the move, Google Admin only shows that a Chromebook is in Exam. Your file still says which cart it came from.",
           "where": "computer",
           "done": {"homes": "down", "saved": ["good", "bad"]},
           "hint": [
@@ -118,7 +118,7 @@
           "id": "try-one",
           "title": "Move one Chromebook and test it",
           "do": "In Google Admin, under All devices, tick LF4K2901 and move it to Exam. Then restart that Chromebook.",
-          "why": "new settings only work after a restart, and it’s easier to find a problem on one than on 60.",
+          "why": "if something is wrong, it’s easier to fix on one Chromebook than on 60. New settings only work after a restart, so you restart it to see them.",
           "where": "computer",
           "done": {"tested": true},
           "hint": [
@@ -135,9 +135,9 @@
         },
         {
           "id": "move-rest",
-          "title": "Move the rest with GAM",
+          "title": "Move the other 59 Chromebooks with GAM",
           "do": "In GAM, type the command for exam.csv. Follow the pattern: the column is deviceId and the unit is /Exam. Then press Run.",
-          "why": "GAM reads the file and runs the command once for each row. The ~ tells it to take the value from that column.",
+          "why": "GAM reads the file and runs the command once for each row, so you type it once. The ~ tells GAM to use what’s in the column with that name.",
           "where": "computer",
           "done": {"gam": "moved"},
           "hint": [
@@ -149,9 +149,9 @@
         },
         {
           "id": "find-unsynced",
-          "title": "Get the last ones to sync",
+          "title": "Find the Chromebooks without the new settings",
           "do": "In the Exam unit, find the Chromebooks that haven’t synced. Turn LF4K2903 on, connect it to Wi-Fi and sign in. Go to chrome://policy, press Reload policies, and restart it. Then check Last policy sync again.",
-          "why": "a Chromebook only gets the exam settings when it syncs. Moving it isn’t enough.",
+          "why": "a Chromebook only gets the exam settings when it syncs, which means it contacts Google Admin and collects them. Moving it to Exam isn’t enough.",
           "where": "computer",
           "done": {"found": true},
           "hint": [
@@ -173,9 +173,9 @@
         },
         {
           "id": "ready-spare",
-          "title": "Get the spare ready",
+          "title": "Get the spare Chromebook ready",
           "do": "In Google Admin, under All devices, move LF4K2950 to Exam. Then connect it to Wi-Fi, sign in, go to chrome://policy and press Reload policies. Check that both exam settings arrived, then restart it.",
-          "why": "the exam settings are device settings. They come from the unit it’s in, whoever signs in.",
+          "why": "the exam settings belong to the Chromebook, not to the person using it. They come from the unit the Chromebook is in, whoever signs in.",
           "where": "computer",
           "done": {"ready": true},
           "hint": [
@@ -212,9 +212,9 @@
       "steps": [
         {
           "id": "one-early",
-          "title": "Send one back early",
+          "title": "Send one Chromebook back early",
           "do": "Read the new message. Tick LF4K2902, press Move, and send it to the cart it came from.",
-          "why": "for one Chromebook, the Admin console is quicker than a file.",
+          "why": "for a single Chromebook, moving it in Google Admin is quicker than making a file for GAM.",
           "where": "computer",
           "done": {"early": true},
           "hint": [
@@ -228,9 +228,9 @@
         },
         {
           "id": "rest-back",
-          "title": "Put the rest back",
+          "title": "Send the exam Chromebooks back to their carts",
           "do": "The exam is over. In GAM, finish the command so that each unit comes from the orgUnitPath column. Then press Run.",
-          "why": "each Chromebook goes back to its own cart, not all of them to one.",
+          "why": "each Chromebook goes back to the cart it came from. If you typed the name of one cart, all of them would go to that cart.",
           "where": "computer",
           "done": {"back": true},
           "hint": [
@@ -242,9 +242,9 @@
         },
         {
           "id": "spare-back",
-          "title": "Move the spare back",
+          "title": "Move the spare Chromebook back",
           "do": "Read the new message and move LF4K2950 back to its own unit. Then sign in on it, go to chrome://policy and press Reload policies. Restart it, and check that the exam app no longer opens.",
-          "why": "the spare isn’t in your file, so GAM left it in Exam.",
+          "why": "GAM only moves the Chromebooks in your file. The spare isn’t in the file, so it’s still in Exam.",
           "where": "computer",
           "done": {"returned": true, "home": "done"},
           "hint": [
@@ -287,11 +287,11 @@
       "step": "find-unsynced",
       "when": {"page": "unit", "seen": false},
       "prompt": "What’s left to do?",
-      "again": "Look at Last policy sync.",
+      "again": "Read the dates under Last policy sync. Are they all today?",
       "choices": [
-        {"id": "nothing", "text": "Nothing, GAM gave no error", "when": {"seen": true}},
-        {"id": "two", "text": "Check two Chromebooks that haven’t synced", "set": {"seen": true}, "tell": "Right. LF4K2903 and LF4K2931 haven’t synced since the move, so they still have their old settings."},
-        {"id": "again", "text": "Move all 60 again", "when": {"seen": true}}
+        {"id": "nothing", "text": "Nothing, because GAM gave no error", "when": {"seen": true}},
+        {"id": "two", "text": "Check the two Chromebooks with an old date", "set": {"seen": true}, "tell": "Right. LF4K2903 and LF4K2931 haven’t synced since the move, so they still have their old settings."},
+        {"id": "again", "text": "Move all 60 Chromebooks again", "when": {"seen": true}}
       ]
     },
     "still-not": {
@@ -300,9 +300,9 @@
       "prompt": "LF4K2903 has synced, but LF4K2931 still hasn’t. What do you do?",
       "again": "Look at when the exam is.",
       "choices": [
-        {"id": "wait", "text": "Wait for it to sync", "when": {"found": true}},
-        {"id": "as-it-is", "text": "Use it as it is", "when": {"found": true}},
-        {"id": "spare", "text": "Swap in a spare", "set": {"found": true}, "tell": "Right. The exam is close, so a spare takes its place."}
+        {"id": "wait", "text": "Wait until it gets the settings", "when": {"found": true}},
+        {"id": "as-it-is", "text": "Use it in the exam without the settings", "when": {"found": true}},
+        {"id": "spare", "text": "Use a spare Chromebook instead", "set": {"found": true}, "tell": "Right. The exam is tomorrow, so a spare Chromebook takes the place of LF4K2931."}
       ]
     },
     "did-it-arrive": {
@@ -311,8 +311,8 @@
       "prompt": "Did the exam settings arrive?",
       "again": "Compare the list with the setup guide: QuizLantern, and Do not erase all local user data.",
       "choices": [
-        {"id": "yes", "text": "Yes, both of them are there", "set": {"spare": "read"}, "tell": "Right. Now restart it, so the settings take effect."},
-        {"id": "no", "text": "No, it has its old settings", "when": {"ready": true}}
+        {"id": "yes", "text": "Yes, it has both exam settings", "set": {"spare": "read"}, "tell": "Right. The spare has both exam settings. Now restart it, so it starts using them."},
+        {"id": "no", "text": "No, it still has its old settings", "when": {"ready": true}}
       ]
     },
     "where-spare": {
@@ -372,13 +372,13 @@
     },
     "download": {
       "label": "Download CSV",
-      "cases": [{"set": {"export": "done"}, "tell": "The file is open in your sheet, on the Devices tab. The real file has more columns than this one, so count them when you do this at work."}]
+      "cases": [{"set": {"export": "done"}, "tell": "The file is in your spreadsheet now, on a page called Devices. A real file has more columns than this one. So at work, count which column the number you need is in."}]
     },
     "devices-tab": {"label": "Devices", "cases": [{"set": {"page": "sheet-devices"}}]},
     "list-tab": {"label": "Exam list", "cases": [{"set": {"page": "sheet"}}]},
     "move-column": {
       "label": "Move serialNumber first",
-      "cases": [{"set": {"first": true, "ids": "none"}, "tell": "In Google Sheets, you drag the column to its new place."}]
+      "cases": [{"set": {"first": true, "ids": "none"}, "tell": "The serial numbers are in column A now. In the real Google Sheets there’s no button for this: you drag the column to its new place with the mouse."}]
     },
     "look-up-id": {
       "label": "Formula for B2",
@@ -387,7 +387,7 @@
         {
           "when": {"first": false, "$value": ["=vlookup(a2, devices!a:c, 2, false)", "=vlookup(a2,devices!a:c,2,false)", "=vlookup(a2, devices!$a:$c, 2, false)", "=vlookup(a2,devices!$a:$c,2,false)", "=vlookup(a2, devices!a:c, 2, 0)", "=vlookup(a2,devices!a:c,2,0)", "=vlookup(a2, devices!a:c, 2)", "=vlookup(a2,devices!a:c,2)", "=vlookup(a2, devices!$a:$c, 2)", "=vlookup(a2,devices!$a:$c,2)", "=vlookup(a2, devices!a:c, 2, true)", "=vlookup(a2,devices!a:c,2,true)"]},
           "set": {"ids": "na"},
-          "tell": "#N/A means that nothing was found. The serial numbers aren’t in the first column of the Devices tab yet."
+          "tell": "#N/A means that the formula found nothing. It only searches the first column, and the serial numbers aren’t in the first column of the Devices page yet."
         },
         {
           "when": {"$value": ["=vlookup(a2, devices!a:c, 2, false)", "=vlookup(a2,devices!a:c,2,false)", "=vlookup(a2, devices!$a:$c, 2, false)", "=vlookup(a2,devices!$a:$c,2,false)", "=vlookup(a2, devices!a:c, 2, 0)", "=vlookup(a2,devices!a:c,2,0)"]},
@@ -397,13 +397,13 @@
           "when": {"$value": ["=vlookup(a2, devices!a:c, 2)", "=vlookup(a2,devices!a:c,2)", "=vlookup(a2, devices!$a:$c, 2)", "=vlookup(a2,devices!$a:$c,2)", "=vlookup(a2, devices!a:c, 2, true)", "=vlookup(a2,devices!a:c,2,true)"]},
           "set": {"ids": "loose"}
         },
-        {"tell": "Check the formula. It looks for A2 in columns A to C of the Devices tab, and brings back column 2."}
+        {"tell": "That formula isn’t right yet. Check every letter, comma and bracket. It looks for A2 in columns A to C of the Devices page, and brings back column 2."}
       ]
     },
     "fill-ids": {
       "label": "Fill down",
       "cases": [
-        {"when": {"ids": "exact"}, "set": {"ids": "exact-down"}, "tell": "All 60 have their device ID."},
+        {"when": {"ids": "exact"}, "set": {"ids": "exact-down"}, "tell": "All 60 Chromebooks in your list have their device ID now."},
         {"set": {"ids": "loose-down"}, "slip": "no-false"}
       ]
     },
@@ -417,12 +417,12 @@
         },
         {
           "when": {"$value": ["=vlookup(a2, devices!a:c, 3)", "=vlookup(a2,devices!a:c,3)"]},
-          "tell": "This one needs FALSE at the end too, so it only takes an exact match."
+          "tell": "This formula needs FALSE at the end too, so it only accepts exactly the same serial number."
         },
-        {"tell": "Check the formula. It’s the same as the one for the device ID, but it brings back column 3."}
+        {"tell": "That formula isn’t right yet. It’s the same as the formula for the device ID, but it brings back column 3 where the other brings back column 2."}
       ]
     },
-    "fill-carts": {"label": "Fill down", "cases": [{"set": {"homes": "down"}, "tell": "Now you know which cart each one came from."}]},
+    "fill-carts": {"label": "Fill down", "cases": [{"set": {"homes": "down"}, "tell": "Your list says which cart each of the 60 Chromebooks came from."}]},
     "name-id": {
       "label": "Name of column B",
       "takes": "text",
@@ -443,7 +443,7 @@
       "label": "Save both files",
       "cases": [
         {"when": {"head_cart": false}, "tell": "Not yet. Column C still needs its new name, orgUnitPath."},
-        {"when": {"head_id": true}, "set": {"saved": "good"}, "tell": "Saved. exam.csv has the device IDs, and carts.csv has each one’s cart as well."},
+        {"when": {"head_id": true}, "set": {"saved": "good"}, "tell": "Both files are saved. exam.csv has the device IDs. carts.csv has the device IDs, and the cart each Chromebook came from."},
         {"set": {"saved": "bad"}, "tell": "Both files are saved."}
       ]
     },
@@ -459,8 +459,8 @@
         {"when": {"picked": "LF4K2950", "swapped": false}, "set": {"popup": "move"}},
         {"when": {"picked": "LF4K2950", "early": true, "returned": false}, "set": {"popup": "move"}},
         {"when": {"picked": "LF4K2902", "ready": true, "early": false}, "set": {"popup": "move"}},
-        {"when": {"homes": ["none", "exact"]}, "tell": "Not yet. First finish your list, so you know which cart each one came from."},
-        {"tell": "That one stays where it is for now."}
+        {"when": {"homes": ["none", "exact"]}, "tell": "Not yet. First finish your list, so you know which cart each Chromebook came from."},
+        {"tell": "The Chromebook you ticked stays where it is for now."}
       ]
     },
     "to": {
@@ -474,7 +474,7 @@
       "cases": [
         {"when": {"picked": "LF4K2901", "to": "Exam"}, "set": {"popup": "", "to": "Choose a unit", "picked": "none", "one": "exam"}, "tell": "LF4K2901 is in Exam. It gets the settings when it restarts."},
         {"when": {"picked": "LF4K2902", "to": "Art cart"}, "set": {"popup": "", "to": "Choose a unit", "picked": "none", "early": true}, "tell": "LF4K2902 is back in the Art cart."},
-        {"when": {"picked": "LF4K2950", "swapped": false, "to": "Exam"}, "set": {"popup": "", "to": "Choose a unit", "picked": "none", "swapped": true}, "tell": "LF4K2950 is in Exam. Now it has to get the settings."},
+        {"when": {"picked": "LF4K2950", "swapped": false, "to": "Exam"}, "set": {"popup": "", "to": "Choose a unit", "picked": "none", "swapped": true}, "tell": "LF4K2950 is in Exam. Now it has to collect the exam settings."},
         {"when": {"picked": "LF4K2950", "swapped": true, "to": "Spares"}, "set": {"popup": "", "to": "Choose a unit", "picked": "none", "returned": true}, "tell": "LF4K2950 is back in Spares."},
         {"when": {"to": "Choose a unit"}, "tell": "Choose a unit first."},
         {"when": {"picked": "LF4K2950", "swapped": true}, "tell": "Not there. LF4K2950 came from Spares."},
@@ -503,7 +503,7 @@
     },
     "reload-policies": {
       "label": "Reload policies",
-      "cases": [{"set": {"fix": "reloaded"}, "tell": "The policies are reloaded. Now restart it."}]
+      "cases": [{"set": {"fix": "reloaded"}, "tell": "LF4K2903 has its newest policies now. The next thing is to restart it."}]
     },
     "restart-unsynced": {
       "label": "Restart",
@@ -528,15 +528,15 @@
       "label": "Reload policies",
       "cases": [
         {"when": {"back": true, "returned": false}, "set": {"home": "exam"}, "tell": "The policies are reloaded, but they’re still the ones for Exam. Move it back to Spares first."},
-        {"when": {"back": true}, "set": {"home": "reloaded"}, "tell": "The policies are reloaded, and the exam settings are gone. Now restart it."},
+        {"when": {"back": true}, "set": {"home": "reloaded"}, "tell": "The policies are reloaded, and the exam settings are gone. Now restart the spare."},
         {"when": {"swapped": false}, "set": {"spare": "spares"}, "tell": "The policies are reloaded, but they’re still the ones for Spares. Move it to Exam first."},
-        {"set": {"spare": "exam"}, "tell": "The policies are reloaded. Now read what it has."}
+        {"set": {"spare": "exam"}, "tell": "The spare has its newest policies now. Read them in the table."}
       ]
     },
     "spare-restart": {
       "label": "Restart",
       "cases": [
-        {"when": {"back": true, "home": "reloaded"}, "set": {"home": "restarted"}, "tell": "It has restarted. Check what opened."},
+        {"when": {"back": true, "home": "reloaded"}, "set": {"home": "restarted"}, "tell": "The spare has restarted. Check whether the exam app opened."},
         {"when": {"back": true, "returned": false}, "tell": "Not yet. It still has the settings for Exam. Move it back to Spares first."},
         {"when": {"back": true}, "tell": "Not yet. Press Reload policies first."},
         {"when": {"spare": "read"}, "set": {"spare": "done", "ready": true}, "tell": "The exam app opened. The spare can go to the gym now."},
@@ -560,7 +560,7 @@
           "when": {"$value": ["gam csv exam.csv gam update cros \"~deviceid\" ou \"/exam\"", "gam csv exam.csv gam update cros “~deviceid” ou “/exam”"]},
           "set": {"gam": "moved"}
         },
-        {"tell": "That doesn’t match the pattern. Check each word, the quotation marks, the ~ and the /."}
+        {"tell": "GAM can’t read that command. Compare it with the pattern above the box: each word, the quotation marks, the ~ and the /."}
       ]
     },
     "gam-back": {
@@ -568,7 +568,7 @@
       "takes": "text",
       "cases": [
         {"when": {"$value": ["\"~orgunitpath\"", "“~orgunitpath”"]}, "set": {"back": true}},
-        {"when": {"$value": ["\"/carts/library\"", "\"/carts/science\"", "\"/carts/art\""]}, "tell": "That would send all of them to one cart. Each row of the file has its own, under orgUnitPath."},
+        {"when": {"$value": ["\"/carts/library\"", "\"/carts/science\"", "\"/carts/art\""]}, "tell": "That would send every Chromebook to one cart. The file has the right cart for each Chromebook, in the column called orgUnitPath."},
         {"tell": "Write it like \"~deviceId\", with the other column’s name: the quotation marks, the ~ and orgUnitPath."}
       ]
     }
@@ -588,7 +588,7 @@
       "from": "Mistake: FALSE left off the VLOOKUP, which can match the wrong Chromebook.",
       "did": "you left FALSE off the end of the formula",
       "turn": "Put FALSE in the formula",
-      "tell": "Without FALSE, the sheet takes an approximate match. LF4K2902 now has the device ID of a Chromebook that isn’t on your list.",
+      "tell": "Without FALSE, the formula also accepts a serial number that’s only close to the right one. So LF4K2902 now has the device ID of a different Chromebook, one that isn’t on your list.",
       "fix": "In B2, type =VLOOKUP(A2, Devices!A:C, 2, FALSE), then press Fill down again.",
       "fixed": {"ids": "exact-down"},
       "recover": [
@@ -599,7 +599,7 @@
       ],
       "spot": {
         "goal": "Find the device ID for all 60 serial numbers",
-        "detail": "The device list is downloaded, and it’s on the Devices tab of your sheet. The formula for a lookup is =VLOOKUP(search_key, range, index, [is_sorted]).",
+        "detail": "The list of every Chromebook is downloaded, and it’s on the Devices page of your spreadsheet. The formula for a lookup is =VLOOKUP(search_key, range, index, [is_sorted]).",
         "before": "look-up-ids",
         "done": {"ids": "exact-down"},
         "solution": [
@@ -629,7 +629,7 @@
       "from": "Mistake: a column name that doesn't match the GAM command.",
       "did": "you left the first column called Device ID",
       "turn": "Make the column name match",
-      "tell": "The command asks for a column called deviceId, and in your file it’s called Device ID. They have to match, so nothing moved.",
+      "tell": "The command looks for a column called deviceId. In your file, that column is called Device ID, with a space. The two names have to be exactly the same, so GAM didn’t move any Chromebooks.",
       "fix": "In the exam list, name column B deviceId and save both files. Then run the command again.",
       "fixed": {"saved": "good"},
       "recover": [
@@ -639,7 +639,7 @@
         {"do": "sheets"}
       ],
       "spot": {
-        "goal": "Save the files, and move the other 59 with GAM",
+        "goal": "Save the files, and move the other 59 Chromebooks with GAM",
         "detail": "One Chromebook is moved and tested. The sheet has every device ID and cart, but the columns still have their old names.",
         "before": "save-carts",
         "then": [
@@ -656,7 +656,7 @@
         "slipped": "GAM looks for a column with exactly the name in the command, so check the first line of the file."
       },
       "fix-it": {
-        "goal": "GAM gave an error and nothing moved. Get the other 59 into Exam.",
+        "goal": "GAM gave an error, and no Chromebooks moved. Get the other 59 Chromebooks into Exam.",
         "detail": "Somebody else saved the files and ran the command. The device IDs in the list are right.",
         "before": "save-carts",
         "then": [
@@ -743,11 +743,11 @@
     {"do": "is-it-gone", "value": "no"}
   ],
   "whole": {
-    "goal": "Get 60 cart Chromebooks ready for the exam, then put every one back where it came from.",
-    "detail": "Check the app’s settings, make your list, and test one before you move the rest. Read the messages as they come in."
+    "goal": "Get 60 Chromebooks from the carts ready for the exam, then put every one back in its own cart.",
+    "detail": "Check the settings for the exam app. Finish your list of the 60 Chromebooks. Move and test one Chromebook before you move the other 59. The message at the top changes as the job goes on, so keep reading it."
   },
   "end": {
     "title": "Every Chromebook is back where it came from",
-    "text": "The 60 went back to their own carts, because your file remembered which cart each one came from. The spare wasn’t in that file, so you moved it back to Spares yourself, and its exam app no longer opens."
+    "text": "The 60 exam Chromebooks went back to their own carts, because your file said which cart each Chromebook came from. The spare Chromebook wasn’t in that file, so you moved it back to Spares yourself, and the exam app no longer opens on it."
   }
 }
