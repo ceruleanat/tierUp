@@ -114,7 +114,10 @@ html { scroll-padding-bottom: var(--sheet, 0); }
 .coached .tag .term { color: var(--ink-accent); }
 .coached .tag button:not(.term) { padding: 8px 14px; border-color: var(--edge); }
 .coached .tag button:not(.term):hover { background: var(--paper-over); }
-.coached .tag button.link { padding: 8px 6px; border-color: transparent; }
+/* Narrow enough that all four of the coach's buttons stay on one line. */
+.coached:not(.ended) #tag > .actions { gap: 6px; }
+.coached:not(.ended) #tag > .actions button { padding: 8px 9px; }
+.coached:not(.ended) #tag > .actions button.link, .coached .tag button.link { padding: 8px 4px; border-color: transparent; }
 .coached .picks button:not(.term) { flex: 1 1 auto; border: 2px solid var(--ink-accent); }
 .coached .picks button.wrong { border: 2px dashed var(--edge); color: var(--ink-soft); }
 .coached .tag :focus-visible { outline-color: var(--ink-accent); }

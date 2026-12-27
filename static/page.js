@@ -2,6 +2,7 @@
 export const byId = (id) => document.getElementById(id);
 export const FIELDS = 'button, input, select';
 export const DIALOG = '[role=dialog]';
+export const POPUP = `${DIALOG}, [role=menu]`;
 
 export function el(tag, props = {}, ...children) {
     const node = document.createElement(tag);
@@ -25,6 +26,17 @@ export function goTo(...parts) {
 export function say(text) {
     byId('say').textContent = '';
     setTimeout(() => { byId('say').textContent = text; }, 50);
+}
+
+/** Tab goes round inside a dialog, and the arrow keys walk a menu. */
+export function walk(event) {
+    const popup = event.target.closest(POPUP);
+    if (!popup) return;
+    const steps = popup.matches('[role=menu]') ? { ArrowDown: 1, ArrowUp: -1 } : { Tab: event.shiftKey ? -1 : 1 };
+    if (!(event.key in steps)) return;
+    const all = [...popup.querySelectorAll(FIELDS)].filter((each) => !each.disabled);
+    event.preventDefault();
+    all[(all.indexOf(event.target) + steps[event.key] + all.length) % all.length].focus();
 }
 
 // The rest of a double click, or a held Enter key, would press whatever the first press brought there.

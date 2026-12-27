@@ -99,6 +99,13 @@ def test_a_guided_slip_is_what_to_practice(run, page):
     run()("take-red", "pour", "soil=droop")
     page.click("#leave")
     expect(page.locator("#course")).to_contain_text("Last slip: you poured from the red can.")
+    expect(page.locator("#course button.main")).to_have_text("Continue at step 1")
+    page.evaluate("""() => {
+        const kept = JSON.parse(localStorage.getItem('dry-run'));
+        kept.tiny_sop.runs = {};
+        localStorage.setItem('dry-run', JSON.stringify(kept));
+    }""")
+    page.reload()
     expect(page.locator("#course button.main")).to_have_id("spot-two-cans")
     expect(page.get_by_role("img", name="Not mastered")).to_be_visible()
 

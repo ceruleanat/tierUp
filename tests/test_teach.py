@@ -161,7 +161,7 @@ def test_a_card_waits_until_it_is_tried_and_can_be_skipped(lesson, page):
     page.keyboard.press("h")
     page.click("#skip")
     kept = page.evaluate("JSON.parse(localStorage.getItem('dry-run'))")
-    assert kept["blocked-ai"]["runs"] == {}, "a key pressed in the lesson played a move"
+    assert kept["blocked-ai"]["runs"]["guided"]["moves"] == [], "a key pressed in the lesson played a move"
 
 
 @pytest.mark.parametrize("name", TAUGHT)
@@ -177,11 +177,9 @@ def test_saved_progress_never_skips_basics_not_seen_yet(page, site, name, versio
     page.click("#skip")
     expect(page.locator("#tag")).to_contain_text(left_at)
     page.reload()
-    if version:
-        expect(page.locator("#next")).to_have_text("Show me the basics")
-    else:
-        expect(page.locator("#hint")).to_be_visible()
-        expect(page.locator("#lesson")).to_be_hidden()
+    expect(page.locator("#hint")).to_be_visible()
+    expect(page.locator("#lesson")).to_be_hidden()
+    expect(page.locator("#tag")).to_contain_text(left_at)
 
 
 @pytest.mark.parametrize("first, second", list(zip(TAUGHT, TAUGHT[1:] + TAUGHT[:1])))

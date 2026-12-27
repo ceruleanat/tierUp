@@ -102,24 +102,30 @@ export function practiceNext(sop, kept = progress(sop.id)) {
     return kept.cleanWhole ? null : { start: 'whole', edge: null };
 }
 
-/** Where the guided run stands: its step, whether the procedure changed under it, and whether it was ever finished. */
+/** A share of a job as a ring shows it: anything begun starts at a tenth, since a thinner slice can't be seen. */
+const inRing = (share) => 0.1 + 0.9 * share;
+
+/** Where the guided run stands: if one is under way, its step, how full its ring is, if the procedure changed, if it was ever finished. */
 export function guidedRun(sop) {
     const saved = savedRun(sop.id, 'guided');
     const changed = Boolean(saved) && saved.version !== sop.version;
-    const going = saved && !changed && !saved.done && saved.moves.length > 0;
-    return { step: going ? saved.step : 1, changed, learned: progress(sop.id).learned };
+    const going = Boolean(saved) && !changed && !saved.done;
+    const { learned } = progress(sop.id);
+    // The lesson before the first step counts as a step of its own.
+    const share = learned ? 1 : going ? saved.step / (sop.steps + 1) : 0;
+    return { going, step: going ? saved.step : 1, share, filled: share && inRing(share), changed, learned };
 }
 
-/** How far along the learner is: the guided steps, two rounds for each skill, then one clean whole job. */
+/** How far along the learner is: half of it the guided run, half the two rounds for each skill and one clean whole job. */
 export function standing(sop) {
     const kept = progress(sop.id);
-    const { step, learned } = guidedRun(sop);
+    const { share } = guidedRun(sop);
     const left = sop.edges.filter(({ id }) => !isMastered(kept, id)).length;
     if (!practiceNext(sop, kept)) return { status: 'Mastered', percent: 100, left };
     const kinds = Object.keys(ROUNDS);
     const rounds = sop.edges.flatMap(({ id }) => kinds.filter((kind) => kept.marks[id]?.[kind] === true)).length;
-    const done = (learned ? 1 : (step - 1) / sop.steps) + rounds + (kept.cleanWhole ? 1 : 0);
-    const percent = Math.min(99, Math.ceil((done / (sop.edges.length * kinds.length + 2)) * 100));
-    const tried = percent > 0 || kept.whole || Object.keys(kept.marks).length > 0;
-    return { status: tried ? 'In progress' : NOT_STARTED, percent, left };
+    const practiced = (rounds + (kept.cleanWhole ? 1 : 0)) / (sop.edges.length * kinds.length + 1);
+    const tried = share || practiced || kept.whole || Object.keys(kept.marks).length > 0;
+    if (!tried) return { status: NOT_STARTED, percent: 0, left };
+    return { status: 'In progress', percent: Math.min(99, Math.ceil(inRing((share + practiced) / 2) * 100)), left };
 }

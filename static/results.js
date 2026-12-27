@@ -28,7 +28,7 @@ function standing(kept, edge) {
 /** The one start to point at: the guide until it is finished or skipped, then what to practice, else null. */
 function nextStart(sop, kept) {
     const skipped = kept.whole || Object.keys({ ...kept.marks, ...kept.slips }).length > 0;
-    if (!kept.learned && (guidedRun(sop).step > 1 || !skipped)) return 'guided';
+    if (!kept.learned && (guidedRun(sop).going || !skipped)) return 'guided';
     return practiceNext(sop, kept)?.start ?? null;
 }
 
@@ -38,10 +38,8 @@ function drawPart(id, ring, name, note, ...buttons) {
 }
 
 function drawGuide(sop, kept, next) {
-    const { step, changed } = guidedRun(sop);
-    const going = step > 1;
+    const { going, step, filled, changed } = guidedRun(sop);
     const about = { 'aria-describedby': 'part-guided' };
-    const filled = kept.learned ? 1 : (step - 1) / sop.steps;
     return drawPart('guided', drawRing(filled, kept.learned ? 'Finished' : going ? `At step ${step} of ${sop.steps}` : NOT_STARTED),
         'Guided mode', changed ? CHANGED : null,
         going ? press('Start over', () => begin(sop, 'guided', true), { class: 'link', ...about }) : null,

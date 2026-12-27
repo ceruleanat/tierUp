@@ -54,13 +54,22 @@ export function drawPath(view, learning) {
 
 const press = (text, onclick, props = {}) => el('button', { type: 'button', onclick, ...props }, text);
 
+const helpLink = (href, text) => el('a', { href, target: '_blank', rel: 'noopener' }, text);
+
+/** The step's help page, or, where a step was only checked against pages, a note saying so with each of them. */
+export function drawPages({ link, checked }) {
+    if (!checked) return link ? el('p', {}, helpLink(link, 'Read the help page')) : null;
+    const pages = checked.pages.flatMap((page, at) => [at ? ' · ' : '', helpLink(page.link, page.name)]);
+    return el('p', { class: 'soft', id: 'checked' }, `${checked.note}: `, ...pages);
+}
+
 /** The coach's card. `move` is the press just made, or null when a run is only being looked at again. */
-export function drawCoach(view, { play, learn, move, wrong, slip, hand, pages }) {
+export function drawCoach(view, { play, back, learn, move, wrong, slip, hand }) {
     const { coach: says, step, ask } = view;
     const note = move && says.note;
     const mood = note?.good ? 'happy' : note || slip ? 'thinking' : 'neutral';
     const means = meansBox('means');
-    const why = el('div', { id: 'why', class: 'why', hidden: true }, el('p', {}, `Why: ${step.why}`), pages);
+    const why = el('div', { id: 'why', class: 'why', hidden: true }, el('p', {}, `Why: ${step.why}`), drawPages(step));
     const asksWhy = press('Why?', () => {
         why.hidden = !why.hidden;
         asksWhy.setAttribute('aria-expanded', String(!why.hidden));
@@ -80,7 +89,7 @@ export function drawCoach(view, { play, learn, move, wrong, slip, hand, pages })
         ask ? el('div', { id: 'ask', class: 'picks', role: 'group', 'aria-labelledby': 'tag-title' }, ...ask.choices.map((each) => press(each.text,
             () => play({ do: ask.id, value: each.id }), { id: `answer-${each.id}`, class: each.id === wrong ? 'wrong' : null }))) : null,
         why,
-        el('div', { class: 'actions' }, press('Show me where', () => play({ do: 'hint' }), { id: 'hint' }), slip ? null : asksWhy,
+        el('div', { class: 'actions' }, press('Back', back, { id: 'back' }), press('Show me where', () => play({ do: 'hint' }), { id: 'hint' }), slip ? null : asksWhy,
             press('Basics', learn, { id: 'learn-again', class: 'link', 'aria-label': 'Go over the Basics again' })),
     ].filter(Boolean);
 }

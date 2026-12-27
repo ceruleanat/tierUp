@@ -233,6 +233,20 @@ def _end(run, slips):
             "title": ends["title"], "text": ends["text"]}
 
 
+def _state(run):
+    return dict(run.facts), [(slip["edge"], slip["fixed"], slip.get("told")) for slip in run.slips]
+
+
+def _back(run, states):
+    """How many moves to keep to see the job as it was before it last changed, or None when it never did."""
+    if run.mode != GUIDED or run.done():
+        return None
+    keep = next((at for at in reversed(range(len(states))) if states[at] != states[-1]), None)
+    while keep and states[keep - 1] == states[keep]:
+        keep -= 1
+    return keep
+
+
 def view_after(sop, start, moves):
     """Everything the page draws, after replaying `moves` from `start`."""
     if sop.data["questions"]:
@@ -241,9 +255,11 @@ def view_after(sop, start, moves):
         raise RunError(NOT_UNDERSTOOD)
     run = Run(sop, start)
     before = move = None
+    states = [_state(run)]
     for move in moves:
         before = run.copy()
         run.play(move)
+        states.append(_state(run))
     slips = [{"edge": slip["edge"], "name": sop.edges[slip["edge"]]["name"], "did": sop.edges[slip["edge"]]["did"],
               "step": slip["step"], "fixed": slip["fixed"]} for slip in run.slips if not slip["theirs"]]
     return {
@@ -262,6 +278,7 @@ def view_after(sop, start, moves):
         "slips": slips,
         "hint": run.hint and {**run.hint, "label": _label(run, run.hint["do"])},
         "hints": run.hints,
+        "back": _back(run, states),
         "done": run.done(),
         "end": _end(run, slips),
         "lesson": show_lesson(run),

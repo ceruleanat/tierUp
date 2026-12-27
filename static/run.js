@@ -1,16 +1,15 @@
 // static/run.js
 import { drawHand, moveArrivals, standing } from './bench.js';
 import { costOf, drawEnd, headOf } from './challenge.js';
-import { burst, clear, drawCoach, drawPath, follow, isAway, letGo, settle, spoken } from './coach.js';
+import { burst, clear, drawCoach, drawPages, drawPath,follow, isAway, letGo, settle, spoken } from './coach.js';
 import { drawLesson } from './lesson.js';
-import { byId, DIALOG, el, FIELDS, goTo, say } from './page.js';
+import { byId, DIALOG, el, FIELDS, goTo, POPUP, say, walk } from './page.js';
 import { dropRun, keepTaught, progress, record, savedRun, saveRun } from './progress.js';
 
 export const CHANGED = 'This job changed since your last run. Start from step 1.';
 const NO_ANSWER = 'That didn’t go through. Press the button again.';
 const NOT_LOADED = 'Tier Up’s server isn’t answering.';
 const ANSWER_WAIT = 10000;
-const POPUP = `${DIALOG}, [role=menu]`;
 const phone = window.matchMedia('(max-width: 900px)');
 
 // The run on the page: its procedure, its moves, the server's last view, and what is in front.
@@ -74,7 +73,7 @@ export async function openRun(sop, start, note = '', teach = true) {
     } else {
         mine.moves = moves;
         accept(mine, view, null);
-        const starting = teach && !moves.length;
+        const starting = teach && !saved;
         if (view.lesson && !view.done && (starting || !progress(sop.id).taught)) openLesson();
     }
 }
@@ -90,8 +89,12 @@ function startOver() {
     openRun(run.sop, run.start, '', false);
 }
 
-/** Shows the lesson, before a job's first press or in the middle of it, and then the work again. */
-function openLesson() {
+function keepRun({ sop, start, moves, view }) {
+    saveRun(sop.id, start, { version: view.sop.version, moves, step: view.step?.number ?? null, done: view.done });
+}
+
+/** Shows the lesson from this card on, before a job's first press or in the middle of it, and then the work again. */
+function openLesson(at = 0) {
     const mine = run;
     const turn = (learning) => {
         if (mine !== run) return;
@@ -104,10 +107,11 @@ function openLesson() {
         settle(mine.near);
         if (learning) return;
         keepTaught(mine.sop.id);
+        keepRun(mine);
         clear();
         say(spoken(mine.view, false));
     };
-    drawLesson(mine.view.lesson, { finish: () => turn(false), back: mine.moves.length > 0 });
+    drawLesson(mine.view.lesson, { finish: () => turn(false), back: mine.moves.length > 0 }, at);
     turn(true);
 }
 
@@ -118,11 +122,7 @@ function accept(mine, view, move) {
         return;
     }
     mine.view = view;
-    if (mine.moves.length) {
-        saveRun(mine.sop.id, mine.start, {
-            version: view.sop.version, moves: mine.moves, step: view.step?.number ?? null, done: view.done,
-        });
-    }
+    if (before || mine.moves.length) keepRun(mine);
     if (move) record(mine.sop.id, before, view);
     draw(mine, before, move);
 }
@@ -132,6 +132,34 @@ function putBack(control) {
     if (control?.tagName === 'SELECT') for (const each of control.options) each.selected = each.defaultSelected;
 }
 
+/** What the job looks like after these moves, or null when no answer came or the run is no longer this one. */
+async function reach(mine, moves) {
+    mine.busy = true;
+    const { view, error, refused } = await send(mine, moves);
+    if (mine !== run) return null;
+    if (refused) {
+        // The press may be at fault, or the job may have been edited under the run: its own moves tell which.
+        const again = await send(mine, mine.moves);
+        if (mine !== run) return null;
+        if (again.refused || (again.view && again.view.sop.version !== mine.view.sop.version)) {
+            restartChanged(mine);
+            return null;
+        }
+    }
+    mine.busy = false;
+    if (view) return view;
+    mine.note = error;
+    drawNote();
+    byId('note').scrollIntoView({ block: 'nearest' });
+    say(error);
+    return null;
+}
+
+function standBy(mine, control) {
+    const box = control.getBoundingClientRect();
+    mine.near = { x: box.right + window.scrollX, y: box.top + window.scrollY };
+}
+
 /** Plays one move. While one is on its way, or once the job is done, a press does nothing. */
 async function play(move, control) {
     const mine = run;
@@ -139,36 +167,42 @@ async function play(move, control) {
         putBack(control);
         return;
     }
-    mine.busy = true;
-    if (control && byId('work').contains(control)) {
-        const box = control.getBoundingClientRect();
-        mine.near = { x: box.right + window.scrollX, y: box.top + window.scrollY };
-    }
+    if (control && byId('work').contains(control)) standBy(mine, control);
     const moves = [...mine.moves, move];
-    const { view, error, refused } = await send(mine, moves);
-    if (mine !== run) return;
-    if (refused) {
-        // The press may be at fault, or the job may have been edited under the run: its own moves tell which.
-        const again = await send(mine, mine.moves);
-        if (mine !== run) return;
-        if (again.refused || (again.view && again.view.sop.version !== mine.view.sop.version)) {
-            restartChanged(mine);
-            return;
-        }
-    }
-    mine.busy = false;
-    if (view) {
-        mine.moves = moves;
-        mine.note = (!view.coach?.note && view.tell) || '';
-        mine.wrong = view.ask?.again ? move.value : null;
-        accept(mine, view, move);
+    const view = await reach(mine, moves);
+    if (!view) {
+        putBack(control);
         return;
     }
-    putBack(control);
-    mine.note = error;
-    drawNote();
-    byId('note').scrollIntoView({ block: 'nearest' });
-    say(error);
+    mine.moves = moves;
+    mine.note = (!view.coach?.note && view.tell) || '';
+    mine.wrong = view.ask?.again ? move.value : null;
+    accept(mine, view, move);
+}
+
+/** Takes the job back to before it last changed, beside what was pressed then; from its start, to the lesson's last card. */
+async function goBack() {
+    const mine = run;
+    if (mine.busy) return;
+    const { back, lesson } = mine.view;
+    if (back == null) {
+        openLesson(lesson.length - 1);
+        return;
+    }
+    const undone = mine.moves[back].do;
+    const moves = mine.moves.slice(0, back);
+    const view = await reach(mine, moves);
+    if (!view) return;
+    Object.assign(mine, { moves, note: '', wrong: null });
+    accept(mine, view, null);
+    if (mine !== run) return;
+    // A popup that opens again would take the keyboard, and Back is often pressed more than once.
+    byId('back').focus({ preventScroll: true });
+    if (!screenWith(mine, undone)) return;
+    bring(mine, screenWith(mine, undone).id);
+    standBy(mine, controls(undone).find(shown));
+    settle(mine.near);
+    follow(undone);
 }
 
 /** Brings what was just said, and then the control a hint names, onto the screen. */
@@ -224,15 +258,6 @@ function drawSlip(slip) {
         slip.fix ? el('p', {}, el('strong', {}, 'To put it right: '), slip.fix) : null);
 }
 
-const helpLink = (href, text) => el('a', { href, target: '_blank', rel: 'noopener' }, text);
-
-/** The step's help page, or, where a step was only checked against pages, a note saying so with each of them. */
-function drawPages({ link, checked }) {
-    if (!checked) return link ? el('p', {}, helpLink(link, 'Read the help page')) : null;
-    const pages = checked.pages.flatMap((page, at) => [at ? ' · ' : '', helpLink(page.link, page.name)]);
-    return el('p', { class: 'soft', id: 'checked' }, `${checked.note}: `, ...pages);
-}
-
 /** Guided, the tag is the step in hand. In a challenge it is only the goal, or what to turn to after a slip. */
 function drawTag(mine, move) {
     const { view } = mine;
@@ -243,7 +268,7 @@ function drawTag(mine, move) {
     }
     if (view.coach) {
         byId('tag').replaceChildren(...drawCoach(view, {
-            play, move, learn: openLesson, wrong: mine.wrong, slip: slip && drawSlip(slip), hand: drawHand(byId('benches')), pages: drawPages(step),
+            play, move, back: goBack, learn: () => openLesson(), wrong: mine.wrong, slip: slip && drawSlip(slip), hand: drawHand(byId('benches')),
         }));
         return;
     }
@@ -263,6 +288,7 @@ function drawTag(mine, move) {
 }
 
 const panelOf = (id) => byId(`panel-${id}`);
+const screenWith = (mine, name) => mine.view.screens.find(({ id }) => panelOf(id).querySelector(`[data-do="${name}"]`));
 
 /** A popup covers its own screen: everything beside it there stops working until it is answered. */
 function cover(panel) {
@@ -407,7 +433,7 @@ function draw(mine, before, move) {
     if (picked) mine.taken = move?.do;
     mine.holding = holding;
     const moved = view.step && view.step.number !== before?.step?.number;
-    const pointed = view.hint && view.screens.find(({ id }) => panelOf(id).querySelector(`[data-do="${view.hint.do}"]`));
+    const pointed = view.hint && screenWith(mine, view.hint.do);
     if (pointed) bring(mine, pointed.id);
     else if (moved) bring(mine, view.step.where);
     else bring(mine, mine.tab ?? view.screens[0].id);
@@ -443,17 +469,6 @@ work.addEventListener('submit', (event) => {
 work.addEventListener('change', (event) => {
     if (event.target.matches('select[data-do]')) play({ do: event.target.dataset.do, value: event.target.value }, event.target);
 });
-
-/** Tab goes round inside a dialog, and the arrow keys walk a menu. */
-function walk(event) {
-    const popup = event.target.closest(POPUP);
-    if (!popup) return;
-    const steps = popup.matches('[role=menu]') ? { ArrowDown: 1, ArrowUp: -1 } : { Tab: event.shiftKey ? -1 : 1 };
-    if (!(event.key in steps)) return;
-    const all = [...popup.querySelectorAll(FIELDS)].filter((each) => !each.disabled);
-    event.preventDefault();
-    all[(all.indexOf(event.target) + steps[event.key] + all.length) % all.length].focus();
-}
 
 document.addEventListener('keydown', (event) => {
     if (!run?.view || run.learning || event.altKey || event.ctrlKey || event.metaKey) return;

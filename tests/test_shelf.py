@@ -29,7 +29,7 @@ def learner(page, site):
 
 @pytest.mark.parametrize("kept, stands, button", [
     ({}, "Not started. 5 skills to master", "Start"),
-    ({"step": 1}, "Not started. 5 skills to master", "Start"),
+    ({"step": 1}, "In progress. 5 skills to master", "Continue at step 1"),
     ({"step": 4}, "In progress. 5 skills to master", "Continue at step 4"),
     ({"step": 4, "version": "older"}, "Not started. 5 skills to master", "Start"),
     ({"learned": True}, "In progress. 5 skills to master", "Learn it again"),
@@ -57,6 +57,40 @@ def test_the_ring_only_fills_on_the_way_to_mastered(learner):
         ring = learner(**kept).locator(".ring")
         seen.append(ring.locator("path").evaluate(PIE) if ring.locator("path").count() else None)
     assert seen[0] is None and len(set(seen)) == len(way), seen
+
+
+COURSES = sorted(source.parent.name for source in (Path(__file__).resolve().parents[1] / "sops").glob("*/sop.json"))
+SLICE = "ring => { const box = ring.querySelector('path')?.getBBox(); return box ? box.width : 0; }"
+
+
+@pytest.mark.parametrize("name", COURSES)
+def test_progress_shows_from_the_first_step_on(page, site, name):
+    shelf = json.loads(page.locator("#shelf").text_content())
+    sop = next(each for each in shelf if each["id"] == name)
+    seen = []
+    for step in range(1, sop["steps"] + 1):
+        saved = {"version": sop["version"], "moves": [], "step": step, "done": False}
+        page.evaluate("kept => localStorage.setItem('dry-run', kept)", json.dumps({name: {"taught": True, "runs": {"guided": saved}}}))
+        page.goto(f"{site}#/{name}/results")
+        page.reload()
+        expect(page.locator(f"#learn-{name}")).to_have_text(f"Continue at step {step}")
+        rings = page.locator(f"#pick-{name} .ring"), page.locator("#course .part .ring").first
+        assert all(ring.evaluate(SLICE) >= 4 for ring in rings), f"step {step} is too thin to see"
+        seen.append([ring.locator("path").get_attribute("d") for ring in rings])
+    assert all(len(set(shapes)) == sop["steps"] for shapes in zip(*seen)), "every step fills the ring further"
+
+
+def test_progress_starts_when_the_lesson_ends(page):
+    page.click("#pick-canvas-lti")
+    page.click("#learn-canvas-lti")
+    past_the_lesson(page)
+    page.click("#leave")
+    expect(page.locator("#pick-canvas-lti").get_by_role("img")).to_have_attribute("aria-label", "In progress. 3 skills to master")
+    page.click("#learn-canvas-lti")
+    expect(page.locator("#hint")).to_be_visible()
+    page.click("#leave")
+    page.get_by_role("button", name="Start over").click()
+    expect(page.locator("#lesson-title")).to_be_visible()
 
 
 def test_start_resumes_a_run_still_on_its_first_step(learner, page):
